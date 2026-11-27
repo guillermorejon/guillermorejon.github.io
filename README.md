@@ -15,7 +15,7 @@ Personal portfolio of a junior software developer based in Granada, Spain.
 
 ## How it works
 
-The page is designed around a hexagonal architecture diagram: each hexagon is a section of the profile. Sections can also be opened from the tabs below the header, which are styled as API endpoints (`GET /api/perfil`, `POST /api/contacto`…). The animated background shows requests and responses travelling across a hexagonal mesh.
+The page is designed around a hexagonal architecture diagram: each hexagon is a section of the profile. Sections can also be opened from the tabs below the header, which are styled as API endpoints (for example `GET /api/profile` or `POST /api/contact`). The animated background shows requests and responses travelling across a hexagonal mesh.
 
 Available in Spanish and English.
 
