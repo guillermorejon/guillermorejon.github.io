@@ -308,9 +308,10 @@ function drawEps(){
   document.getElementById('eps').innerHTML=ORDER.map((k,i)=>`<button class="ep" data-k="${k}" aria-pressed="${k===cur}"><span class="n">${i+1}</span>${t.ports[k]}<b>${B[k].m}</b></button>`).join('');
   document.querySelectorAll('#eps .ep').forEach(b=>b.addEventListener('click',()=>go(b.dataset.k,true)));
 }
+const EN_PATH={perfil:"/profile",experiencia:"/experience",proyectos:"/projects",stack:"/stack",formacion:"/education",contacto:"/contact"};
 function render(){
   const b=B[cur];
-  document.getElementById('req').innerHTML=`<span>${b.m} /api${b.p}${lang==='en'?'?lang=en':''}</span><span class="ok">200 OK</span><span class="ms">${b.ms} ms</span>`;
+  document.getElementById('req').innerHTML=`<span>${b.m} /api${lang==='en'?(EN_PATH[cur]||b.p):b.p}</span><span class="ok">200 OK</span><span class="ms">${b.ms} ms</span>`;
   const body=document.getElementById('body');body.style.animation='none';body.offsetHeight;body.style.animation='';
   body.innerHTML=b[lang]();drawFlow();
   svg.querySelectorAll('.port').forEach(g=>g.classList.toggle('on',g.dataset.k===cur));
