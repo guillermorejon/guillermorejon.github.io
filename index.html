@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0c0d">
+<title>Guillermo Rejón · Portfolio</title>
+<meta name="description" content="Guillermo Rejón Roldán, desarrollador de software junior en Granada. Portfolio, proyectos y CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: claro y técnico, como un plano de arquitectura bien hecho; cercano en el texto.
+   IDEA: la página es su propio sistema hexagonal: el dominio es Guillermo y cada puerto es una sección.
+   PICTURE: diagrama de puertos y adaptadores; al pulsar un adaptador, una petición viaja al núcleo y vuelve la respuesta.
+   COLOUR and TYPE: blanco y negro con un campo de menta; Space Grotesk para títulos, Inter para texto, mono solo en la línea de petición.
+   LAYOUT: cabecera con nombre, banda de menta con el diagrama, visor de respuesta debajo; pie con contacto. */
+:root{color-scheme:dark;--bg:light-dark(#ffffff,#0b0c0d);--ink:light-dark(#0b0c0d,#eef6f1);--mint:light-dark(#b8f5d0,#123a28);--mintink:light-dark(#0b0c0d,#b8f5d0);--soft:light-dark(#5b605c,#a9b5ae);--line:light-dark(#0b0c0d,#b8f5d0);--card:light-dark(#ffffff,#121416);--rule:light-dark(#e3e6e4,#25292b)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+header.band{padding-block:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:18px;text-decoration:none}
+.lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:8px 14px;min-height:28px;font-weight:600;font-size:14px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible,.ep:focus-visible,.cta:focus-visible{outline:3px solid #2fbf71;outline-offset:2px}
+.hero{background:var(--mint);color:var(--mintink);position:relative;overflow:hidden;isolation:isolate}
+#bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,color-mix(in srgb,var(--mint) 85%,transparent) 0%,color-mix(in srgb,var(--mint) 55%,transparent) 36%,transparent 58%)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin-top:10px;opacity:.85}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.intro h1{font-size:clamp(36px,5.2vw,52px);margin-bottom:14px}
+.intro .role{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:500;font-size:clamp(18px,2vw,22px);margin:0 0 18px}
+.intro p{margin:0 0 14px;max-width:46ch}
+.hook{display:block;font:700 clamp(20px,2.2vw,24px)/1.25 "Space Grotesk",system-ui,sans-serif;margin-bottom:10px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 10px;font-size:15px;font-weight:500;margin-top:20px}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--mintink);color:var(--mint);border-radius:999px;font-weight:600;text-decoration:none;margin-top:8px}
+.fig{position:relative;aspect-ratio:800/580;width:100%}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.port{cursor:pointer}
+.port polygon{fill:var(--bg);stroke:var(--line);stroke-width:2.5;transition:fill .2s}
+.port text{fill:var(--ink);font:600 18px Inter,sans-serif;pointer-events:none}
+.port{outline:none}
+.port:hover polygon,.port.on polygon{fill:var(--ink)}
+.port:hover text,.port.on text{fill:var(--bg)}
+.port:focus-visible polygon{stroke:#2fbf71;stroke-width:5}
+.wire{stroke:var(--line);stroke-width:2;stroke-dasharray:6 6}
+.core polygon{fill:var(--ink)}
+.core text{fill:var(--bg);font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700}
+.ring{fill:none;stroke:var(--line);stroke-width:1.5;opacity:.45}
+.cap{fill:var(--mintink);font:500 15px Inter,sans-serif;opacity:.75}
+#pkt{fill:#2fbf71;stroke:var(--ink);stroke-width:2;opacity:0}
+.navbox{margin-top:12px;padding:8px 12px;border:1px solid color-mix(in srgb,var(--mintink) 35%,transparent);border-radius:10px;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(3px)}
+.hint{font-size:13px;margin:0;line-height:1.5;opacity:.8}
+.hint b{font-weight:600}
+.hint::before{display:inline-block;margin-right:7px;vertical-align:0;transform:scale(.7);content:"";width:12px;height:12px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 0 rgba(47,191,113,.6);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(47,191,113,0)}100%{box-shadow:0 0 0 0 rgba(47,191,113,0)}}
+.tabbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink);padding:10px max(5vw,16px)}
+.tabbar .eps{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.tabbar .ep{flex:none}
+.ep .n{font:700 13px "Space Grotesk",system-ui,sans-serif;opacity:.6}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:2px solid var(--rule);padding-top:20px}
+.pager button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:44px;padding:10px 16px;border:2px solid var(--ink);border-radius:12px;max-width:100%}
+.pager button small{font-size:13px;color:var(--soft)}
+.pager button b{font:700 18px "Space Grotesk",system-ui,sans-serif}
+.pager .nx{margin-left:auto;text-align:right;background:var(--ink);color:var(--bg)}.pager .nx small{color:inherit;opacity:.7}
+.pager button:focus-visible{outline:3px solid #2fbf71;outline-offset:2px}
+#hex.idle .port polygon{animation:glow 2.4s ease-in-out infinite}
+#hex.idle .port:nth-of-type(odd) polygon{animation-delay:1.2s}
+@keyframes glow{0%,100%{stroke-width:2.5}50%{stroke-width:6;stroke:#2fbf71}}
+.eps{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ep{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:10px;font-weight:600;font-size:15px;background:var(--bg);color:var(--ink)}
+.ep b{font:500 12px "JetBrains Mono",monospace;padding:2px 6px;border-radius:5px;background:var(--mint);color:var(--mintink)}
+.ep[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.viewer .wrap{display:grid;gap:22px}
+.req{font:500 14px "JetBrains Mono",monospace;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:12px 16px;border:2px solid var(--ink);border-radius:12px}
+.req .ok{background:#2fbf71;color:#0b0c0d;padding:2px 8px;border-radius:6px}
+.req .ms{color:var(--soft)}
+#body h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
+#body .lead{font-size:17px;max-width:68ch;margin:0 0 22px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--card);border:2px solid var(--rule);border-radius:14px;padding:20px}
+.card h3{font-size:20px;margin-bottom:4px}
+.when{font-size:14px;color:var(--soft);margin:0 0 12px;overflow-wrap:anywhere}
+.card{min-width:0}
+.nw{white-space:nowrap}
+.card ul{margin:0;padding-left:18px}.card li{margin:0 0 7px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:13px;font-weight:500;padding:4px 10px;border-radius:999px;background:var(--mint);color:var(--mintink)}
+.k{font-weight:600}
+.hdr-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;background:var(--bg);color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.soon{opacity:.55;border-style:dashed;cursor:default}
+.btn:focus-visible{outline:3px solid #2fbf71;outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:0 0 26px}
+.stat{border:2px solid var(--ink);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font:700 clamp(26px,3vw,34px)/1 "Space Grotesk",system-ui,sans-serif;margin-bottom:6px}
+.stat span{font-size:14px;color:var(--soft)}
+.flow{border:2px solid var(--ink);border-radius:16px;padding:clamp(16px,2.5vw,26px);margin:0 0 26px;background:var(--card)}
+.flow h3{font-size:24px;margin-bottom:6px}
+.flow .sub{color:var(--soft);margin:0 0 16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.lanes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:18px}
+.lane{text-align:center;font-size:13px;font-weight:600;padding:10px 4px;border-radius:10px;background:var(--mint);color:var(--mintink);opacity:.6;transition:opacity .25s,transform .25s}
+.lane.on{opacity:1;background:var(--ink);color:var(--bg);transform:translateY(-3px)}
+.step{display:grid;gap:8px;min-height:150px}
+.step h4{font:700 20px "Space Grotesk",system-ui,sans-serif;margin:0}
+.step p{margin:0;max-width:72ch}
+.ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink)}.dots i.on{background:var(--ink)}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-bottom:26px}
+.mod{border:2px dashed var(--ink);border-radius:14px;padding:14px 16px}
+.mod h4{font:700 18px "Space Grotesk",system-ui,sans-serif;margin:0 0 6px}
+.mod p{margin:0;font-size:15px;color:var(--soft)}
+h3.sec{font-size:24px;margin:0 0 12px}
+@media(max-width:600px){.lanes{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.lane{font-size:11px;padding:8px 2px}}
+footer{border-top:2px solid var(--ink)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:15px}
+#body{animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cap{display:none}}
+@media(prefers-reduced-motion:reduce){#body,.hint::before,#hex.idle .port polygon{animation:none}}
+</style>
+</head>
+<body>
+<header class="band wrap">
+  <a class="brand" href="#perfil">Guillermo Rejón Roldán</a>
+  <div class="hdr-r">
+  <a class="btn solid" id="b-cv" href="Guillermo_Rejon_Roldan_CV.pdf" target="_blank" rel="noopener">Descargar CV</a>
+  <a class="btn" id="b-gh" href="#">GitHub</a>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button id="l-es" aria-pressed="true">ES</button><button id="l-en" aria-pressed="false">EN</button>
+  </div>
+  </div>
+</header>
+
+<section class="hero band">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="intro">
+      <h1 id="t-h1">Hola, soy Guillermo.</h1>
+      <p class="role" id="t-role">Desarrollador de software junior</p>
+      <p id="t-p1"><strong class="hook">Llegué al desarrollo de software después de formarme y trabajar en producción audiovisual.</strong></p>
+      <p id="t-p2">Me interesan los equipos donde pueda seguir aprendiendo y aportar desde el primer día.</p>
+      <div class="meta"><span id="t-loc">Granada, España</span><span aria-hidden="true">·</span><span id="t-en">Inglés C1</span></div>
+    </div>
+    <div>
+      <div class="fig"><svg id="hex" viewBox="0 0 800 580" role="img" aria-labelledby="hex-t"><title id="hex-t">Diagrama de arquitectura hexagonal con las secciones del portfolio</title></svg></div>
+      <div class="navbox"><p class="hint" id="t-hint">Para navegar por mi perfil, <b>pulsa un hexágono</b> o usa los <b>endpoints</b> (las pestañas que tienes justo debajo).</p></div>
+    </div>
+  </div>
+</section>
+
+<nav class="tabbar" aria-label="Secciones"><div class="wrap eps" id="eps" role="tablist"></div></nav>
+<section class="viewer band" aria-live="polite">
+  <div class="wrap">
+    <div class="req" id="req"></div>
+    <div id="body"></div>
+    <div class="pager" id="pager"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span>rejoncoder@gmail.com · <a href="https://www.linkedin.com/in/guillermo-rejon-roldan">linkedin.com/in/guillermo-rejon-roldan</a></span>
+  </div>
+</footer>
+
+<script>
+{
+const S={
+es:{h1:"Hola, soy Guillermo.",role:"Desarrollador de software junior",
+p1:"<strong class='hook'>Llegué al desarrollo de software después de formarme y trabajar en producción audiovisual.</strong>",
+p2:"Me interesan los equipos donde pueda seguir aprendiendo y aportar desde el primer día.",
+loc:"Granada, España",cta:"Ver mi LinkedIn",hint:"Para navegar por mi perfil, <b>pulsa un hexágono</b> o usa los <b>endpoints</b> (las pestañas que tienes justo debajo).",
+core:["Dominio","Guillermo"],cap:["Adaptadores de entrada","Adaptadores de salida"],
+ports:{perfil:"Perfil",experiencia:"Experiencia",proyectos:"Proyectos",stack:"Stack",formacion:"Formación",contacto:"Contacto"}},
+en:{h1:"Hi, I'm Guillermo.",role:"Junior software developer",
+p1:"<strong class='hook'>I came to software development after training and working in audiovisual production.</strong>",
+p2:"I'm interested in teams where I can keep learning and contribute from day one.",
+loc:"Granada, Spain",cta:"See my LinkedIn",hint:"To explore my profile, <b>click a hexagon</b> or use the <b>endpoints</b> (the tabs just below).",
+core:["Domain","Guillermo"],cap:["Driving adapters","Driven adapters"],
+ports:{perfil:"Profile",experiencia:"Experience",proyectos:"Projects",stack:"Stack",formacion:"Education",contacto:"Contact"}}};
+
+const chips=a=>`<div class="chips">${a.map(x=>`<span class="chip">${x}</span>`).join('')}</div>`;
+const card=(h,w,items,c)=>`<article class="card"><h3>${h}</h3>${w?`<p class="when">${w.replace(/ · ([^·]+)$/,' · <span class="nw">$1</span>')}</p>`:''}${items?`<ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul>`:''}${c?chips(c):''}</article>`;
+
+const B={
+perfil:{m:"GET",p:"/perfil",ms:12,
+es:()=>`<h2>Sobre mí</h2><p class="lead">Me formé en animación 3D y producción audiovisual, coordiné eventos y pasé cuatro años en atención al cliente. Después decidí dedicarme a la programación e hice un máster de desarrollo.</p><div class="grid">${card("Lo que hago ahora","",["Backend con <span class='k'>Java 21 y Spring Boot 3.5</span>","Arquitectura hexagonal, DDD y vertical slicing","API REST documentadas con OpenAPI","Seguridad con Spring Security, OAuth2 y Azure AD","Pruebas con JUnit 5 y Mockito"])}${card("Antes de programar","",["Coordinación de equipos y plazos (producción audiovisual)","Escuchar a usuarios no técnicos y entender qué necesitan (atención al cliente)","Inglés C1: nueve meses trabajando a jornada completa en Londres"])}${card("Cómo trabajo","",["Programo a diario con GitHub Copilot y Claude Code, revisando todo lo que proponen","Scrum, Git y revisiones de código","Vivo en Granada y puedo trabajar en remoto o de forma presencial allí"])}</div>`,
+en:()=>`<h2>About me</h2><p class="lead">I trained in 3D animation and audiovisual production, coordinated events and spent four years in customer service. Then I decided to move into programming and took a master's in software development.</p><div class="grid">${card("What I do now","",["Backend with <span class='k'>Java 21 and Spring Boot 3.5</span>","Hexagonal architecture, DDD and vertical slicing","REST APIs documented with OpenAPI","Security with Spring Security, OAuth2 and Azure AD","Testing with JUnit 5 and Mockito"])}${card("Before programming","",["Coordinating teams and deadlines (audiovisual production)","Listening to non-technical users and understanding what they need (customer service)","English C1: nine months working full-time in London"])}${card("How I work","",["I code daily with GitHub Copilot and Claude Code, reviewing everything they suggest","Scrum, Git and code reviews","Based in Granada, happy to work remotely or on-site there"])}</div>`},
+experiencia:{m:"GET",p:"/experiencia",ms:18,
+es:()=>`<h2>Experiencia</h2><p class="lead">Mi trayectoria profesional, de la más reciente a la más antigua.</p><div class="grid">${card("Desarrollador backend Java · Cívica Software","Prácticas · Granada · dic. 2025 – jun. 2026",["Desarrollo del backend de CiviDesk, una aplicación interna de reserva de puestos (lo explico en detalle en Proyectos)","Java 21 y Spring Boot 3.5 con arquitectura hexagonal y DDD","API REST, inicio de sesión con Azure AD, PostgreSQL y pruebas con JUnit y Mockito","Trabajo en equipo con Scrum y colaboración con el frontend en Vue 3"],["Java","Spring Boot","PostgreSQL","Azure AD","Vue 3"])}${card("Atención al cliente","oct. 2020 – oct. 2024",["Atención a clientes y resolución de incidencias","Comunicación con personas no técnicas y trabajo en equipo"])}${card("Productor y coordinador de eventos · FreakAV","Granada · oct. 2019 – may. 2020",["Coordinación de la producción del evento «Set de rodaje inclusivo»: planificación, presupuesto y equipo técnico","Comunicación entre departamentos y resolución de imprevistos"])}${card("Experiencia internacional en Londres","oct. 2017 – jun. 2018",["Trato diario con clientes de distintos países, siempre en inglés","Trabajo en equipo a jornada completa en un entorno internacional","Experiencia que me llevó a un nivel de inglés C1"])}</div>`,
+en:()=>`<h2>Experience</h2><p class="lead">My work history, most recent first.</p><div class="grid">${card("Java backend developer · Cívica Software","Internship · Granada · Dec 2025 – Jun 2026",["Backend development for CiviDesk, an internal desk-booking app (explained in detail under Projects)","Java 21 and Spring Boot 3.5 with hexagonal architecture and DDD","REST APIs, Azure AD sign-in, PostgreSQL and testing with JUnit and Mockito","Scrum teamwork and frontend contributions in Vue 3"],["Java","Spring Boot","PostgreSQL","Azure AD","Vue 3"])}${card("Customer service","Oct 2020 – Oct 2024",["Customer support and issue resolution","Communicating with non-technical people and working in a team"])}${card("Producer and event coordinator · FreakAV","Granada · Oct 2019 – May 2020",["Coordinated the production of the «Inclusive film set» event: planning, budget and technical crew","Communication across departments and solving issues on the day"])}${card("International experience in London","Oct 2017 – Jun 2018",["Daily contact with customers from many countries, always in English","Full-time teamwork in an international environment","The experience that took my English to C1 level"])}</div>`},
+proyectos:{m:"GET",p:"/proyectos",ms:15,
+es:()=>`<h2>Proyectos</h2><p class="lead">Proyectos en los que he trabajado.</p>
+<h3 class="sec">CiviDesk · Cívica Software</h3><p class="lead">Sistema corporativo de reserva de puestos y gestión de oficinas, desarrollado internamente para sustituir una herramienta externa de pago. Trabajé en el backend durante mis prácticas.</p>
+<div class="stats"><div class="stat"><b>5</b><span>módulos verticales</span></div><div class="stat"><b>15+</b><span>endpoints REST</span></div><div class="stat"><b>7</b><span>clases de test</span></div><div class="stat"><b>Java 21</b><span>Spring Boot 3.5</span></div></div>
+${flowBox()}
+<h3 class="sec">Cómo está organizado</h3>
+<div class="mods">${MODS.es.map(m=>`<div class="mod"><h4>${m[0]}</h4><p>${m[1]}</p></div>`).join('')}</div>
+<div class="grid">${card("Decisiones técnicas","",["Cada módulo separado en dominio, aplicación e infraestructura: el dominio no depende de Spring ni de la base de datos","Value Objects (ReservationId, ReservationDate, DeskCode, Email…) para que los datos inválidos no lleguen a existir","Puerto de lectura separado (ReservationQueryPort) para las consultas, independiente del de escritura","Excepciones de dominio (negocio, conflicto, no encontrado) traducidas a HTTP en un único manejador global"])}${card("Pruebas","",["Tests unitarios del agregado Reservation y de su ciclo de vida","Casos de uso de crear, confirmar y cancelar reservas probados con Mockito","Test del validador de disponibilidad y de la sincronización de fotos","Test de integración de creación de reservas sobre H2; Awaitility para lo asíncrono"])}${card("Stack del proyecto","",["Spring Web, Data JPA, Security, OAuth2 Client y Resource Server, Validation y WebFlux (WebClient)","PostgreSQL, H2 para tests, Apache Lucene 9 y springdoc-openapi","Frontend en Vue 3 y TypeScript, donde colaboré puntualmente"])}</div>
+<h3 class="sec" style="margin-top:30px">Otros proyectos</h3>
+<div class="grid">${card("GESCOM · CRM","Proyecto final del máster · nov. 2024 – jun. 2025",["Líder técnico: estructura del proyecto, organización de tareas e integración del backend, el frontend y la base de datos","API REST en Spring Boot con CRUD completo y persistencia en MySQL (JPA/Hibernate)","Frontend en Angular, autenticación con JWT, Docker, Git y Scrum desde el MVP hasta el despliegue"],["Spring Boot","Angular","MySQL","JWT","Docker"])}${card("ORIGAMI · videojuego 2D","ESCAV · 2020",["Diseño de niveles e implementación en Unity","Mi primer contacto con la programación y con GitHub"],["Unity","GitHub"])}</div>`,
+en:()=>`<h2>Projects</h2><p class="lead">Projects I've worked on.</p>
+<h3 class="sec">CiviDesk · Cívica Software</h3><p class="lead">A corporate desk-booking and office management system, built in-house to replace a paid third-party tool. I worked on the backend during my internship.</p>
+<div class="stats"><div class="stat"><b>5</b><span>vertical modules</span></div><div class="stat"><b>15+</b><span>REST endpoints</span></div><div class="stat"><b>7</b><span>test classes</span></div><div class="stat"><b>Java 21</b><span>Spring Boot 3.5</span></div></div>
+${flowBox()}
+<h3 class="sec">How it's organised</h3>
+<div class="mods">${MODS.en.map(m=>`<div class="mod"><h4>${m[0]}</h4><p>${m[1]}</p></div>`).join('')}</div>
+<div class="grid">${card("Technical decisions","",["Every module split into domain, application and infrastructure: the domain depends on neither Spring nor the database","Value Objects (ReservationId, ReservationDate, DeskCode, Email…) so invalid data can't exist","A separate read port (ReservationQueryPort) for queries, independent from the write side","Domain exceptions (business, conflict, not found) mapped to HTTP in a single global handler"])}${card("Testing","",["Unit tests for the Reservation aggregate and its lifecycle","Create, confirm and cancel use cases tested with Mockito","Tests for the availability validator and for photo synchronisation","Booking-creation integration test on H2; Awaitility for async flows"])}${card("Project stack","",["Spring Web, Data JPA, Security, OAuth2 Client and Resource Server, Validation and WebFlux (WebClient)","PostgreSQL, H2 for tests, Apache Lucene 9 and springdoc-openapi","Vue 3 and TypeScript frontend, where I contributed occasionally"])}</div>
+<h3 class="sec" style="margin-top:30px">Other projects</h3>
+<div class="grid">${card("GESCOM · CRM","Master's final project · Nov 2024 – Jun 2025",["Technical lead: project structure, task organisation and integration of backend, frontend and database","Spring Boot REST API with full CRUD and MySQL persistence (JPA/Hibernate)","Angular frontend, JWT authentication, Docker, Git and Scrum from MVP to deployment"],["Spring Boot","Angular","MySQL","JWT","Docker"])}${card("ORIGAMI · 2D game","ESCAV · 2020",["Level design and implementation in Unity","My first contact with programming and GitHub"],["Unity","GitHub"])}</div>`},
+stack:{m:"GET",p:"/stack",ms:9,
+es:()=>stackHtml("Stack técnico","Las herramientas con las que he trabajado en proyectos reales.",["Backend","Datos","Seguridad y cloud","Arquitectura","Frontend","Pruebas y herramientas","IA en el día a día"]),
+en:()=>stackHtml("Tech stack","The tools I've used in real projects.",["Backend","Data","Security and cloud","Architecture","Frontend","Testing and tools","AI in my workflow"])},
+formacion:{m:"GET",p:"/formacion",ms:11,
+es:()=>`<h2>Formación</h2><p class="lead">Estudios e idiomas.</p><div class="grid">${card("Máster en Programación y Desarrollo de Aplicaciones Web","Centro de Estudios Cámara de Comercio de Granada · nov. 2024 – jul. 2025",["Backend con Java y Spring Boot, frontend con Angular, HTML, CSS y JavaScript","Programación orientada a objetos, arquitectura por capas, Git y Scrum"])}${card("Técnico Especialista en Animación 3D, Videojuegos y Entornos Interactivos","ESCAV · nov. 2018 – jun. 2020",null)}${card("Técnico Superior en Producción Audiovisual y Espectáculos","ESCAV · nov. 2018 – jun. 2020",null)}${card("Idiomas","",["Español: nativo","Inglés: C1, nueve meses trabajando a jornada completa en Londres (2017–2018)"])}</div>`,
+en:()=>`<h2>Education</h2><p class="lead">Studies and languages.</p><div class="grid">${card("Master's Degree in Programming and Web Application Development","Centro de Estudios Cámara de Comercio de Granada · Nov 2024 – Jul 2025",["Backend with Java and Spring Boot, frontend with Angular, HTML, CSS and JavaScript","Object-oriented programming, layered architecture, Git and Scrum"])}${card("Specialist Technician in 3D Animation, Video Games and Interactive Environments","ESCAV · Nov 2018 – Jun 2020",null)}${card("Higher Technician in Audiovisual and Live Show Production","ESCAV · Nov 2018 – Jun 2020",null)}${card("Languages","",["Spanish: native","English: C1, nine months working full-time in London (2017–2018)"])}</div>`},
+contacto:{m:"POST",p:"/contacto",ms:21,
+es:()=>`<h2>¿Hablamos?</h2><p class="lead">Si crees que puedo encajar en tu equipo, escríbeme. Puedo trabajar en remoto o en Granada y tengo disponibilidad inmediata.</p><div class="grid">${card("Correo","",["rejoncoder@gmail.com"])}${card("LinkedIn","",["<a href='https://www.linkedin.com/in/guillermo-rejon-roldan'>linkedin.com/in/guillermo-rejon-roldan</a>"])}${card("Ubicación","",["Granada, España · abierto a trabajo en remoto"])}</div>`,
+en:()=>`<h2>Let's talk</h2><p class="lead">If you think I could be a good fit for your team, get in touch. I can work remotely or in Granada and I'm available right away.</p><div class="grid">${card("Email","",["rejoncoder@gmail.com"])}${card("LinkedIn","",["<a href='https://www.linkedin.com/in/guillermo-rejon-roldan'>linkedin.com/in/guillermo-rejon-roldan</a>"])}${card("Location","",["Granada, Spain · open to remote work"])}</div>`}};
+
+const MODS={es:[["reservation","Ciclo de vida de la reserva: crear, confirmar, cancelar y consultar las mías, con validación de disponibilidad."],["desk","Puestos de trabajo, disponibilidad por fecha y mapa de la oficina."],["office","Oficinas y su configuración."],["user","Usuarios sincronizados con Microsoft Graph, fotos de perfil y búsqueda con Lucene."],["shared","Seguridad OIDC, usuario actual, eventos, excepciones comunes y auditoría."]],
+en:[["reservation","Booking lifecycle: create, confirm, cancel and list my bookings, with availability validation."],["desk","Desks, availability by date and the office map."],["office","Offices and their configuration."],["user","Users synced from Microsoft Graph, profile photos and Lucene search."],["shared","OIDC security, current user, events, common exceptions and auditing."]]};
+const LANES={es:["Entrada","Aplicación","Dominio","Puerto","Salida"],en:["Inbound","Application","Domain","Port","Outbound"]};
+const FLOWS={
+es:{reserva:{t:"Crear una reserva",d:"Qué pasa en el backend cuando alguien reserva un puesto. Avanza paso a paso.",s:[
+[0,"Llega la petición REST","CreateReservationController recibe la petición, valida el cuerpo con Bean Validation y obtiene el usuario autenticado a través del puerto CurrentUserProvider, sin acoplarse a Spring Security.",["CreateReservationController","Bean Validation","CurrentUserProvider"]],
+[1,"El caso de uso orquesta","CreateReservationUseCase coordina la operación y delega en ReservationAvailabilityValidator la comprobación de que el puesto está libre ese día.",["CreateReservationUseCase","ReservationAvailabilityValidator"]],
+[2,"El dominio aplica las reglas","El agregado Reservation se construye con Value Objects (ReservationId, ReservationDate) y controla su estado con ReservationStatus. Las reglas viven aquí, no en el controlador.",["Reservation","ReservationDate","ReservationStatus"]],
+[3,"Se guarda a través de un puerto","El caso de uso solo conoce la interfaz ReservationPort. Las lecturas van por ReservationQueryPort, separado de las escrituras.",["ReservationPort","ReservationQueryPort"]],
+[4,"El adaptador habla con la base de datos","Un adaptador de persistencia traduce el dominio a entidades JPA con un mapper y lo guarda en PostgreSQL. Si hay un conflicto, la excepción de dominio se convierte en un 409 en el manejador global.",["Adaptador JPA","Mapper","PostgreSQL","GlobalExceptionHandler"]]]},
+login:{t:"Primer inicio de sesión",d:"Cómo entra un usuario con su cuenta corporativa y cómo se sincroniza en segundo plano.",s:[
+[0,"Inicio de sesión con Azure AD","Spring Security gestiona el flujo OAuth2 / OpenID Connect contra Azure AD (Entra ID). CustomOidcUserService adapta el usuario de Microsoft al de la aplicación y asigna sus roles.",["SecurityConfig","CustomOidcUserService","OIDC"]],
+[1,"Se publica un evento","Tras autenticarse se publica ExternalUserAuthenticatedEvent. La respuesta al usuario no espera a la sincronización.",["ExternalUserAuthenticatedEvent"]],
+[2,"El usuario se sincroniza","Un listener asíncrono lanza la sincronización: el usuario se crea o actualiza en el dominio con sus Value Objects (ExternalId, Email) y se publica UserSynchronizedEvent.",["ExternalUserAuthenticatedListener","User","UserSynchronizedEvent"]],
+[3,"Puertos para foto y almacenamiento","La foto de perfil se obtiene y se guarda a través de los puertos UserPhotoProvider y UserPhotoStorage, sin que el dominio sepa de dónde viene.",["UserPhotoProvider","UserPhotoStorage"]],
+[4,"Microsoft Graph, disco y Lucene","Los adaptadores llaman a Microsoft Graph con WebClient, guardan la foto en disco, la indexan en Apache Lucene para la búsqueda de usuarios y registran una auditoría del proceso.",["Microsoft Graph · WebClient","LocalUserPhotoStorage","Lucene","Auditoría"]]]}},
+en:{reserva:{t:"Creating a booking",d:"What happens in the backend when someone books a desk. Step through it.",s:[
+[0,"The REST request arrives","CreateReservationController receives the request, validates the body with Bean Validation and gets the authenticated user through the CurrentUserProvider port, without coupling to Spring Security.",["CreateReservationController","Bean Validation","CurrentUserProvider"]],
+[1,"The use case orchestrates","CreateReservationUseCase coordinates the operation and delegates to ReservationAvailabilityValidator to check the desk is free that day.",["CreateReservationUseCase","ReservationAvailabilityValidator"]],
+[2,"The domain enforces the rules","The Reservation aggregate is built from Value Objects (ReservationId, ReservationDate) and controls its state with ReservationStatus. The rules live here, not in the controller.",["Reservation","ReservationDate","ReservationStatus"]],
+[3,"Saved through a port","The use case only knows the ReservationPort interface. Reads go through ReservationQueryPort, separate from writes.",["ReservationPort","ReservationQueryPort"]],
+[4,"The adapter talks to the database","A persistence adapter maps the domain to JPA entities and stores it in PostgreSQL. On a conflict, the domain exception becomes a 409 in the global handler.",["JPA adapter","Mapper","PostgreSQL","GlobalExceptionHandler"]]]},
+login:{t:"First sign-in",d:"How a user signs in with their corporate account and gets synced in the background.",s:[
+[0,"Sign-in with Azure AD","Spring Security runs the OAuth2 / OpenID Connect flow against Azure AD (Entra ID). CustomOidcUserService maps the Microsoft user to the app's user and assigns roles.",["SecurityConfig","CustomOidcUserService","OIDC"]],
+[1,"An event is published","After authentication, ExternalUserAuthenticatedEvent is published. The user's response doesn't wait for the sync.",["ExternalUserAuthenticatedEvent"]],
+[2,"The user is synced","An async listener starts the sync: the user is created or updated in the domain with its Value Objects (ExternalId, Email), then UserSynchronizedEvent is published.",["ExternalUserAuthenticatedListener","User","UserSynchronizedEvent"]],
+[3,"Ports for photo and storage","The profile photo is fetched and stored through the UserPhotoProvider and UserPhotoStorage ports, so the domain doesn't know where it comes from.",["UserPhotoProvider","UserPhotoStorage"]],
+[4,"Microsoft Graph, disk and Lucene","Adapters call Microsoft Graph with WebClient, store the photo on disk, index it in Apache Lucene for user search and record an audit trail.",["Microsoft Graph · WebClient","LocalUserPhotoStorage","Lucene","Audit"]]]}}};
+let fk='reserva',fi=0;
+function flowBox(){return `<div class="flow" id="flow"></div>`}
+function drawFlow(){
+  const el=document.getElementById('flow');if(!el)return;
+  const F=FLOWS[lang],f=F[fk],st=f.s[fi],L=LANES[lang];
+  el.innerHTML=`<h3>${lang==='es'?'Recorrido por el sistema':'A walk through the system'}</h3><p class="sub">${f.d}</p>
+  <div class="tabs">${Object.keys(F).map(k=>`<button class="ep" data-f="${k}" aria-pressed="${k===fk}">${F[k].t}</button>`).join('')}</div>
+  <div class="lanes" aria-hidden="true">${L.map((n,i)=>`<div class="lane${i===st[0]?' on':''}">${n}</div>`).join('')}</div>
+  <div class="step"><h4>${fi+1}. ${st[1]}</h4><p>${st[2]}</p>${chips(st[3])}</div>
+  <div class="ctrl"><button class="ep" id="f-prev" ${fi===0?'disabled':''}>${lang==='es'?'← Anterior':'← Back'}</button><button class="ep" id="f-next" style="background:var(--ink);color:var(--bg)">${fi===f.s.length-1?(lang==='es'?'Volver a empezar':'Start again'):(lang==='es'?'Siguiente →':'Next →')}</button><div class="dots">${f.s.map((_,i)=>`<i class="${i===fi?'on':''}"></i>`).join('')}</div></div>`;
+  el.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{fk=b.dataset.f;fi=0;drawFlow()}));
+  el.querySelector('#f-prev').addEventListener('click',()=>{if(fi>0){fi--;drawFlow()}});
+  el.querySelector('#f-next').addEventListener('click',()=>{fi=fi<f.s.length-1?fi+1:0;drawFlow()});
+}
+const STACK=[["Spring Boot 3","Spring Security","Spring Data JPA","Hibernate","WebClient","Bean Validation","REST API","Swagger / OpenAPI"],["PostgreSQL","MySQL","H2","Modelado relacional","Apache Lucene"],["Azure AD / Entra ID","OAuth2","OpenID Connect","SSO","JWT","Microsoft Graph API"],["Hexagonal","DDD","Vertical slicing","Eventos de dominio","SOLID","Repository","Observer","Result"],["Angular","Vue 3","React","TypeScript","JavaScript","HTML","CSS"],["JUnit 5","Mockito","Awaitility","Git","Maven","Docker","Podman","IntelliJ IDEA","Scrum"],["GitHub Copilot","Claude Code","ChatGPT"]];
+function stackHtml(t,l,g){return `<h2>${t}</h2><p class="lead">${l}</p><div class="grid">${g.map((n,i)=>`<article class="card"><h3>${n}</h3>${chips(lang==='en'?STACK[i].map(x=>x.replace('Modelado relacional','Relational modelling').replace('Eventos de dominio','Domain events')):STACK[i])}</article>`).join('')}</div>`}
+
+const LINKS={github:"https://github.com/guillermorejon",cv:{es:"Guillermo_Rejon_Roldan_CV.pdf",en:"Guillermo_Rejon_Roldan_CV_EN.pdf"}};
+function drawLinks(){
+  const cv=document.getElementById('b-cv'),gh=document.getElementById('b-gh');
+  cv.textContent=lang==='es'?'Descargar CV':'Download CV';cv.href=LINKS.cv[lang];
+  if(LINKS.github){gh.href=LINKS.github;gh.textContent='GitHub';gh.classList.remove('soon');gh.removeAttribute('aria-disabled');gh.target='_blank';gh.rel='noopener'}
+  else{gh.removeAttribute('href');gh.textContent=lang==='es'?'GitHub · pronto':'GitHub · soon';gh.classList.add('soon');gh.setAttribute('aria-disabled','true')}
+}
+const ORDER=["perfil","experiencia","proyectos","stack","formacion","contacto"];
+const C={x:400,y:290},R=96;
+const POS=ORDER.map((k,i)=>{const a=(-90+i*60)*Math.PI/180;return {k,x:C.x+300*Math.cos(a),y:C.y+215*Math.sin(a)}});
+const hexPts=(cx,cy,r)=>[0,1,2,3,4,5].map(i=>{const a=(i*60-30)*Math.PI/180;return (cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)}).join(' ');
+let lang='es',cur='perfil',busy=false;
+try{const s=localStorage.getItem('gr-lang');if(s==='en')lang='en'}catch(e){}
+const svg=document.getElementById('hex');svg.classList.add('idle');
+
+function drawSvg(){
+  const t=S[lang];
+  svg.innerHTML=`<title id="hex-t">${lang==='es'?'Diagrama de arquitectura hexagonal con las secciones del portfolio':'Hexagonal architecture diagram with the portfolio sections'}</title>
+  <polygon class="ring" points="${hexPts(C.x,C.y,205)}"/>
+  ${POS.map(p=>`<line class="wire" x1="${p.x}" y1="${p.y}" x2="${C.x}" y2="${C.y}"/>`).join('')}
+  <g class="core"><polygon points="${hexPts(C.x,C.y,R)}"/><text x="${C.x}" y="${C.y+9}" text-anchor="middle" font-size="27">${t.core[1]}</text></g>
+  ${POS.map(p=>`<g class="port${p.k===cur?' on':''}" data-k="${p.k}" tabindex="0" role="button" aria-label="${t.ports[p.k]}"><polygon points="${hexPts(p.x,p.y,70)}"/><text x="${p.x}" y="${p.y+7}" text-anchor="middle">${t.ports[p.k]}</text></g>`).join('')}
+  <circle id="pkt" r="10" cx="${C.x}" cy="${C.y}"/>`;
+  svg.querySelectorAll('.port').forEach(g=>{
+    g.addEventListener('click',()=>go(g.dataset.k,true));
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(g.dataset.k,true)}});
+  });
+}
+function drawEps(){
+  const t=S[lang];
+  document.getElementById('eps').innerHTML=ORDER.map((k,i)=>`<button class="ep" data-k="${k}" aria-pressed="${k===cur}"><span class="n">${i+1}</span>${t.ports[k]}<b>${B[k].m}</b></button>`).join('');
+  document.querySelectorAll('#eps .ep').forEach(b=>b.addEventListener('click',()=>go(b.dataset.k,true)));
+}
+function render(){
+  const b=B[cur];
+  document.getElementById('req').innerHTML=`<span>${b.m} /api${b.p}${lang==='en'?'?lang=en':''}</span><span class="ok">200 OK</span><span class="ms">${b.ms} ms</span>`;
+  const body=document.getElementById('body');body.style.animation='none';body.offsetHeight;body.style.animation='';
+  body.innerHTML=b[lang]();drawFlow();
+  svg.querySelectorAll('.port').forEach(g=>g.classList.toggle('on',g.dataset.k===cur));
+  document.querySelectorAll('#eps .ep').forEach(e=>e.setAttribute('aria-pressed',e.dataset.k===cur));
+  drawPager();
+}
+function drawPager(){
+  const i=ORDER.indexOf(cur),t=S[lang],pg=document.getElementById('pager');
+  const prev=ORDER[i-1],next=ORDER[i+1];
+  pg.innerHTML=(prev?`<button data-k="${prev}"><small>${lang==='es'?'← Anterior':'← Previous'}</small><b>${t.ports[prev]}</b></button>`:'')+(next?`<button class="nx" data-k="${next}"><small>${lang==='es'?'Siguiente sección · '+(i+2)+' de 6':'Next section · '+(i+2)+' of 6'} →</small><b>${t.ports[next]}</b></button>`:`<button class="nx" data-k="${ORDER[0]}"><small>${lang==='es'?'Has visto todo · volver al inicio':'You\'ve seen it all · back to start'}</small><b>${t.ports[ORDER[0]]}</b></button>`);
+  pg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.k,false);document.querySelector('.tabbar').scrollIntoView({behavior:'smooth'})}));
+}
+function go(k,anim){
+  svg.classList.remove('idle');
+  if(busy||!B[k])return;cur=k;
+  if(location.hash!=='#'+k)history.replaceState(null,'','#'+k);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const p=POS.find(q=>q.k===k),dot=document.getElementById('pkt');
+  if(!anim||reduce||!dot||!dot.animate){render();if(anim)document.querySelector('.tabbar').scrollIntoView();return}
+  busy=true;dot.style.opacity=1;
+  const a=dot.animate([{transform:`translate(${p.x-C.x}px,${p.y-C.y}px)`},{transform:'translate(0,0)'},{transform:`translate(${p.x-C.x}px,${p.y-C.y}px)`}],{duration:900,easing:'ease-in-out'});
+  setTimeout(render,450);
+  a.onfinish=()=>{dot.style.opacity=0;busy=false;document.querySelector('.tabbar').scrollIntoView({behavior:'smooth'})};
+}
+function setLang(l){
+  lang=l;try{localStorage.setItem('gr-lang',l)}catch(e){}
+  document.documentElement.lang=l;
+  const t=S[l];
+  for(const id of ['h1','role','p2','loc'])document.getElementById('t-'+id).textContent=t[id];
+  document.getElementById('t-p1').innerHTML=t.p1;
+  document.getElementById('t-en').textContent=l==='es'?'Inglés C1':'English C1';
+  document.getElementById('t-hint').innerHTML=t.hint;
+  document.getElementById('l-es').setAttribute('aria-pressed',l==='es');
+  document.getElementById('l-en').setAttribute('aria-pressed',l==='en');
+  drawLinks();drawSvg();drawEps();render();
+}
+document.getElementById('l-es').addEventListener('click',()=>setLang('es'));
+document.getElementById('l-en').addEventListener('click',()=>setLang('en'));
+const fromHash=()=>{const h=location.hash.slice(1);if(B[h]&&h!==cur){cur=h;render()}};
+addEventListener('hashchange',fromHash);
+const h0=location.hash.slice(1);if(B[h0])cur=h0;
+setLang(lang);
+}
+
+/* fondo: malla hexagonal con peticiones (frontend → backend) y respuestas de vuelta */
+{
+const cv=document.getElementById('bg'),ctx=cv.getContext('2d'),hero=document.querySelector('.hero');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let W=0,H=0,dpr=1,V=[],E=[],P=[],cells=[],F=[],mouse={x:-999,y:-999},run=true,col={};
+const R=30;
+function colors(){const dark=true;
+  col=dark?{line:'rgba(184,245,208,.13)',hi:'rgba(184,245,208,.55)',req:'#3ddc84',res:'#b8f5d0',fill:'184,245,208'}:{line:'rgba(11,12,13,.12)',hi:'rgba(11,12,13,.5)',req:'#17a35a',res:'#0b0c0d',fill:'23,163,90'}}
+function build(){
+  const r=hero.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,2);
+  cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  const key=(a,b)=>Math.round(a)+','+Math.round(b),idx=new Map();V=[];E=[];cells=[];
+  const w=Math.sqrt(3)*R,h=1.5*R;
+  for(let row=-1;row*h<H+R*2;row++)for(let c=-1;c*w<W+w*2;c++){
+    const cx=c*w+(row%2?w/2:0),cy=row*h,pts=[];
+    for(let i=0;i<6;i++){const a=(60*i-30)*Math.PI/180,px=cx+R*Math.cos(a),py=cy+R*Math.sin(a),k=key(px,py);
+      if(!idx.has(k)){idx.set(k,V.length);V.push({x:px,y:py,n:[]})}pts.push(idx.get(k))}
+    cells.push({x:cx,y:cy,p:pts});
+    for(let i=0;i<6;i++){const a=pts[i],b=pts[(i+1)%6];if(!V[a].n.includes(b)){V[a].n.push(b);V[b].n.push(a);E.push([a,b])}}
+  }
+  const n=Math.round(Math.min(110,W*H/8000));P=[];for(let i=0;i<n;i++)P.push(spawn(true));
+}
+function spawn(any){const lefts=V.filter(v=>v.x<(any?W:40)&&v.x>-R);const v=V.indexOf(lefts[Math.random()*lefts.length|0]);
+  return {a:v,b:V[v].n[0],t:Math.random(),s:.012+Math.random()*.018,res:any&&Math.random()<.4,trail:[]}}
+function next(p){const cur=p.b,opts=V[cur].n.filter(n=>n!==p.a);let best=opts[Math.random()*opts.length|0];
+  const dir=p.res?-1:1;const fwd=opts.filter(n=>(V[n].x-V[cur].x)*dir>1);if(fwd.length&&Math.random()<.78)best=fwd[Math.random()*fwd.length|0];
+  p.a=cur;p.b=best;p.t=0;
+  if(Math.random()<.035)flash(V[cur]);
+  if(!p.res&&V[cur].x>W-R){p.res=true}
+  if(p.res&&V[cur].x<0){Object.assign(p,spawn(false),{trail:[]})}}
+function flash(v){let bc=null,bd=1e9;for(const c of cells){const d=Math.hypot(c.x-v.x,c.y-v.y);if(d<bd){bd=d;bc=c}}if(bc)F.push({c:bc,a:1})}
+function frame(){
+  if(!run)return;ctx.clearRect(0,0,W,H);
+  ctx.lineWidth=1;ctx.strokeStyle=col.line;ctx.beginPath();for(const [a,b] of E){ctx.moveTo(V[a].x,V[a].y);ctx.lineTo(V[b].x,V[b].y)}ctx.stroke();
+  for(const f of F){ctx.fillStyle=`rgba(${col.fill},${(f.a*.22).toFixed(3)})`;ctx.beginPath();f.c.p.forEach((i,j)=>j?ctx.lineTo(V[i].x,V[i].y):ctx.moveTo(V[i].x,V[i].y));ctx.closePath();ctx.fill();if(!reduce.matches)f.a-=.012}F=F.filter(f=>f.a>0);
+  for(const c of cells){const d=Math.hypot(c.x-mouse.x,c.y-mouse.y);if(d<130){ctx.strokeStyle=col.hi;ctx.globalAlpha=1-d/130;ctx.lineWidth=1.6;ctx.beginPath();c.p.forEach((i,j)=>j?ctx.lineTo(V[i].x,V[i].y):ctx.moveTo(V[i].x,V[i].y));ctx.closePath();ctx.stroke();ctx.globalAlpha=1}}
+  for(const p of P){
+    if(!reduce.matches){p.t+=p.s;if(p.t>=1)next(p)}
+    const A=V[p.a],B=V[p.b];if(!A||!B)continue;const x=A.x+(B.x-A.x)*p.t,y=A.y+(B.y-A.y)*p.t;
+    p.trail.push([x,y]);if(p.trail.length>24)p.trail.shift();
+    ctx.strokeStyle=p.res?col.res:col.req;ctx.lineWidth=p.res?2:2.6;ctx.lineCap='round';
+    for(let i=1;i<p.trail.length;i++){ctx.globalAlpha=i/p.trail.length*.7;ctx.beginPath();ctx.moveTo(p.trail[i-1][0],p.trail[i-1][1]);ctx.lineTo(p.trail[i][0],p.trail[i][1]);ctx.stroke()}
+    ctx.globalAlpha=1;ctx.fillStyle=p.res?col.res:col.req;if(!p.res){ctx.shadowColor=col.req;ctx.shadowBlur=12}ctx.beginPath();ctx.arc(x,y,p.res?3:4,0,7);ctx.fill();ctx.shadowBlur=0;
+  }
+  if(!reduce.matches)requestAnimationFrame(frame);
+}
+function start(){run=true;requestAnimationFrame(frame)}
+colors();build();start();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{build();if(reduce.matches)frame()},150)});
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;if(reduce.matches)frame()});
+hero.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-999;if(reduce.matches)frame()});
+const io=new IntersectionObserver(es=>{const vis=es[0].isIntersecting&&!document.hidden;if(vis&&!run)start();else if(!vis)run=false});io.observe(hero);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)run=false;else if(!run)start()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',colors);
+new MutationObserver(colors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+</body>
+</html>
