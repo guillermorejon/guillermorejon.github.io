@@ -1,0 +1,13 @@
+{
+  "name": "Guillermo Rejón · Desarrollador backend",
+  "short_name": "G. Rejón",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0b0c0d",
+  "theme_color": "#0b0c0d",
+  "icons": [
+    { "src": "/assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
