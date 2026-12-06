@@ -203,6 +203,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 #body{animation:in .35s ease}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.print-only{display:none}
+@media print{
+  :root,:root[data-theme=light]{color-scheme:light}
+  body{font-size:11pt;background:#fff;color:#000}
+  #bg,.hero::after,.skip,.hdr-r,.tabbar,.console,.req,.pager,.hero .fig,.hero .navbox,.ctas,.focus,#body,.json,.hdrs,.links,.more{display:none!important}
+  .hero{background:none;color:#000}.hero .wrap{display:block}
+  .band{padding:12px 0}
+  .avail{border-color:#000;background:none}.avail i{animation:none;background:#000}
+  .print-only{display:block}
+  .print-only section{margin-top:22px}.print-only h2{font-size:20pt;break-after:avoid}.print-only h3{break-after:avoid}
+  .card,.stat,.mod{break-inside:avoid;border-color:#bbb}
+  .chip{background:none;border:1px solid #999;color:#000}
+  a{text-decoration:none}
+  footer .wrap::after{content:" · guillermorejon.github.io"}
+}
 @media(max-width:600px){.cap{display:none}
   /* En móvil el diagrama quedaba con textos de ~8 px: se oculta y se navega con las pestañas de endpoints */
   .hero .fig,.hero .navbox{display:none}
@@ -264,6 +279,7 @@ html{scroll-padding-top:84px}
     <div class="req" id="req"></div>
     <div id="body"><!-- PRERENDER:perfil:START --><h2>Sobre mí</h2><p class="lead">Me formé en animación 3D y producción audiovisual, coordiné eventos y trabajé en atención al cliente. Después decidí dedicarme a la programación: hice un máster de desarrollo y en junio de 2026 terminé seis meses de prácticas como desarrollador backend en Cívica Software.</p><div class="grid"><article class="card"><h3>En qué me he especializado</h3><ul><li>Backend con <span class="k">Java 21 y Spring Boot 3.5</span></li><li>Arquitectura hexagonal, DDD y vertical slicing</li><li>API REST documentadas con OpenAPI</li><li>Seguridad con Spring Security, OAuth2 y Azure AD</li><li>Pruebas con JUnit 5 y Mockito</li></ul></article><article class="card"><h3>Antes de programar</h3><ul><li>Coordinación de equipos y plazos (producción audiovisual)</li><li>Escuchar a usuarios no técnicos y entender qué necesitan (atención al cliente)</li><li>Inglés C1: nueve meses trabajando a jornada completa en Londres</li></ul></article><article class="card"><h3>Cómo trabajo</h3><ul><li>Programo a diario con GitHub Copilot y Claude Code, revisando todo lo que proponen</li><li>Scrum, Git y revisiones de código</li><li>Vivo en Granada y puedo trabajar en remoto o de forma presencial allí</li></ul></article></div><!-- PRERENDER:perfil:END --></div>
     <div class="pager" id="pager"></div>
+    <div id="print-all" class="print-only"></div>
     <noscript><!-- PRERENDER:rest:START --><section class="nojs-sec" id="s-experiencia"><h2>Experiencia</h2><p class="lead">Mi trayectoria profesional, de la más reciente a la más antigua.</p><div class="grid"><article class="card"><h3>Desarrollador backend Java · Cívica Software</h3><p class="when">Prácticas · Granada · <span class="nw">dic. 2025 – jun. 2026</span></p><ul><li>Desarrollo del backend de CiviDesk, una aplicación interna de reserva de puestos (lo explico en detalle en Proyectos)</li><li>Java 21 y Spring Boot 3.5 con arquitectura hexagonal y DDD</li><li>API REST, inicio de sesión con Azure AD, PostgreSQL y pruebas con JUnit y Mockito</li><li>Trabajo en equipo con Scrum y colaboración con el frontend en Vue 3</li></ul><div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">PostgreSQL</span><span class="chip">Azure AD</span><span class="chip">Vue 3</span></div></article><article class="card"><h3>Atención al cliente</h3><p class="when">Granada · <span class="nw">oct. 2020 – oct. 2024</span></p><ul><li>Atención a clientes y resolución de incidencias</li><li>Comunicación con personas no técnicas y trabajo en equipo</li></ul></article><article class="card"><h3>Productor y coordinador de eventos · FreakAV</h3><p class="when">Granada · <span class="nw">oct. 2019 – may. 2020</span></p><ul><li>Coordinación de la producción del evento «Set de rodaje inclusivo»: planificación, presupuesto y equipo técnico</li><li>Comunicación entre departamentos y resolución de imprevistos</li></ul></article><article class="card"><h3>Experiencia internacional en Londres</h3><p class="when">oct. 2017 – jun. 2018</p><ul><li>Trato diario con clientes de distintos países, siempre en inglés</li><li>Trabajo en equipo a jornada completa en un entorno internacional</li><li>Experiencia que me llevó a un nivel de inglés C1</li></ul></article></div></section><section class="nojs-sec" id="s-proyectos"><h2>Proyectos</h2><p class="lead">Proyectos en los que he trabajado.</p>
 <h3 class="sec">CiviDesk · Cívica Software</h3><p class="lead">Sistema corporativo de reserva de puestos y gestión de oficinas, desarrollado internamente para sustituir una herramienta externa de pago. Trabajé en el backend durante mis prácticas.</p>
 <div class="stats"><div class="stat"><b>5</b><span>módulos verticales</span></div><div class="stat"><b>15+</b><span>endpoints REST</span></div><div class="stat"><b>0</b><span>dependencias de Spring en el dominio</span></div><div class="stat"><b>1</b><span>herramienta de pago sustituida</span></div></div>
@@ -639,6 +655,11 @@ function drawTheme(){const light=document.documentElement.dataset.theme==='light
 document.getElementById('b-theme').addEventListener('click',()=>{const r=document.documentElement;
   if(r.dataset.theme==='light')delete r.dataset.theme;else r.dataset.theme='light';
   try{localStorage.setItem('gr-theme',r.dataset.theme||'dark')}catch(e){}drawTheme()});
+/* Al imprimir se incluyen todas las secciones, no solo la abierta. */
+addEventListener('beforeprint',()=>{const el=document.getElementById('print-all');
+  el.innerHTML=ORDER.map(k=>`<section>${B[k][lang]()}</section>`).join('');
+  el.querySelectorAll('.flow,#cform,.links,.more').forEach(e=>e.remove())});
+addEventListener('afterprint',()=>{document.getElementById('print-all').innerHTML=''});
 document.getElementById('l-es').addEventListener('click',()=>setLang('es'));
 document.getElementById('l-en').addEventListener('click',()=>setLang('en'));
 const fromHash=()=>{const h=location.hash.slice(1)||ORDER[0];if(B[h]&&h!==cur){cur=h;render()}};
