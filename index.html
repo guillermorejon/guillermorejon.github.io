@@ -502,6 +502,7 @@ function render(){
   svg.querySelectorAll('.port').forEach(g=>g.classList.toggle('on',g.dataset.k===cur));
   document.querySelectorAll('#eps .ep').forEach(e=>e.dataset.k===cur?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));showActiveTab();
   document.getElementById('live').textContent=`${b.m} ${lang==='es'?'sección':'section'} ${S[lang].ports[cur]}: 200 OK`;
+  track('/api'+EN_PATH[cur],S.en.ports[cur],true);
   drawPager();
 }
 function drawPager(){
@@ -557,6 +558,7 @@ function renderError(status,error,method,path,message,allow){
 }
 function runCmd(raw){
   if(!raw.trim())return;
+  track('console: '+raw.trim().slice(0,60),'console',true);
   const {m,path}=parseCmd(raw);
   if(!path)return renderError(400,'Bad Request',m,'?',lang==='es'?'Falta la ruta. Ejemplo: GET /api/proyectos':'Missing path. Example: GET /api/projects');
   const r=routeOf(path);
@@ -660,6 +662,14 @@ addEventListener('beforeprint',()=>{const el=document.getElementById('print-all'
   el.innerHTML=ORDER.map(k=>`<section>${B[k][lang]()}</section>`).join('');
   el.querySelectorAll('.flow,#cform,.links,.more').forEach(e=>e.remove())});
 addEventListener('afterprint',()=>{document.getElementById('print-all').innerHTML=''});
+/* Analítica sin cookies con GoatCounter (gratis para uso personal, no necesita banner de cookies).
+   TODO: crea una cuenta en https://www.goatcounter.com, elige un código (p. ej. "guillermorejon") y ponlo aquí.
+   Mientras esté vacío no se carga nada. Cuenta visitas, secciones vistas (como /api/...), descargas del CV y rutas de la consola. */
+const GOATCOUNTER_CODE="";
+function track(path,title,event){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path,title,event:!!event})}catch(e){}}
+if(GOATCOUNTER_CODE&&!/^(localhost|127\.|file)/.test(location.hostname||'file')){
+  const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter=`https://${GOATCOUNTER_CODE}.goatcounter.com/count`;document.head.appendChild(g)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href$=".pdf"]');if(a)track('cv-download-'+lang,'CV '+lang,true)});
 document.getElementById('l-es').addEventListener('click',()=>setLang('es'));
 document.getElementById('l-en').addEventListener('click',()=>setLang('en'));
 const fromHash=()=>{const h=location.hash.slice(1)||ORDER[0];if(B[h]&&h!==cur){cur=h;render()}};
