@@ -172,7 +172,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 #body{animation:in .35s ease}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.cap{display:none}}
+@media(max-width:600px){.cap{display:none}
+  /* En móvil el diagrama quedaba con textos de ~8 px: se oculta y se navega con las pestañas de endpoints */
+  .hero .fig,.hero .navbox{display:none}
+  .intro h1{font-size:34px}
+  .viewer .wrap{gap:16px}
+  .req{font-size:13px;padding:10px 12px}
+  .view{margin-left:0}
+}
+html{scroll-padding-top:84px}
 @media(prefers-reduced-motion:reduce){#body,.hint::before,.avail i,#hex.idle .port polygon{animation:none}}
 </style>
 </head>
@@ -430,7 +438,7 @@ function render(){
   document.getElementById('req').innerHTML=`<span>${b.m} /api${lang==='en'?(EN_PATH[cur]||b.p):b.p}</span><span class="ok">200 OK</span><span class="ms" title="${lang==='es'?'Tiempo real de render en tu navegador':'Real render time in your browser'}">${ms<10?ms.toFixed(1):Math.round(ms)} ms</span>${viewToggle()}${headersHtml(view)}`;
   document.querySelectorAll('#req [data-v]').forEach(x=>x.addEventListener('click',()=>{view=x.dataset.v;try{localStorage.setItem('gr-view',view)}catch(e){}render()}));
   svg.querySelectorAll('.port').forEach(g=>g.classList.toggle('on',g.dataset.k===cur));
-  document.querySelectorAll('#eps .ep').forEach(e=>e.dataset.k===cur?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));
+  document.querySelectorAll('#eps .ep').forEach(e=>e.dataset.k===cur?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));showActiveTab();
   document.getElementById('live').textContent=`${b.m} ${lang==='es'?'sección':'section'} ${S[lang].ports[cur]}: 200 OK`;
   drawPager();
 }
@@ -440,17 +448,23 @@ function drawPager(){
   pg.innerHTML=(prev?`<button data-k="${prev}"><small>${lang==='es'?'← Anterior':'← Previous'}</small><b>${t.ports[prev]}</b></button>`:'')+(next?`<button class="nx" data-k="${next}"><small>${lang==='es'?'Siguiente sección · '+(i+2)+' de 6':'Next section · '+(i+2)+' of 6'} →</small><b>${t.ports[next]}</b></button>`:`<button class="nx" data-k="${ORDER[0]}"><small>${lang==='es'?'Has visto todo · volver al inicio':'You\'ve seen it all · back to start'}</small><b>${t.ports[ORDER[0]]}</b></button>`);
   pg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.k,false);document.querySelector('.tabbar').scrollIntoView({behavior:'smooth'})}));
 }
+/* Solo baja hasta el contenido si apenas se ve: evita saltos que desorientan. */
+function toContent(smooth){const m=document.getElementById('main'),r=m.getBoundingClientRect();
+  if(r.top>innerHeight*.55||r.top<0)document.querySelector('.tabbar').scrollIntoView({behavior:smooth?'smooth':'auto'})}
+/* En móvil las pestañas se desplazan en horizontal: deja la activa a la vista. */
+function showActiveTab(){const e=document.querySelector('#eps [aria-current=page]'),bar=document.getElementById('eps');if(!e)return;
+  const l=e.offsetLeft-bar.offsetLeft,r=l+e.offsetWidth;if(l<bar.scrollLeft||r>bar.scrollLeft+bar.clientWidth)bar.scrollTo({left:l-16,behavior:'smooth'})}
 function go(k,anim){
   svg.classList.remove('idle');
   if(busy||!B[k])return;cur=k;
   if(location.hash!=='#'+k)history.pushState(null,'','#'+k);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const p=POS.find(q=>q.k===k),dot=document.getElementById('pkt');
-  if(!anim||reduce||!dot||!dot.animate){render();if(anim)document.querySelector('.tabbar').scrollIntoView();return}
+  if(!anim||reduce||!dot||!dot.animate){render();if(anim)toContent(false);return}
   busy=true;dot.style.opacity=1;
   const a=dot.animate([{transform:`translate(${p.x-C.x}px,${p.y-C.y}px)`},{transform:'translate(0,0)'},{transform:`translate(${p.x-C.x}px,${p.y-C.y}px)`}],{duration:900,easing:'ease-in-out'});
   setTimeout(render,450);
-  a.onfinish=()=>{dot.style.opacity=0;busy=false;document.querySelector('.tabbar').scrollIntoView({behavior:'smooth'})};
+  a.onfinish=()=>{dot.style.opacity=0;busy=false;toContent(true)};
 }
 /* Consola: interpreta "GET /api/x", "curl -X POST https://.../api/x" o solo "/api/x". */
 const EXTRA={};   // rutas especiales (easter eggs), se rellenan más abajo
