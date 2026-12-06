@@ -26,7 +26,7 @@ a{color:inherit}
 header.band{padding-block:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .brand{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:18px;text-decoration:none}
 .lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
-.lang button{all:unset;cursor:pointer;padding:8px 14px;min-height:28px;font-weight:600;font-size:14px}
+.lang button{all:unset;cursor:pointer;display:inline-flex;align-items:center;padding:0 14px;min-height:40px;min-width:24px;justify-content:center;font-weight:600;font-size:14px}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .lang button:focus-visible,.ep:focus-visible,.cta:focus-visible{outline:3px solid #2fbf71;outline-offset:2px}
 .hero{background:var(--mint);color:var(--mintink);position:relative;overflow:hidden;isolation:isolate}
@@ -84,7 +84,10 @@ header.band{padding-block:22px;display:flex;align-items:center;justify-content:s
 .eps{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .ep{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:10px;font-weight:600;font-size:15px;background:var(--bg);color:var(--ink)}
 .ep b{font:500 12px "JetBrains Mono",monospace;padding:2px 6px;border-radius:5px;background:var(--mint);color:var(--mintink)}
-.ep[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ep[aria-pressed=true],.ep[aria-current=page]{background:var(--ink);color:var(--bg)}
+.ep:disabled{opacity:.4;cursor:not-allowed;border-style:dashed}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;padding:10px 16px;border-radius:10px;background:#2fbf71;color:#0b0c0d;font-weight:700}
+.skip:focus{top:12px}
 .viewer .wrap{display:grid;gap:22px}
 .req{font:500 14px "JetBrains Mono",monospace;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:12px 16px;border:2px solid var(--ink);border-radius:12px}
 .req .ok{background:#2fbf71;color:#0b0c0d;padding:2px 8px;border-radius:6px}
@@ -174,18 +177,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 </style>
 </head>
 <body>
+<a class="skip" href="#main" id="t-skip">Saltar al contenido</a>
 <header class="band wrap">
   <a class="brand" href="#perfil">Guillermo Rejón Roldán</a>
   <div class="hdr-r">
   <a class="btn solid" id="b-cv" href="Guillermo_Rejon_Roldan_CV.pdf" target="_blank" rel="noopener">Descargar CV</a>
   <a class="btn" id="b-gh" href="#">GitHub</a>
   <div class="lang" role="group" aria-label="Idioma / Language">
-    <button id="l-es" aria-pressed="true">ES</button><button id="l-en" aria-pressed="false">EN</button>
+    <button id="l-es" aria-pressed="true" lang="es" aria-label="Español">ES</button><button id="l-en" aria-pressed="false" lang="en" aria-label="English">EN</button>
   </div>
   </div>
 </header>
 
-<section class="hero band">
+<section class="hero band" aria-labelledby="t-h1">
   <canvas id="bg" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="intro">
@@ -199,14 +203,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       <div class="ctas"><a class="cta" id="t-mail" href="mailto:rejoncoder@gmail.com?subject=Oportunidad%20backend">Escríbeme</a><a class="cta ghost" id="t-cta" href="https://www.linkedin.com/in/guillermo-rejon-roldan" target="_blank" rel="noopener">Ver mi LinkedIn</a></div>
     </div>
     <div>
-      <div class="fig"><svg id="hex" viewBox="0 0 800 580" role="img" aria-labelledby="hex-t"><title id="hex-t">Diagrama de arquitectura hexagonal con las secciones del portfolio</title></svg></div>
+      <div class="fig"><svg id="hex" viewBox="0 0 800 580" role="group" aria-labelledby="hex-t"><title id="hex-t">Diagrama de arquitectura hexagonal con las secciones del portfolio</title></svg></div>
       <div class="navbox"><p class="hint" id="t-hint">Para navegar por mi perfil, <b>pulsa un hexágono</b> o usa los <b>endpoints</b> (las pestañas que tienes justo debajo).</p></div>
     </div>
   </div>
 </section>
 
-<nav class="tabbar" aria-label="Secciones"><div class="wrap eps" id="eps" role="tablist"></div></nav>
-<section class="viewer band" aria-live="polite">
+<nav class="tabbar" aria-label="Secciones" id="nav-secs"><div class="wrap eps" id="eps"></div></nav>
+<main id="main" tabindex="-1" class="viewer band">
+  <p id="live" class="sr-only" aria-live="polite"></p>
   <div class="wrap">
     <form class="console" id="console" autocomplete="off">
       <label for="cmd" class="sr-only" id="t-cmdl">Escribe una petición</label>
@@ -220,7 +225,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     <div id="body"></div>
     <div class="pager" id="pager"></div>
   </div>
-</section>
+</main>
 
 <footer class="band">
   <div class="wrap">
@@ -369,7 +374,7 @@ function drawSvg(){
   <polygon class="ring" points="${hexPts(C.x,C.y,205)}"/>
   ${POS.map(p=>`<line class="wire" x1="${p.x}" y1="${p.y}" x2="${C.x}" y2="${C.y}"/>`).join('')}
   <g class="core"><polygon points="${hexPts(C.x,C.y,R)}"/>${hasPhoto?`<clipPath id="core-cp"><polygon points="${hexPts(C.x,C.y,R-5)}"/></clipPath><image href="${PHOTO}" x="${C.x-R}" y="${C.y-R}" width="${2*R}" height="${2*R}" preserveAspectRatio="xMidYMid slice" clip-path="url(#core-cp)"><title>${lang==='es'?'Foto de Guillermo Rejón':'Photo of Guillermo Rejón'}</title></image><text class="photo-name" x="${C.x}" y="${C.y+R-24}" text-anchor="middle" font-size="18">${t.core[1]}</text>`:`<text x="${C.x}" y="${C.y+9}" text-anchor="middle" font-size="27">${t.core[1]}</text>`}</g>
-  ${POS.map(p=>`<g class="port${p.k===cur?' on':''}" data-k="${p.k}" tabindex="0" role="button" aria-label="${t.ports[p.k]}"><polygon points="${hexPts(p.x,p.y,70)}"/><text x="${p.x}" y="${p.y+7}" text-anchor="middle">${t.ports[p.k]}</text></g>`).join('')}
+  ${POS.map(p=>`<g class="port${p.k===cur?' on':''}" data-k="${p.k}" tabindex="0" role="button" aria-label="${t.ports[p.k]}${lang==='es'?' (ir a la sección)':' (go to section)'}"><polygon points="${hexPts(p.x,p.y,70)}"/><text x="${p.x}" y="${p.y+7}" text-anchor="middle">${t.ports[p.k]}</text></g>`).join('')}
   <circle id="pkt" r="10" cx="${C.x}" cy="${C.y}"/>`;
   svg.querySelectorAll('.port').forEach(g=>{
     g.addEventListener('click',()=>go(g.dataset.k,true));
@@ -378,7 +383,7 @@ function drawSvg(){
 }
 function drawEps(){
   const t=S[lang];
-  document.getElementById('eps').innerHTML=ORDER.map((k,i)=>`<button class="ep" data-k="${k}" aria-pressed="${k===cur}"><span class="n">${i+1}</span>${t.ports[k]}<b>${B[k].m}</b></button>`).join('');
+  document.getElementById('eps').innerHTML=ORDER.map((k,i)=>`<button class="ep" data-k="${k}"${k===cur?' aria-current="page"':''}><span class="n">${i+1}</span>${t.ports[k]}<b>${B[k].m}</b></button>`).join('');
   document.querySelectorAll('#eps .ep').forEach(b=>b.addEventListener('click',()=>go(b.dataset.k,true)));
 }
 const EN_PATH={perfil:"/profile",experiencia:"/experience",proyectos:"/projects",stack:"/stack",formacion:"/education",contacto:"/contact"};
@@ -425,7 +430,8 @@ function render(){
   document.getElementById('req').innerHTML=`<span>${b.m} /api${lang==='en'?(EN_PATH[cur]||b.p):b.p}</span><span class="ok">200 OK</span><span class="ms" title="${lang==='es'?'Tiempo real de render en tu navegador':'Real render time in your browser'}">${ms<10?ms.toFixed(1):Math.round(ms)} ms</span>${viewToggle()}${headersHtml(view)}`;
   document.querySelectorAll('#req [data-v]').forEach(x=>x.addEventListener('click',()=>{view=x.dataset.v;try{localStorage.setItem('gr-view',view)}catch(e){}render()}));
   svg.querySelectorAll('.port').forEach(g=>g.classList.toggle('on',g.dataset.k===cur));
-  document.querySelectorAll('#eps .ep').forEach(e=>e.setAttribute('aria-pressed',e.dataset.k===cur));
+  document.querySelectorAll('#eps .ep').forEach(e=>e.dataset.k===cur?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));
+  document.getElementById('live').textContent=`${b.m} ${lang==='es'?'sección':'section'} ${S[lang].ports[cur]}: 200 OK`;
   drawPager();
 }
 function drawPager(){
@@ -470,6 +476,7 @@ function renderError(status,error,method,path,message,allow){
   req.innerHTML=`<span>${esc(method)} ${esc(path)}</span><span class="ok">${status} ${error}</span>${allow?`<span class="ms">Allow: ${allow}</span>`:''}`;
   const o={timestamp:new Date().toISOString(),status,error,message,path};
   const body=document.getElementById('body');body.innerHTML=`<pre class="json" tabindex="0"><code>${hlJson(o)}</code></pre>`;
+  document.getElementById('live').textContent=`${status} ${error}: ${message}`;
   document.getElementById('pager').innerHTML='';
 }
 function runCmd(raw){
@@ -486,6 +493,7 @@ function renderCustom(method,path,status,bodyHtml,extra){
   const req=document.getElementById('req');req.classList.remove('err');
   req.innerHTML=`<span>${esc(method)} ${esc(path)}</span><span class="ok">${status}</span>${extra?`<span class="ms">${extra}</span>`:''}`;
   document.getElementById('body').innerHTML=bodyHtml;document.getElementById('pager').innerHTML='';
+  document.getElementById('live').textContent=`${method} ${path}: ${status}`;
 }
 const onlyGet=(fn)=>(m,p)=>m==='GET'?fn(m,p):renderError(405,'Method Not Allowed',m,p,lang==='es'?'Esta ruta solo acepta GET.':'This route only accepts GET.','GET');
 /* Rutas especiales: guiños para quien conoce Spring Boot */
@@ -557,6 +565,9 @@ function setLang(l){
   document.getElementById('t-hint').innerHTML=t.hint;
   document.getElementById('l-es').setAttribute('aria-pressed',l==='es');
   document.getElementById('l-en').setAttribute('aria-pressed',l==='en');
+  document.getElementById('t-skip').textContent=l==='es'?'Saltar al contenido':'Skip to content';
+  document.getElementById('nav-secs').setAttribute('aria-label',l==='es'?'Secciones':'Sections');
+  document.querySelector('.lang').setAttribute('aria-label',l==='es'?'Idioma':'Language');
   drawLinks();drawSvg();drawEps();drawConsole();render();
 }
 document.getElementById('l-es').addEventListener('click',()=>setLang('es'));
