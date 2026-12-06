@@ -42,7 +42,11 @@ header.band{padding-block:22px;display:flex;align-items:center;justify-content:s
 .intro .focus{font:500 14px "JetBrains Mono",monospace;margin:-10px 0 18px;opacity:.85}
 .hook{display:block;font:700 clamp(20px,2.2vw,24px)/1.25 "Space Grotesk",system-ui,sans-serif;margin-bottom:10px}
 .meta{display:flex;flex-wrap:wrap;gap:8px 10px;font-size:15px;font-weight:500;margin-top:20px}
-.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--mintink);color:var(--mint);border-radius:999px;font-weight:600;text-decoration:none;margin-top:8px}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--mintink);color:var(--mint);border:2px solid var(--mintink);border-radius:999px;font-weight:600;text-decoration:none}
+.cta.ghost{background:transparent;color:var(--mintink)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.avail{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;background:color-mix(in srgb,#2fbf71 18%,transparent);border:1px solid #2fbf71}
+.avail i{width:8px;height:8px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 0 rgba(47,191,113,.6);animation:ping 1.6s infinite}
 .fig{position:relative;aspect-ratio:800/580;width:100%}
 .fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .port{cursor:pointer}
@@ -129,7 +133,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.cap{display:none}}
-@media(prefers-reduced-motion:reduce){#body,.hint::before,#hex.idle .port polygon{animation:none}}
+@media(prefers-reduced-motion:reduce){#body,.hint::before,.avail i,#hex.idle .port polygon{animation:none}}
 </style>
 </head>
 <body>
@@ -148,12 +152,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   <canvas id="bg" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="intro">
+      <p class="avail"><i aria-hidden="true"></i><span id="t-avail">Disponible · incorporación inmediata</span></p>
       <h1 id="t-h1">Hola, soy Guillermo.</h1>
       <p class="role" id="t-role">Desarrollador backend · Java y Spring Boot</p>
       <p class="focus" id="t-focus">Arquitectura hexagonal · DDD · API REST</p>
       <p id="t-p1"><strong class="hook">Antes coordinaba rodajes con plazos imposibles. Ahora diseño backends donde cada pieza tiene su sitio.</strong></p>
       <p id="t-p2">De la producción audiovisual me traigo organizar equipos, hablar con gente no técnica y entregar a tiempo. Busco un equipo donde aportar eso desde el primer día y seguir creciendo.</p>
       <div class="meta"><span id="t-loc">Granada, España</span><span aria-hidden="true">·</span><span id="t-en">Inglés C1</span></div>
+      <div class="ctas"><a class="cta" id="t-mail" href="mailto:rejoncoder@gmail.com?subject=Oportunidad%20backend">Escríbeme</a><a class="cta ghost" id="t-cta" href="https://www.linkedin.com/in/guillermo-rejon-roldan" target="_blank" rel="noopener">Ver mi LinkedIn</a></div>
     </div>
     <div>
       <div class="fig"><svg id="hex" viewBox="0 0 800 580" role="img" aria-labelledby="hex-t"><title id="hex-t">Diagrama de arquitectura hexagonal con las secciones del portfolio</title></svg></div>
@@ -173,7 +179,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 
 <footer class="band">
   <div class="wrap">
-    <span>rejoncoder@gmail.com · <a href="https://www.linkedin.com/in/guillermo-rejon-roldan">linkedin.com/in/guillermo-rejon-roldan</a></span>
+    <span><a href="mailto:rejoncoder@gmail.com">rejoncoder@gmail.com</a> · <a href="https://www.linkedin.com/in/guillermo-rejon-roldan">linkedin.com/in/guillermo-rejon-roldan</a></span>
   </div>
 </footer>
 
@@ -183,13 +189,13 @@ const S={
 es:{h1:"Hola, soy Guillermo.",role:"Desarrollador backend · Java y Spring Boot",focus:"Arquitectura hexagonal · DDD · API REST",
 p1:"<strong class='hook'>Antes coordinaba rodajes con plazos imposibles. Ahora diseño backends donde cada pieza tiene su sitio.</strong>",
 p2:"De la producción audiovisual me traigo organizar equipos, hablar con gente no técnica y entregar a tiempo. Busco un equipo donde aportar eso desde el primer día y seguir creciendo.",
-loc:"Granada, España",cta:"Ver mi LinkedIn",hint:"Para navegar por mi perfil, <b>pulsa un hexágono</b> o usa los <b>endpoints</b> (las pestañas que tienes justo debajo).",
+loc:"Granada, España",cta:"Ver mi LinkedIn",avail:"Disponible · incorporación inmediata",mail:"Escríbeme",subj:"Oportunidad backend",hint:"Para navegar por mi perfil, <b>pulsa un hexágono</b> o usa los <b>endpoints</b> (las pestañas que tienes justo debajo).",
 core:["Dominio","Guillermo"],cap:["Adaptadores de entrada","Adaptadores de salida"],
 ports:{perfil:"Perfil",experiencia:"Experiencia",proyectos:"Proyectos",stack:"Stack",formacion:"Formación",contacto:"Contacto"}},
 en:{h1:"Hi, I'm Guillermo.",role:"Backend developer · Java and Spring Boot",focus:"Hexagonal architecture · DDD · REST APIs",
 p1:"<strong class='hook'>I used to run film shoots on impossible deadlines. Now I design backends where every piece has its place.</strong>",
 p2:"From audiovisual production I bring team coordination, talking to non-technical people and shipping on time. I'm looking for a team where I can contribute that from day one and keep growing.",
-loc:"Granada, Spain",cta:"See my LinkedIn",hint:"To explore my profile, <b>click a hexagon</b> or use the <b>endpoints</b> (the tabs just below).",
+loc:"Granada, Spain",cta:"See my LinkedIn",avail:"Available · can start right away",mail:"Email me",subj:"Backend opportunity",hint:"To explore my profile, <b>click a hexagon</b> or use the <b>endpoints</b> (the tabs just below).",
 core:["Domain","Guillermo"],cap:["Driving adapters","Driven adapters"],
 ports:{perfil:"Profile",experiencia:"Experience",proyectos:"Projects",stack:"Stack",formacion:"Education",contacto:"Contact"}}};
 
@@ -229,8 +235,8 @@ formacion:{m:"GET",p:"/formacion",ms:11,
 es:()=>`<h2>Formación</h2><p class="lead">Estudios e idiomas.</p><div class="grid">${card("Máster en Programación y Desarrollo de Aplicaciones Web","Centro de Estudios Cámara de Comercio de Granada · nov. 2024 – jul. 2025",["Backend con Java y Spring Boot, frontend con Angular, HTML, CSS y JavaScript","Programación orientada a objetos, arquitectura por capas, Git y Scrum"])}${card("Técnico Especialista en Animación 3D, Videojuegos y Entornos Interactivos","ESCAV · nov. 2018 – jun. 2020",null)}${card("Técnico Superior en Producción Audiovisual y Espectáculos","ESCAV · nov. 2018 – jun. 2020",null)}${card("Idiomas","",["Español: nativo","Inglés: C1, nueve meses trabajando a jornada completa en Londres (2017–2018)"])}</div>`,
 en:()=>`<h2>Education</h2><p class="lead">Studies and languages.</p><div class="grid">${card("Master's Degree in Programming and Web Application Development","Centro de Estudios Cámara de Comercio de Granada · Nov 2024 – Jul 2025",["Backend with Java and Spring Boot, frontend with Angular, HTML, CSS and JavaScript","Object-oriented programming, layered architecture, Git and Scrum"])}${card("Specialist Technician in 3D Animation, Video Games and Interactive Environments","ESCAV · Nov 2018 – Jun 2020",null)}${card("Higher Technician in Audiovisual and Live Show Production","ESCAV · Nov 2018 – Jun 2020",null)}${card("Languages","",["Spanish: native","English: C1, nine months working full-time in London (2017–2018)"])}</div>`},
 contacto:{m:"POST",p:"/contacto",ms:21,
-es:()=>`<h2>¿Hablamos?</h2><p class="lead">Si crees que puedo encajar en tu equipo, escríbeme. Puedo trabajar en remoto o en Granada y tengo disponibilidad inmediata.</p><div class="grid">${card("Correo","",["rejoncoder@gmail.com"])}${card("LinkedIn","",["<a href='https://www.linkedin.com/in/guillermo-rejon-roldan'>linkedin.com/in/guillermo-rejon-roldan</a>"])}${card("Ubicación","",["Granada, España · abierto a trabajo en remoto"])}</div>`,
-en:()=>`<h2>Let's talk</h2><p class="lead">If you think I could be a good fit for your team, get in touch. I can work remotely or in Granada and I'm available right away.</p><div class="grid">${card("Email","",["rejoncoder@gmail.com"])}${card("LinkedIn","",["<a href='https://www.linkedin.com/in/guillermo-rejon-roldan'>linkedin.com/in/guillermo-rejon-roldan</a>"])}${card("Location","",["Granada, Spain · open to remote work"])}</div>`}};
+es:()=>`<h2>¿Hablamos?</h2><p class="lead">Si crees que puedo encajar en tu equipo, escríbeme. Puedo trabajar en remoto o en Granada y tengo disponibilidad inmediata.</p><div class="grid">${card("Correo","",["<a href='mailto:rejoncoder@gmail.com'>rejoncoder@gmail.com</a>"])}${card("LinkedIn","",["<a href='https://www.linkedin.com/in/guillermo-rejon-roldan'>linkedin.com/in/guillermo-rejon-roldan</a>"])}${card("Ubicación","",["Granada, España · abierto a trabajo en remoto"])}</div>`,
+en:()=>`<h2>Let's talk</h2><p class="lead">If you think I could be a good fit for your team, get in touch. I can work remotely or in Granada and I'm available right away.</p><div class="grid">${card("Email","",["<a href='mailto:rejoncoder@gmail.com'>rejoncoder@gmail.com</a>"])}${card("LinkedIn","",["<a href='https://www.linkedin.com/in/guillermo-rejon-roldan'>linkedin.com/in/guillermo-rejon-roldan</a>"])}${card("Location","",["Granada, Spain · open to remote work"])}</div>`}};
 
 const MODS={es:[["reservation","Ciclo de vida de la reserva: crear, confirmar, cancelar y consultar las mías, con validación de disponibilidad."],["desk","Puestos de trabajo, disponibilidad por fecha y mapa de la oficina."],["office","Oficinas y su configuración."],["user","Usuarios sincronizados con Microsoft Graph, fotos de perfil y búsqueda con Lucene."],["shared","Seguridad OIDC, usuario actual, eventos, excepciones comunes y auditoría."]],
 en:[["reservation","Booking lifecycle: create, confirm, cancel and list my bookings, with availability validation."],["desk","Desks, availability by date and the office map."],["office","Offices and their configuration."],["user","Users synced from Microsoft Graph, profile photos and Lucene search."],["shared","OIDC security, current user, events, common exceptions and auditing."]]};
@@ -342,8 +348,9 @@ function setLang(l){
   lang=l;try{localStorage.setItem('gr-lang',l)}catch(e){}
   document.documentElement.lang=l;
   const t=S[l];
-  for(const id of ['h1','role','focus','p2','loc'])document.getElementById('t-'+id).textContent=t[id];
+  for(const id of ['h1','role','focus','p2','loc','avail','mail','cta'])document.getElementById('t-'+id).textContent=t[id];
   document.getElementById('t-p1').innerHTML=t.p1;
+  document.getElementById('t-mail').href='mailto:rejoncoder@gmail.com?subject='+encodeURIComponent(t.subj);
   document.getElementById('t-en').textContent=l==='es'?'Inglés C1':'English C1';
   document.getElementById('t-hint').innerHTML=t.hint;
   document.getElementById('l-es').setAttribute('aria-pressed',l==='es');
