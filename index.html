@@ -89,6 +89,15 @@ header.band{padding-block:22px;display:flex;align-items:center;justify-content:s
 .req{font:500 14px "JetBrains Mono",monospace;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:12px 16px;border:2px solid var(--ink);border-radius:12px}
 .req .ok{background:#2fbf71;color:#0b0c0d;padding:2px 8px;border-radius:6px}
 .req .ms{color:var(--soft)}
+.req.err .ok{background:#ff6b6b}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.console{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 8px 8px 16px;border:2px dashed var(--ink);border-radius:12px;font:500 14px "JetBrains Mono",monospace}
+.console .ps{color:#2fbf71;font-weight:700}
+.console input{flex:1 1 200px;min-height:40px;background:transparent;border:0;color:var(--ink);font:inherit;outline:none}
+.console:focus-within{border-style:solid;outline:3px solid #2fbf71;outline-offset:2px}
+.console .ep{min-height:40px}
+.chint{flex-basis:100%;margin:0;font:13px/1.5 Inter,system-ui,sans-serif;color:var(--soft)}
+.chint code{font:12.5px "JetBrains Mono",monospace;color:var(--ink)}
 .hdrs{flex-basis:100%;font-size:13px}.hdrs summary{cursor:pointer;color:var(--soft);width:max-content}
 .hdrs dl{margin:8px 0 0;display:grid;gap:2px}.hdrs dl div{display:flex;gap:8px;flex-wrap:wrap}.hdrs dt{color:#7ee2a8}.hdrs dd{margin:0}
 .view{margin-left:auto;display:flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden;font-family:Inter,system-ui,sans-serif}
@@ -183,6 +192,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 <nav class="tabbar" aria-label="Secciones"><div class="wrap eps" id="eps" role="tablist"></div></nav>
 <section class="viewer band" aria-live="polite">
   <div class="wrap">
+    <form class="console" id="console" autocomplete="off">
+      <label for="cmd" class="sr-only" id="t-cmdl">Escribe una petición</label>
+      <span class="ps" aria-hidden="true">$</span>
+      <input id="cmd" list="routes" spellcheck="false" autocapitalize="off" placeholder="GET /api/proyectos">
+      <datalist id="routes"></datalist>
+      <button type="submit" class="ep" id="t-send">Enviar</button>
+      <p class="chint" id="t-chint">Escribe una petición como en una terminal. Prueba también con <code>curl</code> o con una ruta que no exista.</p>
+    </form>
     <div class="req" id="req"></div>
     <div id="body"></div>
     <div class="pager" id="pager"></div>
@@ -383,6 +400,7 @@ document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('.h
 function render(){
   const b=B[cur];
   const body=document.getElementById('body');body.style.animation='none';body.offsetHeight;body.style.animation='';
+  document.getElementById('req').classList.remove('err');
   const t0=performance.now();
   if(view==='json')body.innerHTML=`<pre class="json" tabindex="0" aria-label="JSON"><code>${hlJson(sectionJson(cur))}</code></pre>`;
   else{body.innerHTML=b[lang]();drawFlow()}
@@ -412,6 +430,52 @@ function go(k,anim){
   setTimeout(render,450);
   a.onfinish=()=>{dot.style.opacity=0;busy=false;document.querySelector('.tabbar').scrollIntoView({behavior:'smooth'})};
 }
+/* Consola: interpreta "GET /api/x", "curl -X POST https://.../api/x" o solo "/api/x". */
+const EXTRA={};   // rutas especiales (easter eggs), se rellenan más abajo
+function routeOf(path){
+  const p=path.replace(/^https?:\/\/[^/]+/i,'').replace(/[?#].*$/,'').replace(/\/+$/,'').toLowerCase()||'/';
+  for(const k of ORDER){const pa=['/api'+B[k].p,'/api'+EN_PATH[k],B[k].p,EN_PATH[k]];if(pa.includes(p))return {k,p}}
+  if(EXTRA[p])return {x:EXTRA[p],p};return {p};
+}
+function parseCmd(raw){
+  const tk=raw.trim().split(/\s+/).filter(Boolean);let m=null,path=null,curl=false,data=false;
+  for(let i=0;i<tk.length;i++){const t=tk[i];
+    if(i===0&&/^curl$/i.test(t)){curl=true;continue}
+    if(/^(-X|--request)$/.test(t)){m=(tk[++i]||'').toUpperCase();continue}
+    if(/^(-d|--data|--data-raw|-F)$/.test(t)){data=true;i++;continue}
+    if(/^-/.test(t))continue;
+    if(/^(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)$/i.test(t)&&!m){m=t.toUpperCase();continue}
+    if(!path)path=t.replace(/^['"]|['"]$/g,'');
+  }
+  return {m:m||(curl&&data?'POST':'GET'),path};
+}
+function renderError(status,error,method,path,message,allow){
+  const req=document.getElementById('req');req.classList.add('err');
+  req.innerHTML=`<span>${esc(method)} ${esc(path)}</span><span class="ok">${status} ${error}</span>${allow?`<span class="ms">Allow: ${allow}</span>`:''}`;
+  const o={timestamp:new Date().toISOString(),status,error,message,path};
+  const body=document.getElementById('body');body.innerHTML=`<pre class="json" tabindex="0"><code>${hlJson(o)}</code></pre>`;
+  document.getElementById('pager').innerHTML='';
+}
+function runCmd(raw){
+  if(!raw.trim())return;
+  const {m,path}=parseCmd(raw);
+  if(!path)return renderError(400,'Bad Request',m,'?',lang==='es'?'Falta la ruta. Ejemplo: GET /api/proyectos':'Missing path. Example: GET /api/projects');
+  const r=routeOf(path);
+  if(r.x)return r.x(m,r.p);
+  if(!r.k)return renderError(404,'Not Found',m,r.p,lang==='es'?`No hay ninguna sección en ${r.p}. Prueba GET /api/proyectos o pulsa ↓ para ver todas las rutas.`:`There is no section at ${r.p}. Try GET /api/projects or press ↓ to see every route.`);
+  if(m!==B[r.k].m)return renderError(405,'Method Not Allowed',m,r.p,lang==='es'?`Esta ruta solo acepta ${B[r.k].m}.`:`This route only accepts ${B[r.k].m}.`,B[r.k].m);
+  go(r.k,false);
+}
+function drawConsole(){
+  const t=lang==='es';
+  document.getElementById('t-cmdl').textContent=t?'Escribe una petición':'Type a request';
+  document.getElementById('t-send').textContent=t?'Enviar':'Send';
+  document.getElementById('t-chint').innerHTML=t?'Escribe una petición como en una terminal. Prueba también con <code>curl</code> o con una ruta que no exista.':'Type a request like in a terminal. Try <code>curl</code> too, or a route that doesn\'t exist.';
+  document.getElementById('cmd').placeholder=t?'GET /api/proyectos':'GET /api/projects';
+  const rs=ORDER.map(k=>`${B[k].m} /api${t?B[k].p:EN_PATH[k]}`).concat(Object.keys(EXTRA).filter(p=>EXTRA[p].list).map(p=>`${EXTRA[p].list} ${p}`));
+  document.getElementById('routes').innerHTML=rs.map(r=>`<option value="${r}"></option>`).join('');
+}
+document.getElementById('console').addEventListener('submit',e=>{e.preventDefault();runCmd(document.getElementById('cmd').value)});
 function setLang(l){
   lang=l;try{localStorage.setItem('gr-lang',l)}catch(e){}
   document.documentElement.lang=l;
@@ -423,7 +487,7 @@ function setLang(l){
   document.getElementById('t-hint').innerHTML=t.hint;
   document.getElementById('l-es').setAttribute('aria-pressed',l==='es');
   document.getElementById('l-en').setAttribute('aria-pressed',l==='en');
-  drawLinks();drawSvg();drawEps();render();
+  drawLinks();drawSvg();drawEps();drawConsole();render();
 }
 document.getElementById('l-es').addEventListener('click',()=>setLang('es'));
 document.getElementById('l-en').addEventListener('click',()=>setLang('en'));
