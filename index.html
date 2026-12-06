@@ -437,7 +437,7 @@ function drawPager(){
 function go(k,anim){
   svg.classList.remove('idle');
   if(busy||!B[k])return;cur=k;
-  if(location.hash!=='#'+k)history.replaceState(null,'','#'+k);
+  if(location.hash!=='#'+k)history.pushState(null,'','#'+k);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const p=POS.find(q=>q.k===k),dot=document.getElementById('pkt');
   if(!anim||reduce||!dot||!dot.animate){render();if(anim)document.querySelector('.tabbar').scrollIntoView();return}
@@ -561,8 +561,8 @@ function setLang(l){
 }
 document.getElementById('l-es').addEventListener('click',()=>setLang('es'));
 document.getElementById('l-en').addEventListener('click',()=>setLang('en'));
-const fromHash=()=>{const h=location.hash.slice(1);if(B[h]&&h!==cur){cur=h;render()}};
-addEventListener('hashchange',fromHash);
+const fromHash=()=>{const h=location.hash.slice(1)||ORDER[0];if(B[h]&&h!==cur){cur=h;render()}};
+addEventListener('hashchange',fromHash);addEventListener('popstate',fromHash);
 const h0=location.hash.slice(1);if(B[h0])cur=h0;
 setLang(lang);
 }
