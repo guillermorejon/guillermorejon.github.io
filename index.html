@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0c0d">
-<title>Guillermo Rejón · Portfolio</title>
-<meta name="description" content="Guillermo Rejón Roldán, desarrollador de software junior en Granada. Portfolio, proyectos y CV.">
+<title>Guillermo Rejón · Desarrollador backend Java y Spring Boot</title>
+<meta name="description" content="Guillermo Rejón Roldán, desarrollador backend Java y Spring Boot en Granada: arquitectura hexagonal, DDD y API REST. Portfolio, proyectos y CV.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -39,6 +39,7 @@ header.band{padding-block:22px;display:flex;align-items:center;justify-content:s
 .intro h1{font-size:clamp(36px,5.2vw,52px);margin-bottom:14px}
 .intro .role{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:500;font-size:clamp(18px,2vw,22px);margin:0 0 18px}
 .intro p{margin:0 0 14px;max-width:46ch}
+.intro .focus{font:500 14px "JetBrains Mono",monospace;margin:-10px 0 18px;opacity:.85}
 .hook{display:block;font:700 clamp(20px,2.2vw,24px)/1.25 "Space Grotesk",system-ui,sans-serif;margin-bottom:10px}
 .meta{display:flex;flex-wrap:wrap;gap:8px 10px;font-size:15px;font-weight:500;margin-top:20px}
 .cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--mintink);color:var(--mint);border-radius:999px;font-weight:600;text-decoration:none;margin-top:8px}
@@ -148,7 +149,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   <div class="wrap">
     <div class="intro">
       <h1 id="t-h1">Hola, soy Guillermo.</h1>
-      <p class="role" id="t-role">Desarrollador de software junior</p>
+      <p class="role" id="t-role">Desarrollador backend · Java y Spring Boot</p>
+      <p class="focus" id="t-focus">Arquitectura hexagonal · DDD · API REST</p>
       <p id="t-p1"><strong class="hook">Llegué al desarrollo de software después de formarme y trabajar en producción audiovisual.</strong></p>
       <p id="t-p2">Me interesan los equipos donde pueda seguir aprendiendo y aportar desde el primer día.</p>
       <div class="meta"><span id="t-loc">Granada, España</span><span aria-hidden="true">·</span><span id="t-en">Inglés C1</span></div>
@@ -178,13 +180,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 <script>
 {
 const S={
-es:{h1:"Hola, soy Guillermo.",role:"Desarrollador de software junior",
+es:{h1:"Hola, soy Guillermo.",role:"Desarrollador backend · Java y Spring Boot",focus:"Arquitectura hexagonal · DDD · API REST",
 p1:"<strong class='hook'>Llegué al desarrollo de software después de formarme y trabajar en producción audiovisual.</strong>",
 p2:"Me interesan los equipos donde pueda seguir aprendiendo y aportar desde el primer día.",
 loc:"Granada, España",cta:"Ver mi LinkedIn",hint:"Para navegar por mi perfil, <b>pulsa un hexágono</b> o usa los <b>endpoints</b> (las pestañas que tienes justo debajo).",
 core:["Dominio","Guillermo"],cap:["Adaptadores de entrada","Adaptadores de salida"],
 ports:{perfil:"Perfil",experiencia:"Experiencia",proyectos:"Proyectos",stack:"Stack",formacion:"Formación",contacto:"Contacto"}},
-en:{h1:"Hi, I'm Guillermo.",role:"Junior software developer",
+en:{h1:"Hi, I'm Guillermo.",role:"Backend developer · Java and Spring Boot",focus:"Hexagonal architecture · DDD · REST APIs",
 p1:"<strong class='hook'>I came to software development after training and working in audiovisual production.</strong>",
 p2:"I'm interested in teams where I can keep learning and contribute from day one.",
 loc:"Granada, Spain",cta:"See my LinkedIn",hint:"To explore my profile, <b>click a hexagon</b> or use the <b>endpoints</b> (the tabs just below).",
@@ -340,7 +342,7 @@ function setLang(l){
   lang=l;try{localStorage.setItem('gr-lang',l)}catch(e){}
   document.documentElement.lang=l;
   const t=S[l];
-  for(const id of ['h1','role','p2','loc'])document.getElementById('t-'+id).textContent=t[id];
+  for(const id of ['h1','role','focus','p2','loc'])document.getElementById('t-'+id).textContent=t[id];
   document.getElementById('t-p1').innerHTML=t.p1;
   document.getElementById('t-en').textContent=l==='es'?'Inglés C1':'English C1';
   document.getElementById('t-hint').innerHTML=t.hint;
