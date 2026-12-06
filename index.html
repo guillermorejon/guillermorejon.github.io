@@ -34,9 +34,16 @@
 <meta name="twitter:description" content="Portfolio construido como un sistema hexagonal: cada sección es un endpoint. Java 21, Spring Boot, DDD y API REST.">
 <meta name="twitter:image" content="https://guillermorejon.github.io/assets/og-image.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Guillermo Rejón Roldán", "jobTitle": "Desarrollador backend Java / Spring Boot", "url": "https://guillermorejon.github.io/", "email": "mailto:rejoncoder@gmail.com", "image": "https://guillermorejon.github.io/assets/og-image.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Granada", "addressCountry": "ES"}, "sameAs": ["https://www.linkedin.com/in/guillermo-rejon-roldan", "https://github.com/guillermorejon"], "knowsAbout": ["Java", "Spring Boot", "Arquitectura hexagonal", "Domain-Driven Design", "API REST", "Spring Security", "OAuth2", "PostgreSQL", "JUnit 5", "Mockito", "Angular", "Vue 3"], "knowsLanguage": ["es", "en"], "alumniOf": [{"@type": "EducationalOrganization", "name": "Centro de Estudios Cámara de Comercio de Granada"}, {"@type": "EducationalOrganization", "name": "ESCAV"}]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Fuentes servidas desde el propio dominio (Fontsource, subconjunto latin, licencia SIL OFL 1.1: ver assets/fonts/LICENSE-*.txt) */
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/space-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
 /* VOICE: claro y técnico, como un plano de arquitectura bien hecho; cercano en el texto.
    IDEA: la página es su propio sistema hexagonal: el dominio es Guillermo y cada puerto es una sección.
    PICTURE: diagrama de puertos y adaptadores; al pulsar un adaptador, una petición viaja al núcleo y vuelve la respuesta.
