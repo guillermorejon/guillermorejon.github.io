@@ -89,6 +89,12 @@ header.band{padding-block:22px;display:flex;align-items:center;justify-content:s
 .req{font:500 14px "JetBrains Mono",monospace;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:12px 16px;border:2px solid var(--ink);border-radius:12px}
 .req .ok{background:#2fbf71;color:#0b0c0d;padding:2px 8px;border-radius:6px}
 .req .ms{color:var(--soft)}
+.view{margin-left:auto;display:flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden;font-family:Inter,system-ui,sans-serif}
+.view button{all:unset;cursor:pointer;padding:4px 12px;font-size:13px;font-weight:600}
+.view button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.view button:focus-visible{outline:3px solid #2fbf71;outline-offset:-3px}
+.json{margin:0;padding:18px 20px;border:2px solid var(--rule);border-radius:14px;background:var(--card);font:500 13.5px/1.6 "JetBrains Mono",monospace;overflow:auto;max-height:75vh;white-space:pre-wrap;overflow-wrap:anywhere}
+.json .jk{color:#7ee2a8}.json .js{color:var(--ink)}.json .jn{color:#f5c26b}.json .jb{color:#8fb8ff}
 #body h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
 #body .lead{font-size:17px;max-width:68ch;margin:0 0 22px;color:var(--soft)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
@@ -341,11 +347,39 @@ function drawEps(){
   document.querySelectorAll('#eps .ep').forEach(b=>b.addEventListener('click',()=>go(b.dataset.k,true)));
 }
 const EN_PATH={perfil:"/profile",experiencia:"/experience",proyectos:"/projects",stack:"/stack",formacion:"/education",contacto:"/contact"};
+/* Vista JSON: se genera a partir del HTML de la sección, así nunca se desincroniza del contenido. */
+let view='html';try{if(localStorage.getItem('gr-view')==='json')view='json'}catch(e){}
+const txt=el=>el?el.textContent.replace(/\s+/g,' ').trim():undefined;
+function cardJson(c){const o={};const h=c.querySelector('h3');if(h)o.title=txt(h);const w=c.querySelector('.when');if(w)o.period=txt(w);
+  const bq=c.querySelector('blockquote');if(bq){o.quote=txt(bq);o.author=txt(c.querySelector('figcaption'))}
+  const li=[...c.querySelectorAll('li')].map(txt);if(li.length)o.details=li;
+  const ch=[...c.querySelectorAll('.chip')].map(txt);if(ch.length)o.tags=ch;
+  const a=[...c.querySelectorAll('.links a')].map(x=>x.href);if(a.length)o.links=a;return o}
+function sectionJson(k){
+  const root=document.createElement('div');root.innerHTML=B[k][lang]();
+  const o={};let t=o;
+  for(const el of root.children){
+    if(el.tagName==='H2')o.title=txt(el);
+    else if(el.matches('h3.sec')){o.sections=o.sections||[];t={name:txt(el)};o.sections.push(t)}
+    else if(el.matches('p.lead'))t[t.summary?'description':'summary']=txt(el);
+    else if(el.matches('.stats'))t.stats=Object.fromEntries([...el.querySelectorAll('.stat')].map(x=>[txt(x.querySelector('span')),txt(x.querySelector('b'))]));
+    else if(el.matches('.mods'))t.modules=Object.fromEntries([...el.querySelectorAll('.mod')].map(x=>[txt(x.querySelector('h4')),txt(x.querySelector('p'))]));
+    else if(el.matches('.flow'))t.walkthrough=Object.values(FLOWS[lang]).map(f=>({name:f.t,steps:f.s.map(x=>`${LANES[lang][x[0]]}: ${x[1]}`)}));
+    else if(el.matches('.grid'))t.items=[...el.querySelectorAll('.card')].map(cardJson);
+    else if(el.matches('.more'))o.github=LINKS.github;
+  }
+  return o;
+}
+const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const hlJson=o=>esc(JSON.stringify(o,null,2)).replace(/("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?/g,(m,str,colon,kw)=>str?(colon?`<span class="jk">${str}</span>${colon}`:`<span class="js">${str}</span>`):kw?`<span class="jb">${m}</span>`:`<span class="jn">${m}</span>`);
+function viewToggle(){return `<span class="view" role="group" aria-label="${lang==='es'?'Formato de la respuesta':'Response format'}"><button type="button" data-v="html" aria-pressed="${view==='html'}">${lang==='es'?'Vista':'Preview'}</button><button type="button" data-v="json" aria-pressed="${view==='json'}">JSON</button></span>`}
 function render(){
   const b=B[cur];
-  document.getElementById('req').innerHTML=`<span>${b.m} /api${lang==='en'?(EN_PATH[cur]||b.p):b.p}</span><span class="ok">200 OK</span><span class="ms">${b.ms} ms</span>`;
+  document.getElementById('req').innerHTML=`<span>${b.m} /api${lang==='en'?(EN_PATH[cur]||b.p):b.p}</span><span class="ok">200 OK</span><span class="ms">${b.ms} ms</span>${viewToggle()}`;
+  document.querySelectorAll('#req [data-v]').forEach(x=>x.addEventListener('click',()=>{view=x.dataset.v;try{localStorage.setItem('gr-view',view)}catch(e){}render()}));
   const body=document.getElementById('body');body.style.animation='none';body.offsetHeight;body.style.animation='';
-  body.innerHTML=b[lang]();drawFlow();
+  if(view==='json')body.innerHTML=`<pre class="json" tabindex="0" aria-label="JSON"><code>${hlJson(sectionJson(cur))}</code></pre>`;
+  else{body.innerHTML=b[lang]();drawFlow()}
   svg.querySelectorAll('.port').forEach(g=>g.classList.toggle('on',g.dataset.k===cur));
   document.querySelectorAll('#eps .ep').forEach(e=>e.setAttribute('aria-pressed',e.dataset.k===cur));
   drawPager();
