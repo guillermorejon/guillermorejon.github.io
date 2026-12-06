@@ -98,6 +98,16 @@ header.band{padding-block:22px;display:flex;align-items:center;justify-content:s
 .console .ep{min-height:40px}
 .chint{flex-basis:100%;margin:0;font:13px/1.5 Inter,system-ui,sans-serif;color:var(--soft)}
 .chint code{font:12.5px "JetBrains Mono",monospace;color:var(--ink)}
+.cform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;padding:clamp(16px,2.5vw,24px);margin:0 0 22px;border:2px solid var(--ink);border-radius:16px;background:var(--card)}
+.cform .full{grid-column:1/-1}
+.cform label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.cform input,.cform textarea{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--rule);border-radius:10px;padding:10px 12px;min-height:44px}
+.cform textarea{min-height:120px;resize:vertical}
+.cform input:focus-visible,.cform textarea:focus-visible{outline:3px solid #2fbf71;outline-offset:1px;border-color:var(--ink)}
+.cform [aria-invalid=true]{border-color:#ff6b6b}
+.cform .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cform .json{margin-top:4px}
+.hp{position:absolute;left:-9999px}
 .ops{display:grid;gap:8px;margin:0 0 14px}
 .op{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border:2px solid var(--rule);border-radius:10px;background:var(--card)}
 .op:hover{border-color:var(--ink)}.op:focus-visible{outline:3px solid #2fbf71;outline-offset:2px}
@@ -286,8 +296,8 @@ formacion:{m:"GET",p:"/formacion",
 es:()=>`<h2>Formación</h2><p class="lead">Estudios e idiomas.</p><div class="grid">${card("Máster en Programación y Desarrollo de Aplicaciones Web","Centro de Estudios Cámara de Comercio de Granada · nov. 2024 – jul. 2025",["Backend con Java y Spring Boot, frontend con Angular, HTML, CSS y JavaScript","Programación orientada a objetos, arquitectura por capas, Git y Scrum"])}${card("Técnico Especialista en Animación 3D, Videojuegos y Entornos Interactivos","ESCAV · nov. 2018 – jun. 2020",null)}${card("Técnico Superior en Producción Audiovisual y Espectáculos","ESCAV · nov. 2018 – jun. 2020",null)}${card("Idiomas","",["Español: nativo","Inglés: C1, nueve meses trabajando a jornada completa en Londres (2017–2018)"])}</div>`,
 en:()=>`<h2>Education</h2><p class="lead">Studies and languages.</p><div class="grid">${card("Master's Degree in Programming and Web Application Development","Centro de Estudios Cámara de Comercio de Granada · Nov 2024 – Jul 2025",["Backend with Java and Spring Boot, frontend with Angular, HTML, CSS and JavaScript","Object-oriented programming, layered architecture, Git and Scrum"])}${card("Specialist Technician in 3D Animation, Video Games and Interactive Environments","ESCAV · Nov 2018 – Jun 2020",null)}${card("Higher Technician in Audiovisual and Live Show Production","ESCAV · Nov 2018 – Jun 2020",null)}${card("Languages","",["Spanish: native","English: C1, nine months working full-time in London (2017–2018)"])}</div>`},
 contacto:{m:"POST",p:"/contacto",
-es:()=>`<h2>¿Hablamos?</h2><p class="lead">Si crees que puedo encajar en tu equipo, escríbeme. Puedo trabajar en remoto o en Granada y tengo disponibilidad inmediata.</p><div class="grid">${card("Correo","",["<a href='mailto:rejoncoder@gmail.com'>rejoncoder@gmail.com</a>"])}${card("LinkedIn","",["<a href='https://www.linkedin.com/in/guillermo-rejon-roldan'>linkedin.com/in/guillermo-rejon-roldan</a>"])}${card("Ubicación","",["Granada, España · abierto a trabajo en remoto"])}</div>`,
-en:()=>`<h2>Let's talk</h2><p class="lead">If you think I could be a good fit for your team, get in touch. I can work remotely or in Granada and I'm available right away.</p><div class="grid">${card("Email","",["<a href='mailto:rejoncoder@gmail.com'>rejoncoder@gmail.com</a>"])}${card("LinkedIn","",["<a href='https://www.linkedin.com/in/guillermo-rejon-roldan'>linkedin.com/in/guillermo-rejon-roldan</a>"])}${card("Location","",["Granada, Spain · open to remote work"])}</div>`}};
+es:()=>`<h2>¿Hablamos?</h2><p class="lead">Si crees que puedo encajar en tu equipo, escríbeme. Puedo trabajar en remoto o en Granada y tengo disponibilidad inmediata.</p>${contactForm()}<div class="grid">${card("Correo","",["<a href='mailto:rejoncoder@gmail.com'>rejoncoder@gmail.com</a>"])}${card("LinkedIn","",["<a href='https://www.linkedin.com/in/guillermo-rejon-roldan'>linkedin.com/in/guillermo-rejon-roldan</a>"])}${card("Ubicación","",["Granada, España · abierto a trabajo en remoto"])}</div>`,
+en:()=>`<h2>Let's talk</h2><p class="lead">If you think I could be a good fit for your team, get in touch. I can work remotely or in Granada and I'm available right away.</p>${contactForm()}<div class="grid">${card("Email","",["<a href='mailto:rejoncoder@gmail.com'>rejoncoder@gmail.com</a>"])}${card("LinkedIn","",["<a href='https://www.linkedin.com/in/guillermo-rejon-roldan'>linkedin.com/in/guillermo-rejon-roldan</a>"])}${card("Location","",["Granada, Spain · open to remote work"])}</div>`}};
 
 const MODS={es:[["reservation","Ciclo de vida de la reserva: crear, confirmar, cancelar y consultar las mías, con validación de disponibilidad."],["desk","Puestos de trabajo, disponibilidad por fecha y mapa de la oficina."],["office","Oficinas y su configuración."],["user","Usuarios sincronizados con Microsoft Graph, fotos de perfil y búsqueda con Lucene."],["shared","Seguridad OIDC, usuario actual, eventos, excepciones comunes y auditoría."]],
 en:[["reservation","Booking lifecycle: create, confirm, cancel and list my bookings, with availability validation."],["desk","Desks, availability by date and the office map."],["office","Offices and their configuration."],["user","Users synced from Microsoft Graph, profile photos and Lucene search."],["shared","OIDC security, current user, events, common exceptions and auditing."]]};
@@ -409,7 +419,7 @@ function render(){
   document.getElementById('req').classList.remove('err');
   const t0=performance.now();
   if(view==='json')body.innerHTML=`<pre class="json" tabindex="0" aria-label="JSON"><code>${hlJson(sectionJson(cur))}</code></pre>`;
-  else{body.innerHTML=b[lang]();drawFlow()}
+  else{body.innerHTML=b[lang]();drawFlow();bindContact()}
   /* Tiempo real que tarda en generarse y pintarse la sección (no es una cifra inventada). */
   const ms=performance.now()-t0;
   document.getElementById('req').innerHTML=`<span>${b.m} /api${lang==='en'?(EN_PATH[cur]||b.p):b.p}</span><span class="ok">200 OK</span><span class="ms" title="${lang==='es'?'Tiempo real de render en tu navegador':'Real render time in your browser'}">${ms<10?ms.toFixed(1):Math.round(ms)} ms</span>${viewToggle()}${headersHtml(view)}`;
@@ -494,6 +504,38 @@ EXTRA['/swagger-ui']={list:'GET',fn:onlyGet((m,p)=>{const d=apiDocs();
   renderCustom(m,p,'200 OK',`<h2>${d.info.title}</h2><p class="lead">${d.info.description} <code class="v">OAS ${d.openapi}</code></p><div class="ops">${Object.entries(d.paths).map(([pa,o])=>{const [mm,op]=Object.entries(o)[0];return `<button type="button" class="op" data-cmd="${mm.toUpperCase()} ${pa}"><b class="m-${mm}">${mm.toUpperCase()}</b><code>${pa}</code><span>${op.summary}</span></button>`}).join('')}</div><p class="chint">${lang==='es'?'Pulsa una operación para probarla (“Try it out”). El JSON completo está en GET /v3/api-docs.':'Click an operation to try it out. The full JSON is at GET /v3/api-docs.'}</p>`);
   document.querySelectorAll('#body .op').forEach(b=>b.addEventListener('click',()=>{document.getElementById('cmd').value=b.dataset.cmd;runCmd(b.dataset.cmd)}))})};
 EXTRA['/swagger-ui.html']=EXTRA['/swagger-ui/index.html']={fn:(m,p)=>EXTRA['/swagger-ui'].fn(m,p)};
+/* Formulario de contacto (POST /api/contacto).
+   TODO: para recibir los mensajes sin abrir el cliente de correo, crea un formulario gratuito en https://formspree.io
+   y pega aquí su URL (p. ej. "https://formspree.io/f/abcdwxyz"). Mientras esté vacío, se abre el correo con el mensaje ya escrito. */
+const CONTACT_ENDPOINT="";
+function contactForm(){const t=lang==='es';return `<form class="cform" id="cform" novalidate>
+  <label>${t?'Nombre':'Name'}<input name="name" autocomplete="name" required maxlength="100"></label>
+  <label>Email<input name="email" type="email" autocomplete="email" required maxlength="150"></label>
+  <label class="full">${t?'Mensaje':'Message'}<textarea name="message" required maxlength="3000" placeholder="${t?'Cuéntame sobre el puesto o el equipo…':'Tell me about the role or the team…'}"></textarea></label>
+  <label class="hp" aria-hidden="true">No rellenar<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+  <div class="full row"><button class="btn solid" type="submit"><code>POST</code>&nbsp;${t?'Enviar mensaje':'Send message'}</button><span class="chint" style="flex-basis:auto">${CONTACT_ENDPOINT?(t?'Te respondo en menos de 48 h.':'I reply within 48 h.'):(t?'Se abrirá tu correo con el mensaje ya escrito.':'Your email app will open with the message ready.')}</span></div>
+  <div class="full" id="cres" aria-live="polite"></div></form>`}
+function bindContact(){
+  const f=document.getElementById('cform');if(!f)return;const t=lang==='es';
+  const out=(status,o)=>{document.getElementById('cres').innerHTML=`<pre class="json" tabindex="0"><code>${hlJson(o)}</code></pre>`;
+    const ok=document.querySelector('#req .ok');if(ok){ok.textContent=status;document.getElementById('req').classList.toggle('err',/^[45]/.test(status))}};
+  f.addEventListener('submit',async e=>{e.preventDefault();
+    const d=Object.fromEntries(new FormData(f));if(d._gotcha)return;
+    const errors=[];
+    if(!d.name.trim())errors.push({field:'name',message:t?'no debe estar vacío':'must not be blank'});
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))errors.push({field:'email',message:t?'debe ser una dirección de correo válida':'must be a well-formed email address'});
+    if(d.message.trim().length<10)errors.push({field:'message',message:t?'debe tener al menos 10 caracteres':'size must be at least 10'});
+    f.querySelectorAll('input,textarea').forEach(i=>i.setAttribute('aria-invalid',errors.some(x=>x.field===i.name)));
+    if(errors.length){out('400 Bad Request',{status:400,error:'Bad Request',errors});f.querySelector('[aria-invalid=true]').focus();return}
+    if(!CONTACT_ENDPOINT){
+      location.href=`mailto:rejoncoder@gmail.com?subject=${encodeURIComponent((t?'Contacto desde el portfolio · ':'Portfolio contact · ')+d.name)}&body=${encodeURIComponent(d.message+'\n\n— '+d.name+' <'+d.email+'>')}`;
+      out('202 Accepted',{status:202,message:t?'He abierto tu cliente de correo con el mensaje. Solo falta pulsar Enviar.':'Your email app is open with the message. Just hit Send.'});return}
+    try{const r=await fetch(CONTACT_ENDPOINT,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({name:d.name,email:d.email,message:d.message})});
+      if(!r.ok)throw new Error(r.status);
+      out('201 Created',{status:201,message:t?'¡Mensaje recibido! Te respondo pronto.':'Message received! I\'ll get back to you soon.',createdAt:new Date().toISOString()});f.reset();
+    }catch(err){out('502 Bad Gateway',{status:502,error:'Bad Gateway',message:t?'No se pudo enviar. Escríbeme a rejoncoder@gmail.com.':'Could not send. Email me at rejoncoder@gmail.com.'})}
+  });
+}
 function drawConsole(){
   const t=lang==='es';
   document.getElementById('t-cmdl').textContent=t?'Escribe una petición':'Type a request';
