@@ -327,10 +327,15 @@ loc:"Granada, Spain",cta:"See my LinkedIn",avail:"Available · can start right a
 core:["Domain","Guillermo"],cap:["Driving adapters","Driven adapters"],
 ports:{perfil:"Profile",experiencia:"Experience",proyectos:"Projects",stack:"Stack",formacion:"Education",contacto:"Contact"}}};
 
+/* Textos de la interfaz (botones, avisos, etiquetas) en ES y EN. Los contenidos de cada sección están en B, más abajo. */
+const UI={
+es:{quotes:"Lo que dicen de mí",viewCode:"Ver código",liveDemo:"Ver demo",demoTitle:"Demo pública · reserva de puestos hexagonal",allCode:"Ver todo mi código en GitHub →",walkthrough:"Recorrido por el sistema",back:"← Anterior",restart:"Volver a empezar",next:"Siguiente →",updated:"Actualizado: ",downloadCv:"Descargar CV",githubSoon:"GitHub · pronto",hexTitle:"Diagrama de arquitectura hexagonal con las secciones del portfolio",photoAlt:"Foto de Guillermo Rejón",goToSection:" (ir a la sección)",respFormat:"Formato de la respuesta",preview:"Vista",respHeaders:"Cabeceras de la respuesta",renderTime:"Tiempo real de render en tu navegador",section:"sección",prev:"← Anterior",seenAll:"Has visto todo · volver al inicio",missingPath:"Falta la ruta. Ejemplo: GET /api/proyectos",onlyGet:"Esta ruta solo acepta GET.",immediate:"inmediata",learning:"testing de integración con Testcontainers",downloadStarted:"Descarga iniciada. Si no empieza, usa el botón de abajo.",downloadCvPdf:"Descargar CV (PDF)",apiTitle:"API del candidato · Guillermo Rejón",apiDesc:"Contrato público del candidato. Sin autenticación: cualquiera puede llamar.",swaggerHint:"Pulsa una operación para probarla (“Try it out”). El JSON completo está en GET /v3/api-docs.",lightTheme:"Tema claro"},
+en:{quotes:"What others say",viewCode:"View code",liveDemo:"Live demo",demoTitle:"Public demo · hexagonal desk booking",allCode:"See all my code on GitHub →",walkthrough:"A walk through the system",back:"← Back",restart:"Start again",next:"Next →",updated:"Updated: ",downloadCv:"Download CV",githubSoon:"GitHub · soon",hexTitle:"Hexagonal architecture diagram with the portfolio sections",photoAlt:"Photo of Guillermo Rejón",goToSection:" (go to section)",respFormat:"Response format",preview:"Preview",respHeaders:"Response headers",renderTime:"Real render time in your browser",section:"section",prev:"← Previous",seenAll:"You've seen it all · back to start",missingPath:"Missing path. Example: GET /api/projects",onlyGet:"This route only accepts GET.",immediate:"immediate",learning:"integration testing with Testcontainers",downloadStarted:"Download started. If it doesn't, use the button below.",downloadCvPdf:"Download CV (PDF)",apiTitle:"Candidate API · Guillermo Rejón",apiDesc:"The candidate's public contract. No auth required: anyone can call.",swaggerHint:"Click an operation to try it out. The full JSON is at GET /v3/api-docs.",lightTheme:"Light theme"}};
+const u=k=>UI[lang][k];
 /* TODO: añade aquí recomendaciones reales (tutor de prácticas, compañeros...). Mientras la lista esté vacía, el bloque no se muestra.
    Formato: {quote:{es:"...",en:"..."},name:"Nombre Apellido",role:{es:"Tutor de prácticas · Cívica Software",en:"Internship mentor · Cívica Software"},url:"https://www.linkedin.com/in/..."} */
 const QUOTES=[];
-const quotesHtml=()=>QUOTES.length?`<h3 class="sec" style="margin-top:30px">${lang==='es'?'Lo que dicen de mí':'What others say'}</h3><div class="grid">${QUOTES.map(q=>`<figure class="card quote"><blockquote>“${q.quote[lang]}”</blockquote><figcaption>${q.url?`<a href="${q.url}" target="_blank" rel="noopener">${q.name}</a>`:q.name}<span>${q.role[lang]}</span></figcaption></figure>`).join('')}</div>`:'';
+const quotesHtml=()=>QUOTES.length?`<h3 class="sec" style="margin-top:30px">${u('quotes')}</h3><div class="grid">${QUOTES.map(q=>`<figure class="card quote"><blockquote>“${q.quote[lang]}”</blockquote><figcaption>${q.url?`<a href="${q.url}" target="_blank" rel="noopener">${q.name}</a>`:q.name}<span>${q.role[lang]}</span></figcaption></figure>`).join('')}</div>`:'';
 const chips=a=>`<div class="chips">${a.map(x=>`<span class="chip">${x}</span>`).join('')}</div>`;
 const card=(h,w,items,c,links)=>`<article class="card"><h3>${h}</h3>${w?`<p class="when">${w.replace(/ · ([^·]+)$/,' · <span class="nw">$1</span>')}</p>`:''}${items?`<ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul>`:''}${c?chips(c):''}${linksHtml(links)}</article>`;
 /* TODO: rellena las URL cuando los repos/demos sean públicos. Un enlace vacío no se muestra.
@@ -338,11 +343,11 @@ const card=(h,w,items,c,links)=>`<article class="card"><h3>${h}</h3>${w?`<p clas
    - gescom: repo del CRM del máster (o una versión limpia) y, si existe, la demo desplegada. */
 const PROJECT_LINKS={hexdemo:{repo:"",demo:""},gescom:{repo:"",demo:""},origami:{repo:"",demo:""}};
 const linksHtml=k=>{const l=PROJECT_LINKS[k];if(!l)return '';const a=[];
-  if(l.repo)a.push(`<a class="btn" href="${l.repo}" target="_blank" rel="noopener">${lang==='es'?'Ver código':'View code'}</a>`);
-  if(l.demo)a.push(`<a class="btn solid" href="${l.demo}" target="_blank" rel="noopener">${lang==='es'?'Ver demo':'Live demo'}</a>`);
+  if(l.repo)a.push(`<a class="btn" href="${l.repo}" target="_blank" rel="noopener">${u('viewCode')}</a>`);
+  if(l.demo)a.push(`<a class="btn solid" href="${l.demo}" target="_blank" rel="noopener">${u('liveDemo')}</a>`);
   return a.length?`<div class="links">${a.join('')}</div>`:''};
-const demoCard=()=>PROJECT_LINKS.hexdemo.repo?card(lang==='es'?'Demo pública · reserva de puestos hexagonal':'Public demo · hexagonal desk booking','',lang==='es'?['Versión de ejemplo, escrita desde cero, con los mismos patrones que CiviDesk: puertos y adaptadores, Value Objects y eventos de dominio','Tests de dominio, de casos de uso y de integración con integración continua en GitHub Actions']:['A from-scratch sample built with the same patterns as CiviDesk: ports and adapters, Value Objects and domain events','Domain, use-case and integration tests with CI on GitHub Actions'],['Java 21','Spring Boot','Hexagonal','JUnit 5'],'hexdemo'):'';
-const ghMore=()=>`<p class="more"><a class="btn" href="${LINKS.github}" target="_blank" rel="noopener">${lang==='es'?'Ver todo mi código en GitHub →':'See all my code on GitHub →'}</a></p>`;
+const demoCard=()=>PROJECT_LINKS.hexdemo.repo?card(u('demoTitle'),'',lang==='es'?['Versión de ejemplo, escrita desde cero, con los mismos patrones que CiviDesk: puertos y adaptadores, Value Objects y eventos de dominio','Tests de dominio, de casos de uso y de integración con integración continua en GitHub Actions']:['A from-scratch sample built with the same patterns as CiviDesk: ports and adapters, Value Objects and domain events','Domain, use-case and integration tests with CI on GitHub Actions'],['Java 21','Spring Boot','Hexagonal','JUnit 5'],'hexdemo'):'';
+const ghMore=()=>`<p class="more"><a class="btn" href="${LINKS.github}" target="_blank" rel="noopener">${u('allCode')}</a></p>`;
 
 const B={
 perfil:{m:"GET",p:"/perfil",
@@ -413,11 +418,11 @@ function flowBox(){return `<div class="flow" id="flow"></div>`}
 function drawFlow(){
   const el=document.getElementById('flow');if(!el)return;
   const F=FLOWS[lang],f=F[fk],st=f.s[fi],L=LANES[lang];
-  el.innerHTML=`<h3>${lang==='es'?'Recorrido por el sistema':'A walk through the system'}</h3><p class="sub">${f.d}</p>
+  el.innerHTML=`<h3>${u('walkthrough')}</h3><p class="sub">${f.d}</p>
   <div class="tabs">${Object.keys(F).map(k=>`<button class="ep" data-f="${k}" aria-pressed="${k===fk}">${F[k].t}</button>`).join('')}</div>
   <div class="lanes" aria-hidden="true">${L.map((n,i)=>`<div class="lane${i===st[0]?' on':''}">${n}</div>`).join('')}</div>
   <div class="step"><h4>${fi+1}. ${st[1]}</h4><p>${st[2]}</p>${chips(st[3])}</div>
-  <div class="ctrl"><button class="ep" id="f-prev" ${fi===0?'disabled':''}>${lang==='es'?'← Anterior':'← Back'}</button><button class="ep" id="f-next" style="background:var(--ink);color:var(--bg)">${fi===f.s.length-1?(lang==='es'?'Volver a empezar':'Start again'):(lang==='es'?'Siguiente →':'Next →')}</button><div class="dots">${f.s.map((_,i)=>`<i class="${i===fi?'on':''}"></i>`).join('')}</div></div>`;
+  <div class="ctrl"><button class="ep" id="f-prev" ${fi===0?'disabled':''}>${u('back')}</button><button class="ep" id="f-next" style="background:var(--ink);color:var(--bg)">${fi===f.s.length-1?(u('restart')):(u('next'))}</button><div class="dots">${f.s.map((_,i)=>`<i class="${i===fi?'on':''}"></i>`).join('')}</div></div>`;
   el.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{fk=b.dataset.f;fi=0;drawFlow()}));
   el.querySelector('#f-prev').addEventListener('click',()=>{if(fi>0){fi--;drawFlow()}});
   el.querySelector('#f-next').addEventListener('click',()=>{fi=fi<f.s.length-1?fi+1:0;drawFlow()});
@@ -427,11 +432,11 @@ function stackHtml(t,l,g){return `<h2>${t}</h2><p class="lead">${l}</p><div clas
 
 const LINKS={updated:{es:'diciembre de 2026',en:'December 2026'},github:"https://github.com/guillermorejon",cv:{es:"Guillermo_Rejon_Roldan_CV.pdf",en:"Guillermo_Rejon_Roldan_CV_EN.pdf"}};
 function drawLinks(){
-  document.getElementById('t-upd').textContent=(lang==='es'?'Actualizado: ':'Updated: ')+LINKS.updated[lang];
+  document.getElementById('t-upd').textContent=(u('updated'))+LINKS.updated[lang];
   const cv=document.getElementById('b-cv'),gh=document.getElementById('b-gh');
-  cv.textContent=lang==='es'?'Descargar CV':'Download CV';cv.href=LINKS.cv[lang];
+  cv.textContent=u('downloadCv');cv.href=LINKS.cv[lang];
   if(LINKS.github){gh.href=LINKS.github;gh.textContent='GitHub';gh.classList.remove('soon');gh.removeAttribute('aria-disabled');gh.target='_blank';gh.rel='noopener'}
-  else{gh.removeAttribute('href');gh.textContent=lang==='es'?'GitHub · pronto':'GitHub · soon';gh.classList.add('soon');gh.setAttribute('aria-disabled','true')}
+  else{gh.removeAttribute('href');gh.textContent=u('githubSoon');gh.classList.add('soon');gh.setAttribute('aria-disabled','true')}
 }
 const ORDER=["perfil","experiencia","proyectos","stack","formacion","contacto"];
 const C={x:400,y:290},R=96;
@@ -447,11 +452,11 @@ const svg=document.getElementById('hex');svg.classList.add('idle');
 
 function drawSvg(){
   const t=S[lang];
-  svg.innerHTML=`<title id="hex-t">${lang==='es'?'Diagrama de arquitectura hexagonal con las secciones del portfolio':'Hexagonal architecture diagram with the portfolio sections'}</title>
+  svg.innerHTML=`<title id="hex-t">${u('hexTitle')}</title>
   <polygon class="ring" points="${hexPts(C.x,C.y,205)}"/>
   ${POS.map(p=>`<line class="wire" x1="${p.x}" y1="${p.y}" x2="${C.x}" y2="${C.y}"/>`).join('')}
-  <g class="core"><polygon points="${hexPts(C.x,C.y,R)}"/>${hasPhoto?`<clipPath id="core-cp"><polygon points="${hexPts(C.x,C.y,R-5)}"/></clipPath><image href="${PHOTO}" x="${C.x-R}" y="${C.y-R}" width="${2*R}" height="${2*R}" preserveAspectRatio="xMidYMid slice" clip-path="url(#core-cp)"><title>${lang==='es'?'Foto de Guillermo Rejón':'Photo of Guillermo Rejón'}</title></image><text class="photo-name" x="${C.x}" y="${C.y+R-24}" text-anchor="middle" font-size="18">${t.core[1]}</text>`:`<text x="${C.x}" y="${C.y+9}" text-anchor="middle" font-size="27">${t.core[1]}</text>`}</g>
-  ${POS.map(p=>`<g class="port${p.k===cur?' on':''}" data-k="${p.k}" tabindex="0" role="button" aria-label="${t.ports[p.k]}${lang==='es'?' (ir a la sección)':' (go to section)'}"><polygon points="${hexPts(p.x,p.y,70)}"/><text x="${p.x}" y="${p.y+7}" text-anchor="middle">${t.ports[p.k]}</text></g>`).join('')}
+  <g class="core"><polygon points="${hexPts(C.x,C.y,R)}"/>${hasPhoto?`<clipPath id="core-cp"><polygon points="${hexPts(C.x,C.y,R-5)}"/></clipPath><image href="${PHOTO}" x="${C.x-R}" y="${C.y-R}" width="${2*R}" height="${2*R}" preserveAspectRatio="xMidYMid slice" clip-path="url(#core-cp)"><title>${u('photoAlt')}</title></image><text class="photo-name" x="${C.x}" y="${C.y+R-24}" text-anchor="middle" font-size="18">${t.core[1]}</text>`:`<text x="${C.x}" y="${C.y+9}" text-anchor="middle" font-size="27">${t.core[1]}</text>`}</g>
+  ${POS.map(p=>`<g class="port${p.k===cur?' on':''}" data-k="${p.k}" tabindex="0" role="button" aria-label="${t.ports[p.k]}${u('goToSection')}"><polygon points="${hexPts(p.x,p.y,70)}"/><text x="${p.x}" y="${p.y+7}" text-anchor="middle">${t.ports[p.k]}</text></g>`).join('')}
   <circle id="pkt" r="10" cx="${C.x}" cy="${C.y}"/>`;
   svg.querySelectorAll('.port').forEach(g=>{
     g.addEventListener('click',()=>go(g.dataset.k,true));
@@ -489,11 +494,11 @@ function sectionJson(k){
 }
 const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const hlJson=o=>esc(JSON.stringify(o,null,2)).replace(/("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?/g,(m,str,colon,kw)=>str?(colon?`<span class="jk">${str}</span>${colon}`:`<span class="js">${str}</span>`):kw?`<span class="jb">${m}</span>`:`<span class="jn">${m}</span>`);
-function viewToggle(){return `<span class="view" role="group" aria-label="${lang==='es'?'Formato de la respuesta':'Response format'}"><button type="button" data-v="html" aria-pressed="${view==='html'}">${lang==='es'?'Vista':'Preview'}</button><button type="button" data-v="json" aria-pressed="${view==='json'}">JSON</button></span>`}
+function viewToggle(){return `<span class="view" role="group" aria-label="${u('respFormat')}"><button type="button" data-v="html" aria-pressed="${view==='html'}">${u('preview')}</button><button type="button" data-v="json" aria-pressed="${view==='json'}">JSON</button></span>`}
 let hdrOpen=false;
 function headersHtml(v){
   const H=[["Content-Type",v==='json'?'application/json; charset=utf-8':'text/html; charset=utf-8'],["Content-Language",lang],["X-Location","Granada, ES"],["X-Open-To-Work","true"],["X-Remote-Friendly","true"],["X-Coffee-Level",(70+new Date().getHours()%3*10)+"%"],["X-Powered-By","curiosity; Java/21"]];
-  return `<details class="hdrs"${hdrOpen?' open':''}><summary>${lang==='es'?'Cabeceras de la respuesta':'Response headers'}</summary><dl>${H.map(h=>`<div><dt>${h[0]}:</dt><dd>${h[1]}</dd></div>`).join('')}</dl></details>`}
+  return `<details class="hdrs"${hdrOpen?' open':''}><summary>${u('respHeaders')}</summary><dl>${H.map(h=>`<div><dt>${h[0]}:</dt><dd>${h[1]}</dd></div>`).join('')}</dl></details>`}
 document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('.hdrs'))hdrOpen=e.target.open},true);
 function render(){
   const b=B[cur];
@@ -504,18 +509,18 @@ function render(){
   else{body.innerHTML=b[lang]();drawFlow();bindContact()}
   /* Tiempo real que tarda en generarse y pintarse la sección (no es una cifra inventada). */
   const ms=performance.now()-t0;
-  document.getElementById('req').innerHTML=`<span>${b.m} /api${lang==='en'?(EN_PATH[cur]||b.p):b.p}</span><span class="ok">200 OK</span><span class="ms" title="${lang==='es'?'Tiempo real de render en tu navegador':'Real render time in your browser'}">${ms<10?ms.toFixed(1):Math.round(ms)} ms</span>${viewToggle()}${headersHtml(view)}`;
+  document.getElementById('req').innerHTML=`<span>${b.m} /api${lang==='en'?(EN_PATH[cur]||b.p):b.p}</span><span class="ok">200 OK</span><span class="ms" title="${u('renderTime')}">${ms<10?ms.toFixed(1):Math.round(ms)} ms</span>${viewToggle()}${headersHtml(view)}`;
   document.querySelectorAll('#req [data-v]').forEach(x=>x.addEventListener('click',()=>{view=x.dataset.v;try{localStorage.setItem('gr-view',view)}catch(e){}render()}));
   svg.querySelectorAll('.port').forEach(g=>g.classList.toggle('on',g.dataset.k===cur));
   document.querySelectorAll('#eps .ep').forEach(e=>e.dataset.k===cur?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));showActiveTab();
-  document.getElementById('live').textContent=`${b.m} ${lang==='es'?'sección':'section'} ${S[lang].ports[cur]}: 200 OK`;
+  document.getElementById('live').textContent=`${b.m} ${u('section')} ${S[lang].ports[cur]}: 200 OK`;
   track('/api'+EN_PATH[cur],S.en.ports[cur],true);
   drawPager();
 }
 function drawPager(){
   const i=ORDER.indexOf(cur),t=S[lang],pg=document.getElementById('pager');
   const prev=ORDER[i-1],next=ORDER[i+1];
-  pg.innerHTML=(prev?`<button data-k="${prev}"><small>${lang==='es'?'← Anterior':'← Previous'}</small><b>${t.ports[prev]}</b></button>`:'')+(next?`<button class="nx" data-k="${next}"><small>${lang==='es'?'Siguiente sección · '+(i+2)+' de 6':'Next section · '+(i+2)+' of 6'} →</small><b>${t.ports[next]}</b></button>`:`<button class="nx" data-k="${ORDER[0]}"><small>${lang==='es'?'Has visto todo · volver al inicio':'You\'ve seen it all · back to start'}</small><b>${t.ports[ORDER[0]]}</b></button>`);
+  pg.innerHTML=(prev?`<button data-k="${prev}"><small>${u('prev')}</small><b>${t.ports[prev]}</b></button>`:'')+(next?`<button class="nx" data-k="${next}"><small>${lang==='es'?'Siguiente sección · '+(i+2)+' de 6':'Next section · '+(i+2)+' of 6'} →</small><b>${t.ports[next]}</b></button>`:`<button class="nx" data-k="${ORDER[0]}"><small>${u('seenAll')}</small><b>${t.ports[ORDER[0]]}</b></button>`);
   pg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.k,false);document.querySelector('.tabbar').scrollIntoView({behavior:'smooth'})}));
 }
 /* Solo baja hasta el contenido si apenas se ve: evita saltos que desorientan. */
@@ -567,7 +572,7 @@ function runCmd(raw){
   if(!raw.trim())return;
   track('console: '+raw.trim().slice(0,60),'console',true);
   const {m,path}=parseCmd(raw);
-  if(!path)return renderError(400,'Bad Request',m,'?',lang==='es'?'Falta la ruta. Ejemplo: GET /api/proyectos':'Missing path. Example: GET /api/projects');
+  if(!path)return renderError(400,'Bad Request',m,'?',u('missingPath'));
   const r=routeOf(path);
   if(r.x)return r.x.fn(m,r.p);
   if(!r.k)return renderError(404,'Not Found',m,r.p,lang==='es'?`No hay ninguna sección en ${r.p}. Prueba GET /api/proyectos o pulsa ↓ para ver todas las rutas.`:`There is no section at ${r.p}. Try GET /api/projects or press ↓ to see every route.`);
@@ -580,21 +585,21 @@ function renderCustom(method,path,status,bodyHtml,extra){
   document.getElementById('body').innerHTML=bodyHtml;document.getElementById('pager').innerHTML='';
   document.getElementById('live').textContent=`${method} ${path}: ${status}`;
 }
-const onlyGet=(fn)=>(m,p)=>m==='GET'?fn(m,p):renderError(405,'Method Not Allowed',m,p,lang==='es'?'Esta ruta solo acepta GET.':'This route only accepts GET.','GET');
+const onlyGet=(fn)=>(m,p)=>m==='GET'?fn(m,p):renderError(405,'Method Not Allowed',m,p,u('onlyGet'),'GET');
 /* Rutas especiales: guiños para quien conoce Spring Boot */
 EXTRA['/actuator/health']={list:'GET',fn:onlyGet((m,p)=>renderCustom(m,p,'200 OK',`<pre class="json" tabindex="0"><code>${hlJson({status:'UP',components:{
-  availability:{status:'UP',details:{openToWork:true,startDate:lang==='es'?'inmediata':'immediate',modes:['remote','on-site (Granada)']}},
+  availability:{status:'UP',details:{openToWork:true,startDate:u('immediate'),modes:['remote','on-site (Granada)']}},
   coffee:{status:'UP',details:{level:'87%'}},
   english:{status:'UP',details:{level:'C1'}},
-  learning:{status:'UP',details:{current:lang==='es'?'testing de integración con Testcontainers':'integration testing with Testcontainers'}}}})}</code></pre>`))};
+  learning:{status:'UP',details:{current:u('learning')}}}})}</code></pre>`))};
 EXTRA['/api/cv']={list:'GET',fn:onlyGet((m,p)=>{const f=LINKS.cv[lang];
-  renderCustom(m,p,'200 OK',`<pre class="json" tabindex="0"><code>${hlJson({file:f,contentType:'application/pdf',message:lang==='es'?'Descarga iniciada. Si no empieza, usa el botón de abajo.':'Download started. If it doesn\'t, use the button below.'})}</code></pre><p><a class="btn solid" href="${f}" download>${lang==='es'?'Descargar CV (PDF)':'Download CV (PDF)'}</a></p>`,'Content-Disposition: attachment');
+  renderCustom(m,p,'200 OK',`<pre class="json" tabindex="0"><code>${hlJson({file:f,contentType:'application/pdf',message:u('downloadStarted')})}</code></pre><p><a class="btn solid" href="${f}" download>${u('downloadCvPdf')}</a></p>`,'Content-Disposition: attachment');
   const a=document.createElement('a');a.href=f;a.download='';document.body.appendChild(a);a.click();a.remove()})};
-function apiDocs(){return {openapi:'3.0.3',info:{title:lang==='es'?'API del candidato · Guillermo Rejón':'Candidate API · Guillermo Rejón',version:'2026.12',description:lang==='es'?'Contrato público del candidato. Sin autenticación: cualquiera puede llamar.':'The candidate\'s public contract. No auth required: anyone can call.',contact:{email:'rejoncoder@gmail.com'}},
+function apiDocs(){return {openapi:'3.0.3',info:{title:u('apiTitle'),version:'2026.12',description:u('apiDesc'),contact:{email:'rejoncoder@gmail.com'}},
   paths:Object.fromEntries(ORDER.map(k=>['/api'+(lang==='es'?B[k].p:EN_PATH[k]),{[B[k].m.toLowerCase()]:{summary:S[lang].ports[k],responses:{[B[k].m==='POST'?'201':'200']:{description:'OK'}}}}]).concat([['/api/cv',{get:{summary:'CV (PDF)',responses:{200:{description:'application/pdf'}}}}],['/actuator/health',{get:{summary:'Health',responses:{200:{description:'UP'}}}}]]))}}
 EXTRA['/v3/api-docs']={fn:onlyGet((m,p)=>renderCustom(m,p,'200 OK',`<pre class="json" tabindex="0"><code>${hlJson(apiDocs())}</code></pre>`))};
 EXTRA['/swagger-ui']={list:'GET',fn:onlyGet((m,p)=>{const d=apiDocs();
-  renderCustom(m,p,'200 OK',`<h2>${d.info.title}</h2><p class="lead">${d.info.description} <code class="v">OAS ${d.openapi}</code></p><div class="ops">${Object.entries(d.paths).map(([pa,o])=>{const [mm,op]=Object.entries(o)[0];return `<button type="button" class="op" data-cmd="${mm.toUpperCase()} ${pa}"><b class="m-${mm}">${mm.toUpperCase()}</b><code>${pa}</code><span>${op.summary}</span></button>`}).join('')}</div><p class="chint">${lang==='es'?'Pulsa una operación para probarla (“Try it out”). El JSON completo está en GET /v3/api-docs.':'Click an operation to try it out. The full JSON is at GET /v3/api-docs.'}</p>`);
+  renderCustom(m,p,'200 OK',`<h2>${d.info.title}</h2><p class="lead">${d.info.description} <code class="v">OAS ${d.openapi}</code></p><div class="ops">${Object.entries(d.paths).map(([pa,o])=>{const [mm,op]=Object.entries(o)[0];return `<button type="button" class="op" data-cmd="${mm.toUpperCase()} ${pa}"><b class="m-${mm}">${mm.toUpperCase()}</b><code>${pa}</code><span>${op.summary}</span></button>`}).join('')}</div><p class="chint">${u('swaggerHint')}</p>`);
   document.querySelectorAll('#body .op').forEach(b=>b.addEventListener('click',()=>{document.getElementById('cmd').value=b.dataset.cmd;runCmd(b.dataset.cmd)}))})};
 EXTRA['/swagger-ui.html']=EXTRA['/swagger-ui/index.html']={fn:(m,p)=>EXTRA['/swagger-ui'].fn(m,p)};
 /* Formulario de contacto (POST /api/contacto).
@@ -658,7 +663,7 @@ function setLang(l){
 function drawTheme(){const light=document.documentElement.dataset.theme==='light';
   document.getElementById('b-theme').setAttribute('aria-pressed',light);
   document.getElementById('theme-ico').textContent=light?'☾':'☀';
-  document.getElementById('theme-lbl').textContent=lang==='es'?'Tema claro':'Light theme';
+  document.getElementById('theme-lbl').textContent=u('lightTheme');
   document.getElementById('b-theme').title=lang==='es'?(light?'Cambiar a tema oscuro':'Cambiar a tema claro'):(light?'Switch to dark theme':'Switch to light theme');
   document.querySelector('meta[name=theme-color]').content=light?'#ffffff':'#0b0c0d'}
 document.getElementById('b-theme').addEventListener('click',()=>{const r=document.documentElement;
