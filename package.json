@@ -5,7 +5,8 @@
   "scripts": {
     "prerender": "node scripts/prerender.js",
     "build": "node scripts/prerender.js",
-    "test": "node scripts/prerender.js --check"
+    "test": "node scripts/prerender.js --check && node scripts/smoke-test.js",
+    "test:smoke": "node scripts/smoke-test.js"
   },
   "devDependencies": {
     "playwright": "^1.40.0"
