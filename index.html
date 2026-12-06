@@ -59,6 +59,7 @@ header.band{padding-block:22px;display:flex;align-items:center;justify-content:s
 .wire{stroke:var(--line);stroke-width:2;stroke-dasharray:6 6}
 .core polygon{fill:var(--ink)}
 .core text{fill:var(--bg);font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700}
+.core .photo-name{fill:#fff;paint-order:stroke;stroke:#0b0c0d;stroke-width:4px;stroke-linejoin:round}
 .ring{fill:none;stroke:var(--line);stroke-width:1.5;opacity:.45}
 .cap{fill:var(--mintink);font:500 15px Inter,sans-serif;opacity:.75}
 #pkt{fill:#2fbf71;stroke:var(--ink);stroke-width:2;opacity:0}
@@ -298,6 +299,9 @@ const C={x:400,y:290},R=96;
 const POS=ORDER.map((k,i)=>{const a=(-90+i*60)*Math.PI/180;return {k,x:C.x+300*Math.cos(a),y:C.y+215*Math.sin(a)}});
 const hexPts=(cx,cy,r)=>[0,1,2,3,4,5].map(i=>{const a=(i*60-30)*Math.PI/180;return (cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)}).join(' ');
 let lang='es',cur='perfil',busy=false;
+// TODO: coloca tu foto en assets/img/guillermo.webp (cuadrada, 512x512). Si el archivo no existe, el hexágono central muestra solo el nombre.
+const PHOTO='assets/img/guillermo.webp';let hasPhoto=false;
+{const im=new Image();im.onload=()=>{hasPhoto=true;drawSvg()};im.src=PHOTO}
 try{const s=localStorage.getItem('gr-lang');if(s==='en')lang='en'}catch(e){}
 const svg=document.getElementById('hex');svg.classList.add('idle');
 
@@ -306,7 +310,7 @@ function drawSvg(){
   svg.innerHTML=`<title id="hex-t">${lang==='es'?'Diagrama de arquitectura hexagonal con las secciones del portfolio':'Hexagonal architecture diagram with the portfolio sections'}</title>
   <polygon class="ring" points="${hexPts(C.x,C.y,205)}"/>
   ${POS.map(p=>`<line class="wire" x1="${p.x}" y1="${p.y}" x2="${C.x}" y2="${C.y}"/>`).join('')}
-  <g class="core"><polygon points="${hexPts(C.x,C.y,R)}"/><text x="${C.x}" y="${C.y+9}" text-anchor="middle" font-size="27">${t.core[1]}</text></g>
+  <g class="core"><polygon points="${hexPts(C.x,C.y,R)}"/>${hasPhoto?`<clipPath id="core-cp"><polygon points="${hexPts(C.x,C.y,R-5)}"/></clipPath><image href="${PHOTO}" x="${C.x-R}" y="${C.y-R}" width="${2*R}" height="${2*R}" preserveAspectRatio="xMidYMid slice" clip-path="url(#core-cp)"><title>${lang==='es'?'Foto de Guillermo Rejón':'Photo of Guillermo Rejón'}</title></image><text class="photo-name" x="${C.x}" y="${C.y+R-24}" text-anchor="middle" font-size="18">${t.core[1]}</text>`:`<text x="${C.x}" y="${C.y+9}" text-anchor="middle" font-size="27">${t.core[1]}</text>`}</g>
   ${POS.map(p=>`<g class="port${p.k===cur?' on':''}" data-k="${p.k}" tabindex="0" role="button" aria-label="${t.ports[p.k]}"><polygon points="${hexPts(p.x,p.y,70)}"/><text x="${p.x}" y="${p.y+7}" text-anchor="middle">${t.ports[p.k]}</text></g>`).join('')}
   <circle id="pkt" r="10" cx="${C.x}" cy="${C.y}"/>`;
   svg.querySelectorAll('.port').forEach(g=>{
