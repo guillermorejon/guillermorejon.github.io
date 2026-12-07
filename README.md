@@ -7,7 +7,7 @@ Portfolio of a backend developer (Java and Spring Boot) based in Granada, Spain.
 ## What's inside
 
 - **About me, Experience, Projects, Stack, Education and Contact**, in Spanish and English.
-- **CiviDesk**: a case study of a desk-booking backend built with hexagonal architecture, with a step-by-step walk through the system.
+- **CiviDesk**: a case study of a desk-booking backend built with hexagonal architecture, with a step-by-step walk through the system. [Source code](https://github.com/guillermorejon/desk-app-backend).
 - **GESCOM**: the CRM from my master's final project, with links to its [backend](https://github.com/guillermorejon/crm-backend) and [frontend](https://github.com/guillermorejon/crm-frontend).
 - **Downloadable CV** in Spanish and English.
 
