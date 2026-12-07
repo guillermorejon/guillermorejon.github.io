@@ -1,43 +1,43 @@
 # Guillermo Rejón Roldán · Portfolio
 
-Portfolio de un desarrollador backend (Java y Spring Boot) en Granada, España.
+Portfolio of a backend developer (Java and Spring Boot) based in Granada, Spain.
 
-**Web:** https://guillermorejon.github.io
+**Live site:** https://guillermorejon.github.io
 
-## Qué incluye
+## What's inside
 
-- **Sobre mí, Experiencia, Proyectos, Stack, Formación y Contacto**, en español e inglés.
-- **CiviDesk**: caso práctico de un backend de reserva de puestos con arquitectura hexagonal, con un recorrido paso a paso por el sistema.
-- **CV descargable** en español e inglés.
+- **About me, Experience, Projects, Stack, Education and Contact**, in Spanish and English.
+- **CiviDesk**: a case study of a desk-booking backend built with hexagonal architecture, with a step-by-step walk through the system.
+- **GESCOM**: the CRM from my master's final project, with links to its [backend](https://github.com/guillermorejon/crm-backend) and [frontend](https://github.com/guillermorejon/crm-frontend).
+- **Downloadable CV** in Spanish and English.
 
-## Cómo funciona
+## How it works
 
-La página es su propio sistema hexagonal: el dominio es Guillermo y cada sección es un puerto. Cada sección se abre desde el diagrama de hexágonos o desde las pestañas, que tienen forma de endpoints (`GET /api/perfil`, `POST /api/contacto`…).
+The page is its own hexagonal system: the domain is me and every section is a port. Sections open from the hexagon diagram or from the tabs, which are styled as API endpoints (`GET /api/profile`, `POST /api/contact`…).
 
-- **Vista / JSON**: cada respuesta se puede ver como página o como JSON.
-- **Consola**: se pueden escribir peticiones (`GET /api/proyectos`, `curl …`). Las rutas que no existen devuelven un 404 con el formato de error de Spring Boot, y un método incorrecto devuelve 405.
-- **Rutas escondidas** para quien conoce Spring Boot: `/actuator/health`, `/swagger-ui`, `/v3/api-docs` y `/api/cv`.
-- **Contacto**: `POST /api/contacto` es un formulario de verdad, con validación que devuelve 400 como Bean Validation.
-- **Cabeceras de la respuesta** y tiempo de render real.
-- Tema claro y oscuro, accesible con teclado y lector de pantalla, versión para imprimir y contenido visible sin JavaScript.
+- **Preview / JSON**: every response can be read as a page or as JSON.
+- **Console**: type requests (`GET /api/projects`, `curl …`). Unknown routes return a 404 in Spring Boot's error format, and a wrong method returns 405.
+- **Hidden routes** for Spring Boot people: `/actuator/health`, `/swagger-ui`, `/v3/api-docs` and `/api/cv`.
+- **Contact**: `POST /api/contact` is a real form, with validation that answers 400 like Bean Validation.
+- **Response headers** and the real render time.
+- Light and dark themes, keyboard and screen-reader friendly, a print version, and content that is visible without JavaScript.
 
-## Hecho con
+## Built with
 
-- HTML, CSS y JavaScript sin frameworks, en un único `index.html`
-- Canvas API para el fondo animado y SVG para el diagrama
-- Fuentes servidas desde el propio dominio (Space Grotesk, Inter, JetBrains Mono · SIL OFL)
+- Plain HTML, CSS and JavaScript, with no frameworks, in a single `index.html`
+- Canvas API for the animated background and SVG for the diagram
+- Self-hosted fonts (Space Grotesk, Inter, JetBrains Mono · SIL OFL)
 - GitHub Pages
 
-## Desarrollo
+## Development
 
-La web no necesita compilación: basta con abrir `index.html` o servir la carpeta. Las herramientas de desarrollo usan Node y Playwright:
+The site has no build step: open `index.html` or serve the folder. The dev tools use Node and Playwright:
 
 ```bash
 npm install
 npx playwright install chromium
-npm run prerender   # regenera el contenido estático (SEO / sin JavaScript) después de cambiar textos
-npm test            # comprueba que el prerender está al día y ejecuta las pruebas de humo
+npm run prerender   # regenerates the static content (SEO / no-JS) after editing section texts
+npm test            # checks the prerender is up to date and runs the smoke tests
 ```
 
-Archivos y datos pendientes de añadir: [`assets/README.md`](assets/README.md).
-Plan del repositorio público de demo: [`docs/demo-repo-hexagonal.md`](docs/demo-repo-hexagonal.md).
+Pending files and settings (in Spanish): [`assets/README.md`](assets/README.md).
