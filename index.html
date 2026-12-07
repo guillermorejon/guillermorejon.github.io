@@ -226,8 +226,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   footer .wrap::after{content:" · guillermorejon.github.io"}
 }
 @media(max-width:600px){.cap{display:none}
-  /* En móvil el diagrama quedaba con textos de ~8 px: se oculta y se navega con las pestañas de endpoints */
-  .hero .fig,.hero .navbox{display:none}
+  /* En móvil el diagrama usa una composición vertical (LAYOUTS.tall) para que los textos se lean */
+  .port text{font-size:15px}
   .intro h1{font-size:34px}
   .viewer .wrap{gap:16px}
   .req{font-size:13px;padding:10px 12px}
@@ -440,8 +440,14 @@ function drawLinks(){
   else{gh.removeAttribute('href');gh.textContent=u('githubSoon');gh.classList.add('soon');gh.setAttribute('aria-disabled','true')}
 }
 const ORDER=["perfil","experiencia","proyectos","stack","formacion","contacto"];
-const C={x:400,y:290},R=96;
-const POS=ORDER.map((k,i)=>{const a=(-90+i*60)*Math.PI/180;return {k,x:C.x+300*Math.cos(a),y:C.y+215*Math.sin(a)}});
+/* Dos composiciones del diagrama: horizontal (escritorio) y vertical (móvil), para que los textos se lean en pantallas estrechas. */
+const LAYOUTS={wide:{w:800,h:580,c:{x:400,y:290},r:96,pr:70,rx:300,ry:215,ring:205,core:27,tag:18},
+               tall:{w:400,h:500,c:{x:200,y:250},r:58,pr:60,rx:135,ry:170,ring:118,core:19,tag:14}};
+const mqTall=matchMedia('(max-width:600px)');
+let L,C,R,POS;
+function layout(){L=mqTall.matches?LAYOUTS.tall:LAYOUTS.wide;C=L.c;R=L.r;
+  POS=ORDER.map((k,i)=>{const a=(-90+i*60)*Math.PI/180;return {k,x:C.x+L.rx*Math.cos(a),y:C.y+L.ry*Math.sin(a)}})}
+layout();
 const hexPts=(cx,cy,r)=>[0,1,2,3,4,5].map(i=>{const a=(i*60-30)*Math.PI/180;return (cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)}).join(' ');
 let lang='es',cur='perfil',busy=false;
 // Foto del hexágono central (cuadrada, 512x512). Si el archivo no existe, el hexágono muestra solo el nombre.
@@ -450,14 +456,16 @@ const PHOTO='assets/img/guillermo.webp';let hasPhoto=false;
 try{const s=localStorage.getItem('gr-lang');if(s==='en')lang='en'}catch(e){}
 {const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='es')lang=q}  // ?lang=en tiene prioridad (enlaces hreflang)
 const svg=document.getElementById('hex');svg.classList.add('idle');
+mqTall.addEventListener('change',()=>{layout();drawSvg()});
 
 function drawSvg(){
   const t=S[lang];
+  svg.setAttribute('viewBox',`0 0 ${L.w} ${L.h}`);svg.parentNode.style.aspectRatio=`${L.w}/${L.h}`;
   svg.innerHTML=`<title id="hex-t">${u('hexTitle')}</title>
-  <polygon class="ring" points="${hexPts(C.x,C.y,205)}"/>
+  <polygon class="ring" points="${hexPts(C.x,C.y,L.ring)}"/>
   ${POS.map(p=>`<line class="wire" x1="${p.x}" y1="${p.y}" x2="${C.x}" y2="${C.y}"/>`).join('')}
-  <g class="core"><polygon points="${hexPts(C.x,C.y,R)}"/>${hasPhoto?`<clipPath id="core-cp"><polygon points="${hexPts(C.x,C.y,R-5)}"/></clipPath><image href="${PHOTO}" x="${C.x-R}" y="${C.y-R}" width="${2*R}" height="${2*R}" preserveAspectRatio="xMidYMid slice" clip-path="url(#core-cp)"><title>${u('photoAlt')}</title></image><text class="photo-name" x="${C.x}" y="${C.y+R-24}" text-anchor="middle" font-size="18">${t.core[1]}</text>`:`<text x="${C.x}" y="${C.y+9}" text-anchor="middle" font-size="27">${t.core[1]}</text>`}</g>
-  ${POS.map(p=>`<g class="port${p.k===cur?' on':''}" data-k="${p.k}" tabindex="0" role="button" aria-label="${t.ports[p.k]}${u('goToSection')}"><polygon points="${hexPts(p.x,p.y,70)}"/><text x="${p.x}" y="${p.y+7}" text-anchor="middle">${t.ports[p.k]}</text></g>`).join('')}
+  <g class="core"><polygon points="${hexPts(C.x,C.y,R)}"/>${hasPhoto?`<clipPath id="core-cp"><polygon points="${hexPts(C.x,C.y,R-5)}"/></clipPath><image href="${PHOTO}" x="${C.x-R}" y="${C.y-R}" width="${2*R}" height="${2*R}" preserveAspectRatio="xMidYMid slice" clip-path="url(#core-cp)"><title>${u('photoAlt')}</title></image><text class="photo-name" x="${C.x}" y="${C.y+R-L.tag-6}" text-anchor="middle" font-size="${L.tag}">${t.core[1]}</text>`:`<text x="${C.x}" y="${C.y+L.core/3}" text-anchor="middle" font-size="${L.core}">${t.core[1]}</text>`}</g>
+  ${POS.map(p=>`<g class="port${p.k===cur?' on':''}" data-k="${p.k}" tabindex="0" role="button" aria-label="${t.ports[p.k]}${u('goToSection')}"><polygon points="${hexPts(p.x,p.y,L.pr)}"/><text x="${p.x}" y="${p.y+7}" text-anchor="middle">${t.ports[p.k]}</text></g>`).join('')}
   <circle id="pkt" r="10" cx="${C.x}" cy="${C.y}"/>`;
   svg.querySelectorAll('.port').forEach(g=>{
     g.addEventListener('click',()=>go(g.dataset.k,true));
