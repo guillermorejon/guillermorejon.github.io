@@ -21,7 +21,7 @@ empresa) con los mismos patrones.
   - Carpeta `docs/adr/` con 3–4 decisiones (por qué hexagonal, por qué puertos de lectura separados...).
 
 ## Cuando esté publicado
-1. En `index.html`, rellena `PROJECT_LINKS.hexdemo.repo` (y `demo` si lo despliegas). La tarjeta aparece sola en Proyectos.
+1. En `index.html`, añade el repo en `PROJECT_LINKS.hexdemo.repos` (por ejemplo `[["","https://github.com/guillermorejon/..."]]`) y `demo` si lo despliegas. La tarjeta aparece sola en Proyectos.
 2. Fíjalo en tu perfil de GitHub (Customize your pins).
 
 ## Perfil de GitHub
