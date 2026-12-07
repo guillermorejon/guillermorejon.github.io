@@ -4,15 +4,12 @@ La web funciona sin todo esto (cada punto tiene un comportamiento de respaldo), 
 
 ## Archivos
 
-| Archivo | Formato | Tamaño recomendado | Para qué se usa | Si falta |
-|---|---|---|---|---|
-| `assets/img/guillermo.webp` | WebP (si usas JPG, cambia la ruta en `PHOTO`, en `index.html`) | 512×512 px, cuadrada, cara centrada, < 80 KB | Foto dentro del hexágono central | Se ve el nombre "Guillermo" |
-
-Archivos que ya están generados y que puedes sustituir si quieres:
+Ya no falta ninguno. Archivos que puedes sustituir si quieres:
 
 | Archivo | Formato | Tamaño | Notas |
 |---|---|---|---|
-| `assets/og-image.jpg` | JPG | 1200×630 px, < 300 KB | Imagen al compartir el enlace. Generada a partir del hero; vuelve a generarla cuando tengas foto. |
+| `assets/img/guillermo.webp` | WebP | 512×512 px, cuadrada, cara centrada | Foto del hexágono central (recortada de la original) |
+| `assets/og-image.jpg` | JPG | 1200×630 px, < 300 KB | Imagen al compartir el enlace. Generada a partir del hero, con la foto; vuelve a generarla si cambias el hero. |
 | `assets/favicon.svg` | SVG | cuadrado | Hexágono con las iniciales GR |
 | `assets/apple-touch-icon.png` | PNG | 180×180 px | Icono en iOS |
 | `assets/icon-512.png` | PNG | 512×512 px | Icono del manifest |
