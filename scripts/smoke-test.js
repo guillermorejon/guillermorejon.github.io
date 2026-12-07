@@ -37,7 +37,7 @@ const ok = (cond, name, extra = '') => { console.log(`${cond ? '  ✓' : '  ✗'
     page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
     page.on('response', r => { const p = new URL(r.url()).pathname; if (r.status() >= 400 && r.url().startsWith(BASE) && !OPTIONAL.includes(p)) errors.push(`${r.status()} ${p}`); });
     const external = [];
-    page.on('request', r => { if (!r.url().startsWith(BASE) && !r.url().startsWith('data:')) external.push(r.url()); });
+    page.on('request', r => { if (!r.url().startsWith(BASE) && !r.url().startsWith('data:') && !r.url().startsWith('https://formspree.io/')) external.push(r.url()); });
 
     console.log('Secciones');
     const sections = ['perfil', 'experiencia', 'proyectos', 'stack', 'formacion', 'contacto'];
@@ -77,6 +77,13 @@ const ok = (cond, name, extra = '') => { console.log(`${cond ? '  ✓' : '  ✗'
     await page.goto(BASE + '#contacto');
     await page.click('#cform button[type=submit]');
     ok(/400 Bad Request/.test(await page.textContent('#req')), 'envío vacío → 400 con errores por campo');
+    // Envío correcto, con Formspree simulado para no mandar correos reales
+    let sent = null;
+    await page.route('https://formspree.io/**', r => { sent = JSON.parse(r.request().postData() || '{}'); r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }); });
+    await page.fill('[name=name]', 'Test'); await page.fill('[name=email]', 'test@example.com'); await page.fill('[name=message]', 'Mensaje de prueba automática');
+    await page.click('#cform button[type=submit]'); await page.waitForTimeout(400);
+    ok(/201 Created/.test(await page.textContent('#req')) && sent && sent.email === 'test@example.com', 'envío correcto → 201 y llega a Formspree');
+    await page.unroute('https://formspree.io/**');
 
     console.log('Navegación');
     await page.evaluate(() => localStorage.clear());
