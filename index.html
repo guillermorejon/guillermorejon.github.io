@@ -33,7 +33,7 @@
 <meta name="twitter:title" content="Guillermo Rejón · Desarrollador backend Java y Spring Boot">
 <meta name="twitter:description" content="Portfolio construido como un sistema hexagonal: cada sección es un endpoint. Java 21, Spring Boot, DDD y API REST.">
 <meta name="twitter:image" content="https://guillermorejon.github.io/assets/og-image.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Guillermo Rejón Roldán", "jobTitle": "Desarrollador backend Java / Spring Boot", "url": "https://guillermorejon.github.io/", "email": "mailto:rejoncoder@gmail.com", "image": "https://guillermorejon.github.io/assets/img/guillermo.webp", "address": {"@type": "PostalAddress", "addressLocality": "Granada", "addressCountry": "ES"}, "sameAs": ["https://www.linkedin.com/in/guillermo-rejon-roldan", "https://github.com/guillermorejon"], "knowsAbout": ["Java", "Spring Boot", "Arquitectura hexagonal", "Domain-Driven Design", "API REST", "Spring Security", "OAuth2", "PostgreSQL", "JUnit 5", "Mockito", "Angular", "Vue 3"], "knowsLanguage": ["es", "en"], "alumniOf": [{"@type": "EducationalOrganization", "name": "Centro de Estudios Cámara de Comercio de Granada"}, {"@type": "EducationalOrganization", "name": "ESCAV"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Guillermo Rejón Roldán", "jobTitle": "Desarrollador backend Java / Spring Boot", "url": "https://guillermorejon.github.io/", "email": "mailto:rejoncoder@gmail.com", "image": "https://guillermorejon.github.io/assets/og-image.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Granada", "addressCountry": "ES"}, "sameAs": ["https://www.linkedin.com/in/guillermo-rejon-roldan", "https://github.com/guillermorejon"], "knowsAbout": ["Java", "Spring Boot", "Arquitectura hexagonal", "Domain-Driven Design", "API REST", "Spring Security", "OAuth2", "PostgreSQL", "JUnit 5", "Mockito", "Angular", "Vue 3"], "knowsLanguage": ["es", "en"], "alumniOf": [{"@type": "EducationalOrganization", "name": "Centro de Estudios Cámara de Comercio de Granada"}, {"@type": "EducationalOrganization", "name": "ESCAV"}]}</script>
 <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -450,9 +450,9 @@ function layout(){L=mqTall.matches?LAYOUTS.tall:LAYOUTS.wide;C=L.c;R=L.r;
 layout();
 const hexPts=(cx,cy,r)=>[0,1,2,3,4,5].map(i=>{const a=(i*60-30)*Math.PI/180;return (cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)}).join(' ');
 let lang='es',cur='perfil',busy=false;
-// Foto del hexágono central (cuadrada, 512x512). Si el archivo no existe, el hexágono muestra solo el nombre.
-const PHOTO='assets/img/guillermo.webp';let hasPhoto=false;
-{const im=new Image();im.onload=()=>{hasPhoto=true;drawSvg()};im.src=PHOTO}
+// Para mostrar una foto, pon aquí su ruta (p. ej. 'assets/img/guillermo.webp', cuadrada, 512x512). Vacío = solo el nombre.
+const PHOTO='';let hasPhoto=false;
+if(PHOTO){const im=new Image();im.onload=()=>{hasPhoto=true;drawSvg()};im.src=PHOTO}
 try{const s=localStorage.getItem('gr-lang');if(s==='en')lang='en'}catch(e){}
 {const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='es')lang=q}  // ?lang=en tiene prioridad (enlaces hreflang)
 const svg=document.getElementById('hex');svg.classList.add('idle');

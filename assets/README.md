@@ -8,8 +8,7 @@ Ya no falta ninguno. Archivos que puedes sustituir si quieres:
 
 | Archivo | Formato | Tamaño | Notas |
 |---|---|---|---|
-| `assets/img/guillermo.webp` | WebP | 512×512 px, cuadrada, cara centrada | Foto del hexágono central (recortada de la original) |
-| `assets/og-image.jpg` | JPG | 1200×630 px, < 300 KB | Imagen al compartir el enlace. Generada a partir del hero, con la foto; vuelve a generarla si cambias el hero. |
+| `assets/og-image.jpg` | JPG | 1200×630 px, < 300 KB | Imagen al compartir el enlace. Generada a partir del hero; vuelve a generarla si cambias el hero. |
 | `assets/favicon.svg` | SVG | cuadrado | Hexágono con las iniciales GR |
 | `assets/apple-touch-icon.png` | PNG | 180×180 px | Icono en iOS |
 | `assets/icon-512.png` | PNG | 512×512 px | Icono del manifest |
