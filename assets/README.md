@@ -1,0 +1,30 @@
+# Pendientes: archivos y datos que faltan
+
+La web funciona sin todo esto (cada punto tiene un comportamiento de respaldo), pero queda mejor con ello.
+
+## Archivos
+
+Ya no falta ninguno. Archivos que puedes sustituir si quieres:
+
+| Archivo | Formato | Tamaño | Notas |
+|---|---|---|---|
+| `assets/og-image.jpg` | JPG | 1200×630 px, < 300 KB | Imagen al compartir el enlace. Generada a partir del hero; vuelve a generarla si cambias el hero. |
+| `assets/favicon.svg` | SVG | cuadrado | Hexágono con las iniciales GR |
+| `assets/apple-touch-icon.png` | PNG | 180×180 px | Icono en iOS |
+| `assets/icon-512.png` | PNG | 512×512 px | Icono del manifest |
+
+## Datos que rellenar en `index.html` (busca `TODO`)
+
+| Constante | Qué poner | Si está vacía |
+|---|---|---|
+| `PROJECT_LINKS` | Demo desplegada de GESCOM (los repos de CiviDesk y GESCOM ya están enlazados) | No se muestran los botones "Ver código" / "Ver demo" |
+| `QUOTES` | Recomendaciones reales (tutor de prácticas, compañeros) | No se muestra el bloque "Lo que dicen de mí" |
+| `LINKS.updated` + pie | Fecha de la última actualización del contenido | Muestra "diciembre de 2026" |
+| Cifras de CiviDesk | Métricas reales de impacto (usuarios, cobertura, rendimiento) | Se muestran las cifras actuales |
+
+Después de cambiar textos de las secciones, ejecuta `npm run prerender` (ver README principal).
+
+## Ya configurado
+
+- Formulario de contacto: Formspree (`CONTACT_ENDPOINT`). Los mensajes llegan a rejoncoder@gmail.com.
+- Analítica: GoatCounter (`GOATCOUNTER_CODE`), panel en https://guillermorejon.goatcounter.com.

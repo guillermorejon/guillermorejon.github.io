@@ -3,20 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
+<script>document.documentElement.classList.add('js');/* aplica el tema guardado antes de pintar, para evitar un parpadeo */try{if(localStorage.getItem('gr-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 <meta name="theme-color" content="#0b0c0d">
-<title>Guillermo Rejón · Portfolio</title>
-<meta name="description" content="Guillermo Rejón Roldán, desarrollador de software junior en Granada. Portfolio, proyectos y CV.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<title>Guillermo Rejón · Desarrollador backend Java y Spring Boot</title>
+<meta name="description" content="Guillermo Rejón Roldán, desarrollador backend Java y Spring Boot en Granada: arquitectura hexagonal, DDD y API REST. Portfolio, proyectos y CV.">
+<link rel="canonical" href="https://guillermorejon.github.io/">
+<link rel="alternate" hreflang="es" href="https://guillermorejon.github.io/">
+<link rel="alternate" hreflang="en" href="https://guillermorejon.github.io/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://guillermorejon.github.io/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="author" content="Guillermo Rejón Roldán">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Guillermo Rejón · Portfolio">
+<meta property="og:title" content="Guillermo Rejón · Desarrollador backend Java y Spring Boot">
+<meta property="og:description" content="Portfolio construido como un sistema hexagonal: cada sección es un endpoint. Java 21, Spring Boot, DDD y API REST. Disponible ya, en remoto o en Granada.">
+<meta property="og:url" content="https://guillermorejon.github.io/">
+<meta property="og:image" content="https://guillermorejon.github.io/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guillermo Rejón, desarrollador backend, junto a un diagrama de arquitectura hexagonal con las secciones del portfolio">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="profile:first_name" content="Guillermo">
+<meta property="profile:last_name" content="Rejón Roldán">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Guillermo Rejón · Desarrollador backend Java y Spring Boot">
+<meta name="twitter:description" content="Portfolio construido como un sistema hexagonal: cada sección es un endpoint. Java 21, Spring Boot, DDD y API REST.">
+<meta name="twitter:image" content="https://guillermorejon.github.io/assets/og-image.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Guillermo Rejón Roldán", "jobTitle": "Desarrollador backend Java / Spring Boot", "url": "https://guillermorejon.github.io/", "email": "mailto:rejoncoder@gmail.com", "image": "https://guillermorejon.github.io/assets/og-image.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Granada", "addressCountry": "ES"}, "sameAs": ["https://www.linkedin.com/in/guillermo-rejon-roldan", "https://github.com/guillermorejon"], "knowsAbout": ["Java", "Spring Boot", "Arquitectura hexagonal", "Domain-Driven Design", "API REST", "Spring Security", "OAuth2", "PostgreSQL", "JUnit 5", "Mockito", "Angular", "Vue 3"], "knowsLanguage": ["es", "en"], "alumniOf": [{"@type": "EducationalOrganization", "name": "Centro de Estudios Cámara de Comercio de Granada"}, {"@type": "EducationalOrganization", "name": "ESCAV"}]}</script>
+<link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Fuentes servidas desde el propio dominio (Fontsource, subconjunto latin, licencia SIL OFL 1.1: ver assets/fonts/LICENSE-*.txt) */
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/space-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
 /* VOICE: claro y técnico, como un plano de arquitectura bien hecho; cercano en el texto.
    IDEA: la página es su propio sistema hexagonal: el dominio es Guillermo y cada puerto es una sección.
    PICTURE: diagrama de puertos y adaptadores; al pulsar un adaptador, una petición viaja al núcleo y vuelve la respuesta.
    COLOUR and TYPE: blanco y negro con un campo de menta; Space Grotesk para títulos, Inter para texto, mono solo en la línea de petición.
    LAYOUT: cabecera con nombre, banda de menta con el diagrama, visor de respuesta debajo; pie con contacto. */
 :root{color-scheme:dark;--bg:light-dark(#ffffff,#0b0c0d);--ink:light-dark(#0b0c0d,#eef6f1);--mint:light-dark(#b8f5d0,#123a28);--mintink:light-dark(#0b0c0d,#b8f5d0);--soft:light-dark(#5b605c,#a9b5ae);--line:light-dark(#0b0c0d,#b8f5d0);--card:light-dark(#ffffff,#121416);--rule:light-dark(#e3e6e4,#25292b)}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}
+:root{--jk:light-dark(#0f7a45,#7ee2a8);--jn:light-dark(#8a5200,#f5c26b);--jb:light-dark(#2350b8,#8fb8ff)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
@@ -26,7 +61,7 @@ a{color:inherit}
 header.band{padding-block:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .brand{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:18px;text-decoration:none}
 .lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
-.lang button{all:unset;cursor:pointer;padding:8px 14px;min-height:28px;font-weight:600;font-size:14px}
+.lang button{all:unset;cursor:pointer;display:inline-flex;align-items:center;padding:0 14px;min-height:40px;min-width:24px;justify-content:center;font-weight:600;font-size:14px}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .lang button:focus-visible,.ep:focus-visible,.cta:focus-visible{outline:3px solid #2fbf71;outline-offset:2px}
 .hero{background:var(--mint);color:var(--mintink);position:relative;overflow:hidden;isolation:isolate}
@@ -39,9 +74,14 @@ header.band{padding-block:22px;display:flex;align-items:center;justify-content:s
 .intro h1{font-size:clamp(36px,5.2vw,52px);margin-bottom:14px}
 .intro .role{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:500;font-size:clamp(18px,2vw,22px);margin:0 0 18px}
 .intro p{margin:0 0 14px;max-width:46ch}
+.intro .focus{font:500 14px "JetBrains Mono",monospace;margin:-10px 0 18px;opacity:.85}
 .hook{display:block;font:700 clamp(20px,2.2vw,24px)/1.25 "Space Grotesk",system-ui,sans-serif;margin-bottom:10px}
 .meta{display:flex;flex-wrap:wrap;gap:8px 10px;font-size:15px;font-weight:500;margin-top:20px}
-.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--mintink);color:var(--mint);border-radius:999px;font-weight:600;text-decoration:none;margin-top:8px}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--mintink);color:var(--mint);border:2px solid var(--mintink);border-radius:999px;font-weight:600;text-decoration:none}
+.cta.ghost{background:transparent;color:var(--mintink)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.avail{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;background:color-mix(in srgb,#2fbf71 18%,transparent);border:1px solid #2fbf71}
+.avail i{width:8px;height:8px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 0 rgba(47,191,113,.6);animation:ping 1.6s infinite}
 .fig{position:relative;aspect-ratio:800/580;width:100%}
 .fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .port{cursor:pointer}
@@ -54,6 +94,7 @@ header.band{padding-block:22px;display:flex;align-items:center;justify-content:s
 .wire{stroke:var(--line);stroke-width:2;stroke-dasharray:6 6}
 .core polygon{fill:var(--ink)}
 .core text{fill:var(--bg);font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700}
+.core .photo-name{fill:#fff;paint-order:stroke;stroke:#0b0c0d;stroke-width:4px;stroke-linejoin:round}
 .ring{fill:none;stroke:var(--line);stroke-width:1.5;opacity:.45}
 .cap{fill:var(--mintink);font:500 15px Inter,sans-serif;opacity:.75}
 #pkt{fill:#2fbf71;stroke:var(--ink);stroke-width:2;opacity:0}
@@ -78,16 +119,55 @@ header.band{padding-block:22px;display:flex;align-items:center;justify-content:s
 .eps{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .ep{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:10px;font-weight:600;font-size:15px;background:var(--bg);color:var(--ink)}
 .ep b{font:500 12px "JetBrains Mono",monospace;padding:2px 6px;border-radius:5px;background:var(--mint);color:var(--mintink)}
-.ep[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ep[aria-pressed=true],.ep[aria-current=page]{background:var(--ink);color:var(--bg)}
+.ep:disabled{opacity:.4;cursor:not-allowed;border-style:dashed}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;padding:10px 16px;border-radius:10px;background:#2fbf71;color:#0b0c0d;font-weight:700}
+.skip:focus{top:12px}
 .viewer .wrap{display:grid;gap:22px}
 .req{font:500 14px "JetBrains Mono",monospace;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:12px 16px;border:2px solid var(--ink);border-radius:12px}
 .req .ok{background:#2fbf71;color:#0b0c0d;padding:2px 8px;border-radius:6px}
 .req .ms{color:var(--soft)}
+.req.err .ok{background:#ff6b6b}
+html:not(.js) .console,html:not(.js) .req,html:not(.js) .tabbar,html:not(.js) .hero .fig,html:not(.js) .navbox,html:not(.js) #b-theme,html:not(.js) .lang{display:none}
+.nojs-sec{margin-top:48px;padding-top:28px;border-top:2px solid var(--rule)}.nojs-sec h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}.nojs-sec .lead{color:var(--soft);max-width:68ch}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.console{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 8px 8px 16px;border:2px dashed var(--ink);border-radius:12px;font:500 14px "JetBrains Mono",monospace}
+.console .ps{color:#2fbf71;font-weight:700}
+.console input{flex:1 1 200px;min-height:40px;background:transparent;border:0;color:var(--ink);font:inherit;outline:none}
+.console:focus-within{border-style:solid;outline:3px solid #2fbf71;outline-offset:2px}
+.console .ep{min-height:40px}
+.chint{flex-basis:100%;margin:0;font:13px/1.5 Inter,system-ui,sans-serif;color:var(--soft)}
+.chint code{font:12.5px "JetBrains Mono",monospace;color:var(--ink)}
+.cform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;padding:clamp(16px,2.5vw,24px);margin:0 0 22px;border:2px solid var(--ink);border-radius:16px;background:var(--card)}
+.cform .full{grid-column:1/-1}
+.cform label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.cform input,.cform textarea{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--rule);border-radius:10px;padding:10px 12px;min-height:44px}
+.cform textarea{min-height:120px;resize:vertical}
+.cform input:focus-visible,.cform textarea:focus-visible{outline:3px solid #2fbf71;outline-offset:1px;border-color:var(--ink)}
+.cform [aria-invalid=true]{border-color:#ff6b6b}
+.cform .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cform .json{margin-top:4px}
+.hp{position:absolute;left:-9999px}
+.ops{display:grid;gap:8px;margin:0 0 14px}
+.op{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border:2px solid var(--rule);border-radius:10px;background:var(--card)}
+.op:hover{border-color:var(--ink)}.op:focus-visible{outline:3px solid #2fbf71;outline-offset:2px}
+.op b{font:700 12px "JetBrains Mono",monospace;padding:4px 8px;border-radius:6px;min-width:44px;text-align:center;background:#2fbf71;color:#0b0c0d}
+.op b.m-post{background:#f5c26b}.op code{font:500 14px "JetBrains Mono",monospace}.op span{color:var(--soft)}
+code.v{font:12px "JetBrains Mono",monospace;padding:2px 6px;border:1px solid var(--soft);border-radius:6px}
+.hdrs{flex-basis:100%;font-size:13px}.hdrs summary{cursor:pointer;color:var(--soft);width:max-content}
+.hdrs dl{margin:8px 0 0;display:grid;gap:2px}.hdrs dl div{display:flex;gap:8px;flex-wrap:wrap}.hdrs dt{color:var(--jk)}.hdrs dd{margin:0}
+.view{margin-left:auto;display:flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden;font-family:Inter,system-ui,sans-serif}
+.view button{all:unset;cursor:pointer;padding:4px 12px;font-size:13px;font-weight:600}
+.view button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.view button:focus-visible{outline:3px solid #2fbf71;outline-offset:-3px}
+.json{margin:0;padding:18px 20px;border:2px solid var(--rule);border-radius:14px;background:var(--card);font:500 13.5px/1.6 "JetBrains Mono",monospace;overflow:auto;max-height:75vh;white-space:pre-wrap;overflow-wrap:anywhere}
+.json .jk{color:var(--jk)}.json .js{color:var(--ink)}.json .jn{color:var(--jn)}.json .jb{color:var(--jb)}
 #body h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
 #body .lead{font-size:17px;max-width:68ch;margin:0 0 22px;color:var(--soft)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
 .card{background:var(--card);border:2px solid var(--rule);border-radius:14px;padding:20px}
 .card h3{font-size:20px;margin-bottom:4px}
+.quote{margin:0}.quote blockquote{margin:0 0 12px;font-size:17px;font-style:italic}.quote figcaption{font-weight:600}.quote figcaption span{display:block;font-weight:400;font-size:14px;color:var(--soft)}
 .when{font-size:14px;color:var(--soft);margin:0 0 12px;overflow-wrap:anywhere}
 .card{min-width:0}
 .nw{white-space:nowrap}
@@ -98,6 +178,10 @@ header.band{padding-block:22px;display:flex;align-items:center;justify-content:s
 .hdr-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;background:var(--bg);color:var(--ink)}
 .btn.solid{background:var(--ink);color:var(--bg)}
+.btn.icon{width:44px;padding:0;justify-content:center;font-size:18px;cursor:pointer}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.lead+.links{margin:-6px 0 24px}
+.more{margin:18px 0 0}
 .btn.soon{opacity:.55;border-style:dashed;cursor:default}
 .btn:focus-visible{outline:3px solid #2fbf71;outline-offset:2px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:0 0 26px}
@@ -127,108 +211,179 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 #body{animation:in .35s ease}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.cap{display:none}}
-@media(prefers-reduced-motion:reduce){#body,.hint::before,#hex.idle .port polygon{animation:none}}
+.print-only{display:none}
+@media print{
+  :root,:root[data-theme=light]{color-scheme:light}
+  body{font-size:11pt;background:#fff;color:#000}
+  #bg,.hero::after,.skip,.hdr-r,.tabbar,.console,.req,.pager,.hero .fig,.hero .navbox,.ctas,.focus,#body,.json,.hdrs,.links,.more{display:none!important}
+  .hero{background:none;color:#000}.hero .wrap{display:block}
+  .band{padding:12px 0}
+  .avail{border-color:#000;background:none}.avail i{animation:none;background:#000}
+  .print-only{display:block}
+  .print-only section{margin-top:22px}.print-only h2{font-size:20pt;break-after:avoid}.print-only h3{break-after:avoid}
+  .card,.stat,.mod{break-inside:avoid;border-color:#bbb}
+  .chip{background:none;border:1px solid #999;color:#000}
+  a{text-decoration:none}
+  footer .wrap::after{content:" · guillermorejon.github.io"}
+}
+@media(max-width:600px){.cap{display:none}
+  /* En móvil el diagrama usa una composición vertical (LAYOUTS.tall) para que los textos se lean */
+  .port text{font-size:15px}
+  .intro h1{font-size:34px}
+  .viewer .wrap{gap:16px}
+  .req{font-size:13px;padding:10px 12px}
+  .view{margin-left:0}
+}
+html{scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){#body,.hint::before,.avail i,#hex.idle .port polygon{animation:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main" id="t-skip">Saltar al contenido</a>
 <header class="band wrap">
   <a class="brand" href="#perfil">Guillermo Rejón Roldán</a>
   <div class="hdr-r">
   <a class="btn solid" id="b-cv" href="Guillermo_Rejon_Roldan_CV.pdf" target="_blank" rel="noopener">Descargar CV</a>
   <a class="btn" id="b-gh" href="#">GitHub</a>
+  <button class="btn icon" id="b-theme" type="button" aria-pressed="false"><span aria-hidden="true" id="theme-ico">☀</span><span class="sr-only" id="theme-lbl">Tema claro</span></button>
   <div class="lang" role="group" aria-label="Idioma / Language">
-    <button id="l-es" aria-pressed="true">ES</button><button id="l-en" aria-pressed="false">EN</button>
+    <button id="l-es" aria-pressed="true" lang="es" aria-label="Español">ES</button><button id="l-en" aria-pressed="false" lang="en" aria-label="English">EN</button>
   </div>
   </div>
 </header>
 
-<section class="hero band">
+<section class="hero band" aria-labelledby="t-h1">
   <canvas id="bg" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="intro">
+      <p class="avail"><i aria-hidden="true"></i><span id="t-avail">Disponible · incorporación inmediata</span></p>
       <h1 id="t-h1">Hola, soy Guillermo.</h1>
-      <p class="role" id="t-role">Desarrollador de software junior</p>
-      <p id="t-p1"><strong class="hook">Llegué al desarrollo de software después de formarme y trabajar en producción audiovisual.</strong></p>
-      <p id="t-p2">Me interesan los equipos donde pueda seguir aprendiendo y aportar desde el primer día.</p>
+      <p class="role" id="t-role">Desarrollador backend · Java y Spring Boot</p>
+      <p class="focus" id="t-focus">Arquitectura hexagonal · DDD · API REST</p>
+      <p id="t-p1"><strong class="hook">Antes coordinaba rodajes con plazos imposibles. Ahora diseño backends donde cada pieza tiene su sitio.</strong></p>
+      <p id="t-p2">De la producción audiovisual me traigo organizar equipos, hablar con gente no técnica y entregar a tiempo. Busco un equipo donde aportar eso desde el primer día y seguir creciendo.</p>
       <div class="meta"><span id="t-loc">Granada, España</span><span aria-hidden="true">·</span><span id="t-en">Inglés C1</span></div>
+      <div class="ctas"><a class="cta" id="t-mail" href="mailto:rejoncoder@gmail.com?subject=Oportunidad%20backend">Escríbeme</a><a class="cta ghost" id="t-cta" href="https://www.linkedin.com/in/guillermo-rejon-roldan" target="_blank" rel="noopener">Ver mi LinkedIn</a></div>
     </div>
     <div>
-      <div class="fig"><svg id="hex" viewBox="0 0 800 580" role="img" aria-labelledby="hex-t"><title id="hex-t">Diagrama de arquitectura hexagonal con las secciones del portfolio</title></svg></div>
+      <div class="fig"><svg id="hex" viewBox="0 0 800 580" role="group" aria-labelledby="hex-t"><title id="hex-t">Diagrama de arquitectura hexagonal con las secciones del portfolio</title></svg></div>
       <div class="navbox"><p class="hint" id="t-hint">Para navegar por mi perfil, <b>pulsa un hexágono</b> o usa los <b>endpoints</b> (las pestañas que tienes justo debajo).</p></div>
     </div>
   </div>
 </section>
 
-<nav class="tabbar" aria-label="Secciones"><div class="wrap eps" id="eps" role="tablist"></div></nav>
-<section class="viewer band" aria-live="polite">
+<nav class="tabbar" aria-label="Secciones" id="nav-secs"><div class="wrap eps" id="eps"></div></nav>
+<main id="main" tabindex="-1" class="viewer band">
+  <p id="live" class="sr-only" aria-live="polite"></p>
   <div class="wrap">
+    <form class="console" id="console" autocomplete="off">
+      <label for="cmd" class="sr-only" id="t-cmdl">Escribe una petición</label>
+      <span class="ps" aria-hidden="true">$</span>
+      <input id="cmd" list="routes" spellcheck="false" autocapitalize="off" placeholder="GET /api/proyectos">
+      <datalist id="routes"></datalist>
+      <button type="submit" class="ep" id="t-send">Enviar</button>
+      <p class="chint" id="t-chint">Escribe una petición como en una terminal. Prueba también con <code>curl</code> o con una ruta que no exista. Hay alguna ruta escondida que quizá conozcas de Spring Boot.</p>
+    </form>
     <div class="req" id="req"></div>
-    <div id="body"></div>
+    <div id="body"><!-- PRERENDER:perfil:START --><h2>Sobre mí</h2><p class="lead">Me formé en animación 3D y producción audiovisual, coordiné eventos y trabajé en atención al cliente. Después decidí dedicarme a la programación: hice un máster de desarrollo y en junio de 2026 terminé seis meses de prácticas como desarrollador backend en Cívica Software.</p><div class="grid"><article class="card"><h3>En qué me he especializado</h3><ul><li>Backend con <span class="k">Java 21 y Spring Boot 3.5</span></li><li>Arquitectura hexagonal, DDD y vertical slicing</li><li>API REST documentadas con OpenAPI</li><li>Seguridad con Spring Security, OAuth2 y Azure AD</li><li>Pruebas con JUnit 5 y Mockito</li></ul></article><article class="card"><h3>Antes de programar</h3><ul><li>Coordinación de equipos y plazos (producción audiovisual)</li><li>Escuchar a usuarios no técnicos y entender qué necesitan (atención al cliente)</li><li>Inglés C1: nueve meses trabajando a jornada completa en Londres</li></ul></article><article class="card"><h3>Cómo trabajo</h3><ul><li>Programo a diario con GitHub Copilot y Claude Code, revisando todo lo que proponen</li><li>Scrum, Git y revisiones de código</li><li>Vivo en Granada y puedo trabajar en remoto o de forma presencial allí</li></ul></article></div><!-- PRERENDER:perfil:END --></div>
     <div class="pager" id="pager"></div>
+    <div id="print-all" class="print-only"></div>
+    <noscript><!-- PRERENDER:rest:START --><section class="nojs-sec" id="s-experiencia"><h2>Experiencia</h2><p class="lead">Mi trayectoria profesional, de la más reciente a la más antigua.</p><div class="grid"><article class="card"><h3>Desarrollador backend Java · Cívica Software</h3><p class="when">Prácticas · Granada · <span class="nw">dic. 2025 – jun. 2026</span></p><ul><li>Desarrollo del backend de CiviDesk, una aplicación interna de reserva de puestos (lo explico en detalle en Proyectos)</li><li>Java 21 y Spring Boot 3.5 con arquitectura hexagonal y DDD</li><li>API REST, inicio de sesión con Azure AD, PostgreSQL y pruebas con JUnit y Mockito</li><li>Trabajo en equipo con Scrum y colaboración con el frontend en Vue 3</li></ul><div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">PostgreSQL</span><span class="chip">Azure AD</span><span class="chip">Vue 3</span></div></article><article class="card"><h3>Atención al cliente</h3><p class="when">Granada · <span class="nw">oct. 2020 – oct. 2024</span></p><ul><li>Atención a clientes y resolución de incidencias</li><li>Comunicación con personas no técnicas y trabajo en equipo</li></ul></article><article class="card"><h3>Productor y coordinador de eventos · FreakAV</h3><p class="when">Granada · <span class="nw">oct. 2019 – may. 2020</span></p><ul><li>Coordinación de la producción del evento «Set de rodaje inclusivo»: planificación, presupuesto y equipo técnico</li><li>Comunicación entre departamentos y resolución de imprevistos</li></ul></article><article class="card"><h3>Experiencia internacional en Londres</h3><p class="when">oct. 2017 – jun. 2018</p><ul><li>Trato diario con clientes de distintos países, siempre en inglés</li><li>Trabajo en equipo a jornada completa en un entorno internacional</li><li>Experiencia que me llevó a un nivel de inglés C1</li></ul></article></div></section><section class="nojs-sec" id="s-proyectos"><h2>Proyectos</h2><p class="lead">Proyectos en los que he trabajado.</p>
+<h3 class="sec">CiviDesk · Cívica Software</h3><p class="lead">Sistema corporativo de reserva de puestos y gestión de oficinas, desarrollado internamente para sustituir una herramienta externa de pago. Trabajé en el backend durante mis prácticas. El código, desarrollado durante los últimos meses de las prácticas, es público.</p><div class="links"><a class="btn" href="https://github.com/guillermorejon/desk-app-backend" target="_blank" rel="noopener">Ver código</a></div>
+<div class="stats"><div class="stat"><b>5</b><span>módulos verticales</span></div><div class="stat"><b>15+</b><span>endpoints REST</span></div><div class="stat"><b>0</b><span>dependencias de Spring en el dominio</span></div><div class="stat"><b>1</b><span>herramienta de pago sustituida</span></div></div>
+<div class="flow"><h3>Recorrido por el sistema</h3><p class="sub">Qué pasa en el backend cuando alguien reserva un puesto. Avanza paso a paso.</p>
+  
+  
+  <div class="step"><h4>1. Llega la petición REST</h4><p>CreateReservationController recibe la petición, valida el cuerpo con Bean Validation y obtiene el usuario autenticado a través del puerto CurrentUserProvider, sin acoplarse a Spring Security.</p><div class="chips"><span class="chip">CreateReservationController</span><span class="chip">Bean Validation</span><span class="chip">CurrentUserProvider</span></div></div>
   </div>
-</section>
+<h3 class="sec">Cómo está organizado</h3>
+<div class="mods"><div class="mod"><h4>reservation</h4><p>Ciclo de vida de la reserva: crear, confirmar, cancelar y consultar las mías, con validación de disponibilidad.</p></div><div class="mod"><h4>desk</h4><p>Puestos de trabajo, disponibilidad por fecha y mapa de la oficina.</p></div><div class="mod"><h4>office</h4><p>Oficinas y su configuración.</p></div><div class="mod"><h4>user</h4><p>Usuarios sincronizados con Microsoft Graph, fotos de perfil y búsqueda con Lucene.</p></div><div class="mod"><h4>shared</h4><p>Seguridad OIDC, usuario actual, eventos, excepciones comunes y auditoría.</p></div></div>
+<div class="grid"><article class="card"><h3>Decisiones técnicas</h3><ul><li>Cada módulo separado en dominio, aplicación e infraestructura: el dominio no depende de Spring ni de la base de datos</li><li>Value Objects (ReservationId, ReservationDate, DeskCode, Email…) para que los datos inválidos no lleguen a existir</li><li>Puerto de lectura separado (ReservationQueryPort) para las consultas, independiente del de escritura</li><li>Excepciones de dominio (negocio, conflicto, no encontrado) traducidas a HTTP en un único manejador global</li></ul></article><article class="card"><h3>Pruebas</h3><ul><li>Tests unitarios del agregado Reservation y de su ciclo de vida</li><li>Casos de uso de crear, confirmar y cancelar reservas probados con Mockito</li><li>Test del validador de disponibilidad y de la sincronización de fotos</li><li>Test de integración de creación de reservas sobre H2; Awaitility para lo asíncrono</li></ul></article><article class="card"><h3>Stack del proyecto</h3><ul><li>Spring Web, Data JPA, Security, OAuth2 Client y Resource Server, Validation y WebFlux (WebClient)</li><li>PostgreSQL, H2 para tests, Apache Lucene 9 y springdoc-openapi</li><li>Frontend en Vue 3 y TypeScript, donde colaboré puntualmente</li></ul></article></div>
+<h3 class="sec" style="margin-top:30px">Otros proyectos</h3>
+<div class="grid"><article class="card"><h3>GESCOM · CRM</h3><p class="when">Proyecto final del máster · <span class="nw">jun. – jul. 2025</span></p><ul><li>Líder técnico: estructura del proyecto, organización de tareas e integración del backend, el frontend y la base de datos</li><li>API REST en Spring Boot con CRUD completo y persistencia en MySQL (JPA/Hibernate)</li><li>Frontend en Angular, autenticación con JWT, Docker, Git y Scrum desde el MVP hasta el despliegue</li></ul><div class="chips"><span class="chip">Spring Boot</span><span class="chip">Angular</span><span class="chip">MySQL</span><span class="chip">JWT</span><span class="chip">Docker</span></div><div class="links"><a class="btn" href="https://github.com/guillermorejon/crm-backend" target="_blank" rel="noopener">Ver código · Backend</a><a class="btn" href="https://github.com/guillermorejon/crm-frontend" target="_blank" rel="noopener">Ver código · Frontend</a></div></article><article class="card"><h3>ORIGAMI · videojuego 2D</h3><p class="when">ESCAV · <span class="nw">2020</span></p><ul><li>Diseño de niveles e implementación en Unity</li><li>Mi primer contacto con la programación y con GitHub</li></ul><div class="chips"><span class="chip">Unity</span><span class="chip">GitHub</span></div></article></div><p class="more"><a class="btn" href="https://github.com/guillermorejon" target="_blank" rel="noopener">Ver todo mi código en GitHub →</a></p></section><section class="nojs-sec" id="s-stack"><h2>Stack técnico</h2><p class="lead">Las herramientas con las que he trabajado en proyectos reales.</p><div class="grid"><article class="card"><h3>Backend</h3><div class="chips"><span class="chip">Spring Boot 3</span><span class="chip">Spring Security</span><span class="chip">Spring Data JPA</span><span class="chip">Hibernate</span><span class="chip">WebClient</span><span class="chip">Bean Validation</span><span class="chip">REST API</span><span class="chip">Swagger / OpenAPI</span></div></article><article class="card"><h3>Datos</h3><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">H2</span><span class="chip">Modelado relacional</span><span class="chip">Apache Lucene</span></div></article><article class="card"><h3>Seguridad y cloud</h3><div class="chips"><span class="chip">Azure AD / Entra ID</span><span class="chip">OAuth2</span><span class="chip">OpenID Connect</span><span class="chip">SSO</span><span class="chip">JWT</span><span class="chip">Microsoft Graph API</span></div></article><article class="card"><h3>Arquitectura</h3><div class="chips"><span class="chip">Hexagonal</span><span class="chip">DDD</span><span class="chip">Vertical slicing</span><span class="chip">Eventos de dominio</span><span class="chip">SOLID</span><span class="chip">Repository</span><span class="chip">Observer</span><span class="chip">Result</span></div></article><article class="card"><h3>Frontend</h3><div class="chips"><span class="chip">Angular</span><span class="chip">Vue 3</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span></div></article><article class="card"><h3>Pruebas y herramientas</h3><div class="chips"><span class="chip">JUnit 5</span><span class="chip">Mockito</span><span class="chip">Awaitility</span><span class="chip">Git</span><span class="chip">Maven</span><span class="chip">Docker</span><span class="chip">Podman</span><span class="chip">IntelliJ IDEA</span><span class="chip">Scrum</span></div></article><article class="card"><h3>IA en el día a día</h3><div class="chips"><span class="chip">GitHub Copilot</span><span class="chip">Claude Code</span><span class="chip">ChatGPT</span></div></article></div></section><section class="nojs-sec" id="s-formacion"><h2>Formación</h2><p class="lead">Estudios e idiomas.</p><div class="grid"><article class="card"><h3>Máster en Programación y Desarrollo de Aplicaciones Web</h3><p class="when">Centro de Estudios Cámara de Comercio de Granada · <span class="nw">nov. 2024 – jul. 2025</span></p><ul><li>Backend con Java y Spring Boot, frontend con Angular, HTML, CSS y JavaScript</li><li>Programación orientada a objetos, arquitectura por capas, Git y Scrum</li></ul></article><article class="card"><h3>Técnico Especialista en Animación 3D, Videojuegos y Entornos Interactivos</h3><p class="when">ESCAV · <span class="nw">nov. 2018 – jun. 2020</span></p></article><article class="card"><h3>Técnico Superior en Producción Audiovisual y Espectáculos</h3><p class="when">ESCAV · <span class="nw">nov. 2018 – jun. 2020</span></p></article><article class="card"><h3>Idiomas</h3><ul><li>Español: nativo</li><li>Inglés: C1, nueve meses trabajando a jornada completa en Londres (2017–2018)</li></ul></article></div></section><section class="nojs-sec" id="s-contacto"><h2>¿Hablamos?</h2><p class="lead">Si crees que puedo encajar en tu equipo, escríbeme. Puedo trabajar en remoto o en Granada y tengo disponibilidad inmediata.</p><div class="grid"><article class="card"><h3>Correo</h3><ul><li><a href="mailto:rejoncoder@gmail.com">rejoncoder@gmail.com</a></li></ul></article><article class="card"><h3>LinkedIn</h3><ul><li><a href="https://www.linkedin.com/in/guillermo-rejon-roldan">linkedin.com/in/guillermo-rejon-roldan</a></li></ul></article><article class="card"><h3>Ubicación</h3><ul><li>Granada, España · abierto a trabajo en remoto</li></ul></article></div></section><!-- PRERENDER:rest:END --></noscript>
+  </div>
+</main>
 
 <footer class="band">
   <div class="wrap">
-    <span>rejoncoder@gmail.com · <a href="https://www.linkedin.com/in/guillermo-rejon-roldan">linkedin.com/in/guillermo-rejon-roldan</a></span>
+    <span><a href="mailto:rejoncoder@gmail.com">rejoncoder@gmail.com</a> · <a href="https://www.linkedin.com/in/guillermo-rejon-roldan">linkedin.com/in/guillermo-rejon-roldan</a></span>
+    <!-- TODO: actualiza esta fecha (y LINKS.updated en el script) cada vez que cambies el contenido -->
+    <span id="t-upd">Actualizado: diciembre de 2026</span>
   </div>
 </footer>
 
 <script>
 {
 const S={
-es:{h1:"Hola, soy Guillermo.",role:"Desarrollador de software junior",
-p1:"<strong class='hook'>Llegué al desarrollo de software después de formarme y trabajar en producción audiovisual.</strong>",
-p2:"Me interesan los equipos donde pueda seguir aprendiendo y aportar desde el primer día.",
-loc:"Granada, España",cta:"Ver mi LinkedIn",hint:"Para navegar por mi perfil, <b>pulsa un hexágono</b> o usa los <b>endpoints</b> (las pestañas que tienes justo debajo).",
+es:{h1:"Hola, soy Guillermo.",role:"Desarrollador backend · Java y Spring Boot",focus:"Arquitectura hexagonal · DDD · API REST",
+p1:"<strong class='hook'>Antes coordinaba rodajes con plazos imposibles. Ahora diseño backends donde cada pieza tiene su sitio.</strong>",
+p2:"De la producción audiovisual me traigo organizar equipos, hablar con gente no técnica y entregar a tiempo. Busco un equipo donde aportar eso desde el primer día y seguir creciendo.",
+loc:"Granada, España",cta:"Ver mi LinkedIn",avail:"Disponible · incorporación inmediata",mail:"Escríbeme",subj:"Oportunidad backend",hint:"Para navegar por mi perfil, <b>pulsa un hexágono</b> o usa los <b>endpoints</b> (las pestañas que tienes justo debajo).",
 core:["Dominio","Guillermo"],cap:["Adaptadores de entrada","Adaptadores de salida"],
 ports:{perfil:"Perfil",experiencia:"Experiencia",proyectos:"Proyectos",stack:"Stack",formacion:"Formación",contacto:"Contacto"}},
-en:{h1:"Hi, I'm Guillermo.",role:"Junior software developer",
-p1:"<strong class='hook'>I came to software development after training and working in audiovisual production.</strong>",
-p2:"I'm interested in teams where I can keep learning and contribute from day one.",
-loc:"Granada, Spain",cta:"See my LinkedIn",hint:"To explore my profile, <b>click a hexagon</b> or use the <b>endpoints</b> (the tabs just below).",
+en:{h1:"Hi, I'm Guillermo.",role:"Backend developer · Java and Spring Boot",focus:"Hexagonal architecture · DDD · REST APIs",
+p1:"<strong class='hook'>I used to run film shoots on impossible deadlines. Now I design backends where every piece has its place.</strong>",
+p2:"From audiovisual production I bring team coordination, talking to non-technical people and shipping on time. I'm looking for a team where I can contribute that from day one and keep growing.",
+loc:"Granada, Spain",cta:"See my LinkedIn",avail:"Available · can start right away",mail:"Email me",subj:"Backend opportunity",hint:"To explore my profile, <b>click a hexagon</b> or use the <b>endpoints</b> (the tabs just below).",
 core:["Domain","Guillermo"],cap:["Driving adapters","Driven adapters"],
 ports:{perfil:"Profile",experiencia:"Experience",proyectos:"Projects",stack:"Stack",formacion:"Education",contacto:"Contact"}}};
 
+/* Textos de la interfaz (botones, avisos, etiquetas) en ES y EN. Los contenidos de cada sección están en B, más abajo. */
+const UI={
+es:{quotes:"Lo que dicen de mí",viewCode:"Ver código",liveDemo:"Ver demo",allCode:"Ver todo mi código en GitHub →",walkthrough:"Recorrido por el sistema",back:"← Anterior",restart:"Volver a empezar",next:"Siguiente →",updated:"Actualizado: ",downloadCv:"Descargar CV",githubSoon:"GitHub · pronto",hexTitle:"Diagrama de arquitectura hexagonal con las secciones del portfolio",photoAlt:"Foto de Guillermo Rejón",goToSection:" (ir a la sección)",respFormat:"Formato de la respuesta",preview:"Vista",respHeaders:"Cabeceras de la respuesta",renderTime:"Tiempo real de render en tu navegador",section:"sección",prev:"← Anterior",seenAll:"Has visto todo · volver al inicio",missingPath:"Falta la ruta. Ejemplo: GET /api/proyectos",onlyGet:"Esta ruta solo acepta GET.",immediate:"inmediata",learning:"desarrollo asistido por IA con Claude Code, sin dejar de aprender los fundamentos",downloadStarted:"Descarga iniciada. Si no empieza, usa el botón de abajo.",downloadCvPdf:"Descargar CV (PDF)",apiTitle:"API del candidato · Guillermo Rejón",apiDesc:"Contrato público del candidato. Sin autenticación: cualquiera puede llamar.",swaggerHint:"Pulsa una operación para probarla (“Try it out”). El JSON completo está en GET /v3/api-docs.",lightTheme:"Tema claro"},
+en:{quotes:"What others say",viewCode:"View code",liveDemo:"Live demo",allCode:"See all my code on GitHub →",walkthrough:"A walk through the system",back:"← Back",restart:"Start again",next:"Next →",updated:"Updated: ",downloadCv:"Download CV",githubSoon:"GitHub · soon",hexTitle:"Hexagonal architecture diagram with the portfolio sections",photoAlt:"Photo of Guillermo Rejón",goToSection:" (go to section)",respFormat:"Response format",preview:"Preview",respHeaders:"Response headers",renderTime:"Real render time in your browser",section:"section",prev:"← Previous",seenAll:"You've seen it all · back to start",missingPath:"Missing path. Example: GET /api/projects",onlyGet:"This route only accepts GET.",immediate:"immediate",learning:"AI-assisted development with Claude Code, while keeping up with the fundamentals",downloadStarted:"Download started. If it doesn't, use the button below.",downloadCvPdf:"Download CV (PDF)",apiTitle:"Candidate API · Guillermo Rejón",apiDesc:"The candidate's public contract. No auth required: anyone can call.",swaggerHint:"Click an operation to try it out. The full JSON is at GET /v3/api-docs.",lightTheme:"Light theme"}};
+const u=k=>UI[lang][k];
+/* TODO: añade aquí recomendaciones reales (tutor de prácticas, compañeros...). Mientras la lista esté vacía, el bloque no se muestra.
+   Formato: {quote:{es:"...",en:"..."},name:"Nombre Apellido",role:{es:"Tutor de prácticas · Cívica Software",en:"Internship mentor · Cívica Software"},url:"https://www.linkedin.com/in/..."} */
+const QUOTES=[];
+const quotesHtml=()=>QUOTES.length?`<h3 class="sec" style="margin-top:30px">${u('quotes')}</h3><div class="grid">${QUOTES.map(q=>`<figure class="card quote"><blockquote>“${q.quote[lang]}”</blockquote><figcaption>${q.url?`<a href="${q.url}" target="_blank" rel="noopener">${q.name}</a>`:q.name}<span>${q.role[lang]}</span></figcaption></figure>`).join('')}</div>`:'';
 const chips=a=>`<div class="chips">${a.map(x=>`<span class="chip">${x}</span>`).join('')}</div>`;
-const card=(h,w,items,c)=>`<article class="card"><h3>${h}</h3>${w?`<p class="when">${w.replace(/ · ([^·]+)$/,' · <span class="nw">$1</span>')}</p>`:''}${items?`<ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul>`:''}${c?chips(c):''}</article>`;
+const card=(h,w,items,c,links)=>`<article class="card"><h3>${h}</h3>${w?`<p class="when">${w.replace(/ · ([^·]+)$/,' · <span class="nw">$1</span>')}</p>`:''}${items?`<ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul>`:''}${c?chips(c):''}${linksHtml(links)}</article>`;
+/* Enlaces a código y demos. Un enlace vacío no se muestra.
+   repos: lista de [etiqueta, URL]; con etiqueta vacía el botón dice solo "Ver código".
+   TODO: añade la demo de GESCOM en gescom.demo si algún día la despliegas. */
+const PROJECT_LINKS={cividesk:{repos:[["","https://github.com/guillermorejon/desk-app-backend"]],demo:""},gescom:{repos:[["Backend","https://github.com/guillermorejon/crm-backend"],["Frontend","https://github.com/guillermorejon/crm-frontend"]],demo:""}};
+const linksHtml=k=>{const l=PROJECT_LINKS[k];if(!l)return '';const a=[];
+  for(const [label,url] of l.repos||[])if(url)a.push(`<a class="btn" href="${url}" target="_blank" rel="noopener">${u('viewCode')}${label?' · '+label:''}</a>`);
+  if(l.demo)a.push(`<a class="btn solid" href="${l.demo}" target="_blank" rel="noopener">${u('liveDemo')}</a>`);
+  return a.length?`<div class="links">${a.join('')}</div>`:''};
+const ghMore=()=>`<p class="more"><a class="btn" href="${LINKS.github}" target="_blank" rel="noopener">${u('allCode')}</a></p>`;
 
 const B={
-perfil:{m:"GET",p:"/perfil",ms:12,
-es:()=>`<h2>Sobre mí</h2><p class="lead">Me formé en animación 3D y producción audiovisual, coordiné eventos y trabajé en atención al cliente. Después decidí dedicarme a la programación e hice un máster de desarrollo.</p><div class="grid">${card("Lo que hago ahora","",["Backend con <span class='k'>Java 21 y Spring Boot 3.5</span>","Arquitectura hexagonal, DDD y vertical slicing","API REST documentadas con OpenAPI","Seguridad con Spring Security, OAuth2 y Azure AD","Pruebas con JUnit 5 y Mockito"])}${card("Antes de programar","",["Coordinación de equipos y plazos (producción audiovisual)","Escuchar a usuarios no técnicos y entender qué necesitan (atención al cliente)","Inglés C1: nueve meses trabajando a jornada completa en Londres"])}${card("Cómo trabajo","",["Programo a diario con GitHub Copilot y Claude Code, revisando todo lo que proponen","Scrum, Git y revisiones de código","Vivo en Granada y puedo trabajar en remoto o de forma presencial allí"])}</div>`,
-en:()=>`<h2>About me</h2><p class="lead">I trained in 3D animation and audiovisual production, coordinated events and worked in customer service. Then I decided to move into programming and took a master's in software development.</p><div class="grid">${card("What I do now","",["Backend with <span class='k'>Java 21 and Spring Boot 3.5</span>","Hexagonal architecture, DDD and vertical slicing","REST APIs documented with OpenAPI","Security with Spring Security, OAuth2 and Azure AD","Testing with JUnit 5 and Mockito"])}${card("Before programming","",["Coordinating teams and deadlines (audiovisual production)","Listening to non-technical users and understanding what they need (customer service)","English C1: nine months working full-time in London"])}${card("How I work","",["I code daily with GitHub Copilot and Claude Code, reviewing everything they suggest","Scrum, Git and code reviews","Based in Granada, happy to work remotely or on-site there"])}</div>`},
-experiencia:{m:"GET",p:"/experiencia",ms:18,
+perfil:{m:"GET",p:"/perfil",
+es:()=>`<h2>Sobre mí</h2><p class="lead">Me formé en animación 3D y producción audiovisual, coordiné eventos y trabajé en atención al cliente. Después decidí dedicarme a la programación: hice un máster de desarrollo y en junio de 2026 terminé seis meses de prácticas como desarrollador backend en Cívica Software.</p><div class="grid">${card("En qué me he especializado","",["Backend con <span class='k'>Java 21 y Spring Boot 3.5</span>","Arquitectura hexagonal, DDD y vertical slicing","API REST documentadas con OpenAPI","Seguridad con Spring Security, OAuth2 y Azure AD","Pruebas con JUnit 5 y Mockito"])}${card("Antes de programar","",["Coordinación de equipos y plazos (producción audiovisual)","Escuchar a usuarios no técnicos y entender qué necesitan (atención al cliente)","Inglés C1: nueve meses trabajando a jornada completa en Londres"])}${card("Cómo trabajo","",["Programo a diario con GitHub Copilot y Claude Code, revisando todo lo que proponen","Scrum, Git y revisiones de código","Vivo en Granada y puedo trabajar en remoto o de forma presencial allí"])}</div>${quotesHtml()}`,
+en:()=>`<h2>About me</h2><p class="lead">I trained in 3D animation and audiovisual production, coordinated events and worked in customer service. Then I moved into programming: I took a master's in software development and in June 2026 finished a six-month backend internship at Cívica Software.</p><div class="grid">${card("What I specialise in","",["Backend with <span class='k'>Java 21 and Spring Boot 3.5</span>","Hexagonal architecture, DDD and vertical slicing","REST APIs documented with OpenAPI","Security with Spring Security, OAuth2 and Azure AD","Testing with JUnit 5 and Mockito"])}${card("Before programming","",["Coordinating teams and deadlines (audiovisual production)","Listening to non-technical users and understanding what they need (customer service)","English C1: nine months working full-time in London"])}${card("How I work","",["I code daily with GitHub Copilot and Claude Code, reviewing everything they suggest","Scrum, Git and code reviews","Based in Granada, happy to work remotely or on-site there"])}</div>${quotesHtml()}`},
+experiencia:{m:"GET",p:"/experiencia",
 es:()=>`<h2>Experiencia</h2><p class="lead">Mi trayectoria profesional, de la más reciente a la más antigua.</p><div class="grid">${card("Desarrollador backend Java · Cívica Software","Prácticas · Granada · dic. 2025 – jun. 2026",["Desarrollo del backend de CiviDesk, una aplicación interna de reserva de puestos (lo explico en detalle en Proyectos)","Java 21 y Spring Boot 3.5 con arquitectura hexagonal y DDD","API REST, inicio de sesión con Azure AD, PostgreSQL y pruebas con JUnit y Mockito","Trabajo en equipo con Scrum y colaboración con el frontend en Vue 3"],["Java","Spring Boot","PostgreSQL","Azure AD","Vue 3"])}${card("Atención al cliente","Granada · oct. 2020 – oct. 2024",["Atención a clientes y resolución de incidencias","Comunicación con personas no técnicas y trabajo en equipo"])}${card("Productor y coordinador de eventos · FreakAV","Granada · oct. 2019 – may. 2020",["Coordinación de la producción del evento «Set de rodaje inclusivo»: planificación, presupuesto y equipo técnico","Comunicación entre departamentos y resolución de imprevistos"])}${card("Experiencia internacional en Londres","oct. 2017 – jun. 2018",["Trato diario con clientes de distintos países, siempre en inglés","Trabajo en equipo a jornada completa en un entorno internacional","Experiencia que me llevó a un nivel de inglés C1"])}</div>`,
 en:()=>`<h2>Experience</h2><p class="lead">My work history, most recent first.</p><div class="grid">${card("Java backend developer · Cívica Software","Internship · Granada · Dec 2025 – Jun 2026",["Backend development for CiviDesk, an internal desk-booking app (explained in detail under Projects)","Java 21 and Spring Boot 3.5 with hexagonal architecture and DDD","REST APIs, Azure AD sign-in, PostgreSQL and testing with JUnit and Mockito","Scrum teamwork and frontend contributions in Vue 3"],["Java","Spring Boot","PostgreSQL","Azure AD","Vue 3"])}${card("Customer service","Granada · Oct 2020 – Oct 2024",["Customer support and issue resolution","Communicating with non-technical people and working in a team"])}${card("Producer and event coordinator · FreakAV","Granada · Oct 2019 – May 2020",["Coordinated the production of the «Inclusive film set» event: planning, budget and technical crew","Communication across departments and solving issues on the day"])}${card("International experience in London","Oct 2017 – Jun 2018",["Daily contact with customers from many countries, always in English","Full-time teamwork in an international environment","The experience that took my English to C1 level"])}</div>`},
-proyectos:{m:"GET",p:"/proyectos",ms:15,
+proyectos:{m:"GET",p:"/proyectos",
 es:()=>`<h2>Proyectos</h2><p class="lead">Proyectos en los que he trabajado.</p>
-<h3 class="sec">CiviDesk · Cívica Software</h3><p class="lead">Sistema corporativo de reserva de puestos y gestión de oficinas, desarrollado internamente para sustituir una herramienta externa de pago. Trabajé en el backend durante mis prácticas.</p>
-<div class="stats"><div class="stat"><b>5</b><span>módulos verticales</span></div><div class="stat"><b>15+</b><span>endpoints REST</span></div><div class="stat"><b>7</b><span>clases de test</span></div><div class="stat"><b>Java 21</b><span>Spring Boot 3.5</span></div></div>
+<h3 class="sec">CiviDesk · Cívica Software</h3><p class="lead">Sistema corporativo de reserva de puestos y gestión de oficinas, desarrollado internamente para sustituir una herramienta externa de pago. Trabajé en el backend durante mis prácticas. El código, desarrollado durante los últimos meses de las prácticas, es público.</p>${linksHtml('cividesk')}
+<div class="stats"><div class="stat"><b>5</b><span>módulos verticales</span></div><div class="stat"><b>15+</b><span>endpoints REST</span></div><div class="stat"><b>0</b><span>dependencias de Spring en el dominio</span></div><div class="stat"><b>1</b><span>herramienta de pago sustituida</span></div></div>${/* TODO: si tienes datos reales, añade aquí métricas de impacto: nº de empleados que lo usan, reservas/mes, % de cobertura de tests del dominio, tiempo de respuesta de la búsqueda con Lucene */""}
 ${flowBox()}
 <h3 class="sec">Cómo está organizado</h3>
 <div class="mods">${MODS.es.map(m=>`<div class="mod"><h4>${m[0]}</h4><p>${m[1]}</p></div>`).join('')}</div>
 <div class="grid">${card("Decisiones técnicas","",["Cada módulo separado en dominio, aplicación e infraestructura: el dominio no depende de Spring ni de la base de datos","Value Objects (ReservationId, ReservationDate, DeskCode, Email…) para que los datos inválidos no lleguen a existir","Puerto de lectura separado (ReservationQueryPort) para las consultas, independiente del de escritura","Excepciones de dominio (negocio, conflicto, no encontrado) traducidas a HTTP en un único manejador global"])}${card("Pruebas","",["Tests unitarios del agregado Reservation y de su ciclo de vida","Casos de uso de crear, confirmar y cancelar reservas probados con Mockito","Test del validador de disponibilidad y de la sincronización de fotos","Test de integración de creación de reservas sobre H2; Awaitility para lo asíncrono"])}${card("Stack del proyecto","",["Spring Web, Data JPA, Security, OAuth2 Client y Resource Server, Validation y WebFlux (WebClient)","PostgreSQL, H2 para tests, Apache Lucene 9 y springdoc-openapi","Frontend en Vue 3 y TypeScript, donde colaboré puntualmente"])}</div>
 <h3 class="sec" style="margin-top:30px">Otros proyectos</h3>
-<div class="grid">${card("GESCOM · CRM","Proyecto final del máster · nov. 2024 – jun. 2025",["Líder técnico: estructura del proyecto, organización de tareas e integración del backend, el frontend y la base de datos","API REST en Spring Boot con CRUD completo y persistencia en MySQL (JPA/Hibernate)","Frontend en Angular, autenticación con JWT, Docker, Git y Scrum desde el MVP hasta el despliegue"],["Spring Boot","Angular","MySQL","JWT","Docker"])}${card("ORIGAMI · videojuego 2D","ESCAV · 2020",["Diseño de niveles e implementación en Unity","Mi primer contacto con la programación y con GitHub"],["Unity","GitHub"])}</div>`,
+<div class="grid">${card("GESCOM · CRM","Proyecto final del máster · jun. – jul. 2025",["Líder técnico: estructura del proyecto, organización de tareas e integración del backend, el frontend y la base de datos","API REST en Spring Boot con CRUD completo y persistencia en MySQL (JPA/Hibernate)","Frontend en Angular, autenticación con JWT, Docker, Git y Scrum desde el MVP hasta el despliegue"],["Spring Boot","Angular","MySQL","JWT","Docker"],"gescom")}${card("ORIGAMI · videojuego 2D","ESCAV · 2020",["Diseño de niveles e implementación en Unity","Mi primer contacto con la programación y con GitHub"],["Unity","GitHub"])}</div>${ghMore()}`,
 en:()=>`<h2>Projects</h2><p class="lead">Projects I've worked on.</p>
-<h3 class="sec">CiviDesk · Cívica Software</h3><p class="lead">A corporate desk-booking and office management system, built in-house to replace a paid third-party tool. I worked on the backend during my internship.</p>
-<div class="stats"><div class="stat"><b>5</b><span>vertical modules</span></div><div class="stat"><b>15+</b><span>REST endpoints</span></div><div class="stat"><b>7</b><span>test classes</span></div><div class="stat"><b>Java 21</b><span>Spring Boot 3.5</span></div></div>
+<h3 class="sec">CiviDesk · Cívica Software</h3><p class="lead">A corporate desk-booking and office management system, built in-house to replace a paid third-party tool. I worked on the backend during my internship. The code, written during the last months of the internship, is public.</p>${linksHtml('cividesk')}
+<div class="stats"><div class="stat"><b>5</b><span>vertical modules</span></div><div class="stat"><b>15+</b><span>REST endpoints</span></div><div class="stat"><b>0</b><span>Spring dependencies in the domain</span></div><div class="stat"><b>1</b><span>paid tool replaced</span></div></div>
 ${flowBox()}
 <h3 class="sec">How it's organised</h3>
 <div class="mods">${MODS.en.map(m=>`<div class="mod"><h4>${m[0]}</h4><p>${m[1]}</p></div>`).join('')}</div>
 <div class="grid">${card("Technical decisions","",["Every module split into domain, application and infrastructure: the domain depends on neither Spring nor the database","Value Objects (ReservationId, ReservationDate, DeskCode, Email…) so invalid data can't exist","A separate read port (ReservationQueryPort) for queries, independent from the write side","Domain exceptions (business, conflict, not found) mapped to HTTP in a single global handler"])}${card("Testing","",["Unit tests for the Reservation aggregate and its lifecycle","Create, confirm and cancel use cases tested with Mockito","Tests for the availability validator and for photo synchronisation","Booking-creation integration test on H2; Awaitility for async flows"])}${card("Project stack","",["Spring Web, Data JPA, Security, OAuth2 Client and Resource Server, Validation and WebFlux (WebClient)","PostgreSQL, H2 for tests, Apache Lucene 9 and springdoc-openapi","Vue 3 and TypeScript frontend, where I contributed occasionally"])}</div>
 <h3 class="sec" style="margin-top:30px">Other projects</h3>
-<div class="grid">${card("GESCOM · CRM","Master's final project · Nov 2024 – Jun 2025",["Technical lead: project structure, task organisation and integration of backend, frontend and database","Spring Boot REST API with full CRUD and MySQL persistence (JPA/Hibernate)","Angular frontend, JWT authentication, Docker, Git and Scrum from MVP to deployment"],["Spring Boot","Angular","MySQL","JWT","Docker"])}${card("ORIGAMI · 2D game","ESCAV · 2020",["Level design and implementation in Unity","My first contact with programming and GitHub"],["Unity","GitHub"])}</div>`},
-stack:{m:"GET",p:"/stack",ms:9,
+<div class="grid">${card("GESCOM · CRM","Master's final project · Jun – Jul 2025",["Technical lead: project structure, task organisation and integration of backend, frontend and database","Spring Boot REST API with full CRUD and MySQL persistence (JPA/Hibernate)","Angular frontend, JWT authentication, Docker, Git and Scrum from MVP to deployment"],["Spring Boot","Angular","MySQL","JWT","Docker"],"gescom")}${card("ORIGAMI · 2D game","ESCAV · 2020",["Level design and implementation in Unity","My first contact with programming and GitHub"],["Unity","GitHub"])}</div>${ghMore()}`},
+stack:{m:"GET",p:"/stack",
 es:()=>stackHtml("Stack técnico","Las herramientas con las que he trabajado en proyectos reales.",["Backend","Datos","Seguridad y cloud","Arquitectura","Frontend","Pruebas y herramientas","IA en el día a día"]),
 en:()=>stackHtml("Tech stack","The tools I've used in real projects.",["Backend","Data","Security and cloud","Architecture","Frontend","Testing and tools","AI in my workflow"])},
-formacion:{m:"GET",p:"/formacion",ms:11,
+formacion:{m:"GET",p:"/formacion",
 es:()=>`<h2>Formación</h2><p class="lead">Estudios e idiomas.</p><div class="grid">${card("Máster en Programación y Desarrollo de Aplicaciones Web","Centro de Estudios Cámara de Comercio de Granada · nov. 2024 – jul. 2025",["Backend con Java y Spring Boot, frontend con Angular, HTML, CSS y JavaScript","Programación orientada a objetos, arquitectura por capas, Git y Scrum"])}${card("Técnico Especialista en Animación 3D, Videojuegos y Entornos Interactivos","ESCAV · nov. 2018 – jun. 2020",null)}${card("Técnico Superior en Producción Audiovisual y Espectáculos","ESCAV · nov. 2018 – jun. 2020",null)}${card("Idiomas","",["Español: nativo","Inglés: C1, nueve meses trabajando a jornada completa en Londres (2017–2018)"])}</div>`,
 en:()=>`<h2>Education</h2><p class="lead">Studies and languages.</p><div class="grid">${card("Master's Degree in Programming and Web Application Development","Centro de Estudios Cámara de Comercio de Granada · Nov 2024 – Jul 2025",["Backend with Java and Spring Boot, frontend with Angular, HTML, CSS and JavaScript","Object-oriented programming, layered architecture, Git and Scrum"])}${card("Specialist Technician in 3D Animation, Video Games and Interactive Environments","ESCAV · Nov 2018 – Jun 2020",null)}${card("Higher Technician in Audiovisual and Live Show Production","ESCAV · Nov 2018 – Jun 2020",null)}${card("Languages","",["Spanish: native","English: C1, nine months working full-time in London (2017–2018)"])}</div>`},
-contacto:{m:"POST",p:"/contacto",ms:21,
-es:()=>`<h2>¿Hablamos?</h2><p class="lead">Si crees que puedo encajar en tu equipo, escríbeme. Puedo trabajar en remoto o en Granada y tengo disponibilidad inmediata.</p><div class="grid">${card("Correo","",["rejoncoder@gmail.com"])}${card("LinkedIn","",["<a href='https://www.linkedin.com/in/guillermo-rejon-roldan'>linkedin.com/in/guillermo-rejon-roldan</a>"])}${card("Ubicación","",["Granada, España · abierto a trabajo en remoto"])}</div>`,
-en:()=>`<h2>Let's talk</h2><p class="lead">If you think I could be a good fit for your team, get in touch. I can work remotely or in Granada and I'm available right away.</p><div class="grid">${card("Email","",["rejoncoder@gmail.com"])}${card("LinkedIn","",["<a href='https://www.linkedin.com/in/guillermo-rejon-roldan'>linkedin.com/in/guillermo-rejon-roldan</a>"])}${card("Location","",["Granada, Spain · open to remote work"])}</div>`}};
+contacto:{m:"POST",p:"/contacto",
+es:()=>`<h2>¿Hablamos?</h2><p class="lead">Si crees que puedo encajar en tu equipo, escríbeme. Puedo trabajar en remoto o en Granada y tengo disponibilidad inmediata.</p>${contactForm()}<div class="grid">${card("Correo","",["<a href='mailto:rejoncoder@gmail.com'>rejoncoder@gmail.com</a>"])}${card("LinkedIn","",["<a href='https://www.linkedin.com/in/guillermo-rejon-roldan'>linkedin.com/in/guillermo-rejon-roldan</a>"])}${card("Ubicación","",["Granada, España · abierto a trabajo en remoto"])}</div>`,
+en:()=>`<h2>Let's talk</h2><p class="lead">If you think I could be a good fit for your team, get in touch. I can work remotely or in Granada and I'm available right away.</p>${contactForm()}<div class="grid">${card("Email","",["<a href='mailto:rejoncoder@gmail.com'>rejoncoder@gmail.com</a>"])}${card("LinkedIn","",["<a href='https://www.linkedin.com/in/guillermo-rejon-roldan'>linkedin.com/in/guillermo-rejon-roldan</a>"])}${card("Location","",["Granada, Spain · open to remote work"])}</div>`}};
 
 const MODS={es:[["reservation","Ciclo de vida de la reserva: crear, confirmar, cancelar y consultar las mías, con validación de disponibilidad."],["desk","Puestos de trabajo, disponibilidad por fecha y mapa de la oficina."],["office","Oficinas y su configuración."],["user","Usuarios sincronizados con Microsoft Graph, fotos de perfil y búsqueda con Lucene."],["shared","Seguridad OIDC, usuario actual, eventos, excepciones comunes y auditoría."]],
 en:[["reservation","Booking lifecycle: create, confirm, cancel and list my bookings, with availability validation."],["desk","Desks, availability by date and the office map."],["office","Offices and their configuration."],["user","Users synced from Microsoft Graph, profile photos and Lucene search."],["shared","OIDC security, current user, events, common exceptions and auditing."]]};
@@ -263,11 +418,11 @@ function flowBox(){return `<div class="flow" id="flow"></div>`}
 function drawFlow(){
   const el=document.getElementById('flow');if(!el)return;
   const F=FLOWS[lang],f=F[fk],st=f.s[fi],L=LANES[lang];
-  el.innerHTML=`<h3>${lang==='es'?'Recorrido por el sistema':'A walk through the system'}</h3><p class="sub">${f.d}</p>
+  el.innerHTML=`<h3>${u('walkthrough')}</h3><p class="sub">${f.d}</p>
   <div class="tabs">${Object.keys(F).map(k=>`<button class="ep" data-f="${k}" aria-pressed="${k===fk}">${F[k].t}</button>`).join('')}</div>
   <div class="lanes" aria-hidden="true">${L.map((n,i)=>`<div class="lane${i===st[0]?' on':''}">${n}</div>`).join('')}</div>
   <div class="step"><h4>${fi+1}. ${st[1]}</h4><p>${st[2]}</p>${chips(st[3])}</div>
-  <div class="ctrl"><button class="ep" id="f-prev" ${fi===0?'disabled':''}>${lang==='es'?'← Anterior':'← Back'}</button><button class="ep" id="f-next" style="background:var(--ink);color:var(--bg)">${fi===f.s.length-1?(lang==='es'?'Volver a empezar':'Start again'):(lang==='es'?'Siguiente →':'Next →')}</button><div class="dots">${f.s.map((_,i)=>`<i class="${i===fi?'on':''}"></i>`).join('')}</div></div>`;
+  <div class="ctrl"><button class="ep" id="f-prev" ${fi===0?'disabled':''}>${u('back')}</button><button class="ep" id="f-next" style="background:var(--ink);color:var(--bg)">${fi===f.s.length-1?(u('restart')):(u('next'))}</button><div class="dots">${f.s.map((_,i)=>`<i class="${i===fi?'on':''}"></i>`).join('')}</div></div>`;
   el.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{fk=b.dataset.f;fi=0;drawFlow()}));
   el.querySelector('#f-prev').addEventListener('click',()=>{if(fi>0){fi--;drawFlow()}});
   el.querySelector('#f-next').addEventListener('click',()=>{fi=fi<f.s.length-1?fi+1:0;drawFlow()});
@@ -275,28 +430,41 @@ function drawFlow(){
 const STACK=[["Spring Boot 3","Spring Security","Spring Data JPA","Hibernate","WebClient","Bean Validation","REST API","Swagger / OpenAPI"],["PostgreSQL","MySQL","H2","Modelado relacional","Apache Lucene"],["Azure AD / Entra ID","OAuth2","OpenID Connect","SSO","JWT","Microsoft Graph API"],["Hexagonal","DDD","Vertical slicing","Eventos de dominio","SOLID","Repository","Observer","Result"],["Angular","Vue 3","React","TypeScript","JavaScript","HTML","CSS"],["JUnit 5","Mockito","Awaitility","Git","Maven","Docker","Podman","IntelliJ IDEA","Scrum"],["GitHub Copilot","Claude Code","ChatGPT"]];
 function stackHtml(t,l,g){return `<h2>${t}</h2><p class="lead">${l}</p><div class="grid">${g.map((n,i)=>`<article class="card"><h3>${n}</h3>${chips(lang==='en'?STACK[i].map(x=>x.replace('Modelado relacional','Relational modelling').replace('Eventos de dominio','Domain events')):STACK[i])}</article>`).join('')}</div>`}
 
-const LINKS={github:"https://github.com/guillermorejon",cv:{es:"Guillermo_Rejon_Roldan_CV.pdf",en:"Guillermo_Rejon_Roldan_CV_EN.pdf"}};
+const LINKS={updated:{es:'diciembre de 2026',en:'December 2026'},github:"https://github.com/guillermorejon",cv:{es:"Guillermo_Rejon_Roldan_CV.pdf",en:"Guillermo_Rejon_Roldan_CV_EN.pdf"}};
 function drawLinks(){
+  document.getElementById('t-upd').textContent=(u('updated'))+LINKS.updated[lang];
   const cv=document.getElementById('b-cv'),gh=document.getElementById('b-gh');
-  cv.textContent=lang==='es'?'Descargar CV':'Download CV';cv.href=LINKS.cv[lang];
+  cv.textContent=u('downloadCv');cv.href=LINKS.cv[lang];
   if(LINKS.github){gh.href=LINKS.github;gh.textContent='GitHub';gh.classList.remove('soon');gh.removeAttribute('aria-disabled');gh.target='_blank';gh.rel='noopener'}
-  else{gh.removeAttribute('href');gh.textContent=lang==='es'?'GitHub · pronto':'GitHub · soon';gh.classList.add('soon');gh.setAttribute('aria-disabled','true')}
+  else{gh.removeAttribute('href');gh.textContent=u('githubSoon');gh.classList.add('soon');gh.setAttribute('aria-disabled','true')}
 }
 const ORDER=["perfil","experiencia","proyectos","stack","formacion","contacto"];
-const C={x:400,y:290},R=96;
-const POS=ORDER.map((k,i)=>{const a=(-90+i*60)*Math.PI/180;return {k,x:C.x+300*Math.cos(a),y:C.y+215*Math.sin(a)}});
+/* Dos composiciones del diagrama: horizontal (escritorio) y vertical (móvil), para que los textos se lean en pantallas estrechas. */
+const LAYOUTS={wide:{w:800,h:580,c:{x:400,y:290},r:96,pr:70,rx:300,ry:215,ring:205,core:27,tag:18},
+               tall:{w:400,h:500,c:{x:200,y:250},r:58,pr:60,rx:135,ry:170,ring:118,core:19,tag:14}};
+const mqTall=matchMedia('(max-width:600px)');
+let L,C,R,POS;
+function layout(){L=mqTall.matches?LAYOUTS.tall:LAYOUTS.wide;C=L.c;R=L.r;
+  POS=ORDER.map((k,i)=>{const a=(-90+i*60)*Math.PI/180;return {k,x:C.x+L.rx*Math.cos(a),y:C.y+L.ry*Math.sin(a)}})}
+layout();
 const hexPts=(cx,cy,r)=>[0,1,2,3,4,5].map(i=>{const a=(i*60-30)*Math.PI/180;return (cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)}).join(' ');
 let lang='es',cur='perfil',busy=false;
+// Para mostrar una foto, pon aquí su ruta (p. ej. 'assets/img/guillermo.webp', cuadrada, 512x512). Vacío = solo el nombre.
+const PHOTO='';let hasPhoto=false;
+if(PHOTO){const im=new Image();im.onload=()=>{hasPhoto=true;drawSvg()};im.src=PHOTO}
 try{const s=localStorage.getItem('gr-lang');if(s==='en')lang='en'}catch(e){}
+{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='es')lang=q}  // ?lang=en tiene prioridad (enlaces hreflang)
 const svg=document.getElementById('hex');svg.classList.add('idle');
+mqTall.addEventListener('change',()=>{layout();drawSvg()});
 
 function drawSvg(){
   const t=S[lang];
-  svg.innerHTML=`<title id="hex-t">${lang==='es'?'Diagrama de arquitectura hexagonal con las secciones del portfolio':'Hexagonal architecture diagram with the portfolio sections'}</title>
-  <polygon class="ring" points="${hexPts(C.x,C.y,205)}"/>
+  svg.setAttribute('viewBox',`0 0 ${L.w} ${L.h}`);svg.parentNode.style.aspectRatio=`${L.w}/${L.h}`;
+  svg.innerHTML=`<title id="hex-t">${u('hexTitle')}</title>
+  <polygon class="ring" points="${hexPts(C.x,C.y,L.ring)}"/>
   ${POS.map(p=>`<line class="wire" x1="${p.x}" y1="${p.y}" x2="${C.x}" y2="${C.y}"/>`).join('')}
-  <g class="core"><polygon points="${hexPts(C.x,C.y,R)}"/><text x="${C.x}" y="${C.y+9}" text-anchor="middle" font-size="27">${t.core[1]}</text></g>
-  ${POS.map(p=>`<g class="port${p.k===cur?' on':''}" data-k="${p.k}" tabindex="0" role="button" aria-label="${t.ports[p.k]}"><polygon points="${hexPts(p.x,p.y,70)}"/><text x="${p.x}" y="${p.y+7}" text-anchor="middle">${t.ports[p.k]}</text></g>`).join('')}
+  <g class="core"><polygon points="${hexPts(C.x,C.y,R)}"/>${hasPhoto?`<clipPath id="core-cp"><polygon points="${hexPts(C.x,C.y,R-5)}"/></clipPath><image href="${PHOTO}" x="${C.x-R}" y="${C.y-R}" width="${2*R}" height="${2*R}" preserveAspectRatio="xMidYMid slice" clip-path="url(#core-cp)"><title>${u('photoAlt')}</title></image><text class="photo-name" x="${C.x}" y="${C.y+R-L.tag-6}" text-anchor="middle" font-size="${L.tag}">${t.core[1]}</text>`:`<text x="${C.x}" y="${C.y+L.core/3}" text-anchor="middle" font-size="${L.core}">${t.core[1]}</text>`}</g>
+  ${POS.map(p=>`<g class="port${p.k===cur?' on':''}" data-k="${p.k}" tabindex="0" role="button" aria-label="${t.ports[p.k]}${u('goToSection')}"><polygon points="${hexPts(p.x,p.y,L.pr)}"/><text x="${p.x}" y="${p.y+7}" text-anchor="middle">${t.ports[p.k]}</text></g>`).join('')}
   <circle id="pkt" r="10" cx="${C.x}" cy="${C.y}"/>`;
   svg.querySelectorAll('.port').forEach(g=>{
     g.addEventListener('click',()=>go(g.dataset.k,true));
@@ -305,53 +473,226 @@ function drawSvg(){
 }
 function drawEps(){
   const t=S[lang];
-  document.getElementById('eps').innerHTML=ORDER.map((k,i)=>`<button class="ep" data-k="${k}" aria-pressed="${k===cur}"><span class="n">${i+1}</span>${t.ports[k]}<b>${B[k].m}</b></button>`).join('');
+  document.getElementById('eps').innerHTML=ORDER.map((k,i)=>`<button class="ep" data-k="${k}"${k===cur?' aria-current="page"':''}><span class="n">${i+1}</span>${t.ports[k]}<b>${B[k].m}</b></button>`).join('');
   document.querySelectorAll('#eps .ep').forEach(b=>b.addEventListener('click',()=>go(b.dataset.k,true)));
 }
 const EN_PATH={perfil:"/profile",experiencia:"/experience",proyectos:"/projects",stack:"/stack",formacion:"/education",contacto:"/contact"};
+/* Vista JSON: se genera a partir del HTML de la sección, así nunca se desincroniza del contenido. */
+let view='html';try{if(localStorage.getItem('gr-view')==='json')view='json'}catch(e){}
+const txt=el=>el?el.textContent.replace(/\s+/g,' ').trim():undefined;
+function cardJson(c){const o={};const h=c.querySelector('h3');if(h)o.title=txt(h);const w=c.querySelector('.when');if(w)o.period=txt(w);
+  const bq=c.querySelector('blockquote');if(bq){o.quote=txt(bq);o.author=txt(c.querySelector('figcaption'))}
+  const li=[...c.querySelectorAll('li')].map(txt);if(li.length)o.details=li;
+  const ch=[...c.querySelectorAll('.chip')].map(txt);if(ch.length)o.tags=ch;
+  const a=[...c.querySelectorAll('.links a')].map(x=>x.href);if(a.length)o.links=a;return o}
+function sectionJson(k){
+  const root=document.createElement('div');root.innerHTML=B[k][lang]();
+  const o={};let t=o;
+  for(const el of root.children){
+    if(el.tagName==='H2')o.title=txt(el);
+    else if(el.matches('h3.sec')){o.sections=o.sections||[];t={name:txt(el)};o.sections.push(t)}
+    else if(el.matches('p.lead'))t[t.summary?'description':'summary']=txt(el);
+    else if(el.matches('.stats'))t.stats=Object.fromEntries([...el.querySelectorAll('.stat')].map(x=>[txt(x.querySelector('span')),txt(x.querySelector('b'))]));
+    else if(el.matches('.mods'))t.modules=Object.fromEntries([...el.querySelectorAll('.mod')].map(x=>[txt(x.querySelector('h4')),txt(x.querySelector('p'))]));
+    else if(el.matches('.flow'))t.walkthrough=Object.values(FLOWS[lang]).map(f=>({name:f.t,steps:f.s.map(x=>`${LANES[lang][x[0]]}: ${x[1]}`)}));
+    else if(el.matches('.grid'))t.items=[...el.querySelectorAll('.card')].map(cardJson);
+    else if(el.matches('.links'))t.code=[...el.querySelectorAll('a')].map(x=>x.href);
+    else if(el.matches('.more'))o.github=LINKS.github;
+  }
+  return o;
+}
+const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const hlJson=o=>esc(JSON.stringify(o,null,2)).replace(/("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?/g,(m,str,colon,kw)=>str?(colon?`<span class="jk">${str}</span>${colon}`:`<span class="js">${str}</span>`):kw?`<span class="jb">${m}</span>`:`<span class="jn">${m}</span>`);
+function viewToggle(){return `<span class="view" role="group" aria-label="${u('respFormat')}"><button type="button" data-v="html" aria-pressed="${view==='html'}">${u('preview')}</button><button type="button" data-v="json" aria-pressed="${view==='json'}">JSON</button></span>`}
+let hdrOpen=false;
+function headersHtml(v){
+  const H=[["Content-Type",v==='json'?'application/json; charset=utf-8':'text/html; charset=utf-8'],["Content-Language",lang],["X-Location","Granada, ES"],["X-Open-To-Work","true"],["X-Remote-Friendly","true"],["X-Coffee-Level",(70+new Date().getHours()%3*10)+"%"],["X-Powered-By","curiosity; Java/21"]];
+  return `<details class="hdrs"${hdrOpen?' open':''}><summary>${u('respHeaders')}</summary><dl>${H.map(h=>`<div><dt>${h[0]}:</dt><dd>${h[1]}</dd></div>`).join('')}</dl></details>`}
+document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('.hdrs'))hdrOpen=e.target.open},true);
 function render(){
   const b=B[cur];
-  document.getElementById('req').innerHTML=`<span>${b.m} /api${lang==='en'?(EN_PATH[cur]||b.p):b.p}</span><span class="ok">200 OK</span><span class="ms">${b.ms} ms</span>`;
   const body=document.getElementById('body');body.style.animation='none';body.offsetHeight;body.style.animation='';
-  body.innerHTML=b[lang]();drawFlow();
+  document.getElementById('req').classList.remove('err');
+  const t0=performance.now();
+  if(view==='json')body.innerHTML=`<pre class="json" tabindex="0" aria-label="JSON"><code>${hlJson(sectionJson(cur))}</code></pre>`;
+  else{body.innerHTML=b[lang]();drawFlow();bindContact()}
+  /* Tiempo real que tarda en generarse y pintarse la sección (no es una cifra inventada). */
+  const ms=performance.now()-t0;
+  document.getElementById('req').innerHTML=`<span>${b.m} /api${lang==='en'?(EN_PATH[cur]||b.p):b.p}</span><span class="ok">200 OK</span><span class="ms" title="${u('renderTime')}">${ms<10?ms.toFixed(1):Math.round(ms)} ms</span>${viewToggle()}${headersHtml(view)}`;
+  document.querySelectorAll('#req [data-v]').forEach(x=>x.addEventListener('click',()=>{view=x.dataset.v;try{localStorage.setItem('gr-view',view)}catch(e){}render()}));
   svg.querySelectorAll('.port').forEach(g=>g.classList.toggle('on',g.dataset.k===cur));
-  document.querySelectorAll('#eps .ep').forEach(e=>e.setAttribute('aria-pressed',e.dataset.k===cur));
+  document.querySelectorAll('#eps .ep').forEach(e=>e.dataset.k===cur?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));showActiveTab();
+  document.getElementById('live').textContent=`${b.m} ${u('section')} ${S[lang].ports[cur]}: 200 OK`;
+  track('/api'+EN_PATH[cur],S.en.ports[cur],true);
   drawPager();
 }
 function drawPager(){
   const i=ORDER.indexOf(cur),t=S[lang],pg=document.getElementById('pager');
   const prev=ORDER[i-1],next=ORDER[i+1];
-  pg.innerHTML=(prev?`<button data-k="${prev}"><small>${lang==='es'?'← Anterior':'← Previous'}</small><b>${t.ports[prev]}</b></button>`:'')+(next?`<button class="nx" data-k="${next}"><small>${lang==='es'?'Siguiente sección · '+(i+2)+' de 6':'Next section · '+(i+2)+' of 6'} →</small><b>${t.ports[next]}</b></button>`:`<button class="nx" data-k="${ORDER[0]}"><small>${lang==='es'?'Has visto todo · volver al inicio':'You\'ve seen it all · back to start'}</small><b>${t.ports[ORDER[0]]}</b></button>`);
+  pg.innerHTML=(prev?`<button data-k="${prev}"><small>${u('prev')}</small><b>${t.ports[prev]}</b></button>`:'')+(next?`<button class="nx" data-k="${next}"><small>${lang==='es'?'Siguiente sección · '+(i+2)+' de 6':'Next section · '+(i+2)+' of 6'} →</small><b>${t.ports[next]}</b></button>`:`<button class="nx" data-k="${ORDER[0]}"><small>${u('seenAll')}</small><b>${t.ports[ORDER[0]]}</b></button>`);
   pg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.k,false);document.querySelector('.tabbar').scrollIntoView({behavior:'smooth'})}));
 }
+/* Solo baja hasta el contenido si apenas se ve: evita saltos que desorientan. */
+function toContent(smooth){const m=document.getElementById('main'),r=m.getBoundingClientRect();
+  if(r.top>innerHeight*.55||r.top<0)document.querySelector('.tabbar').scrollIntoView({behavior:smooth?'smooth':'auto'})}
+/* En móvil las pestañas se desplazan en horizontal: deja la activa a la vista. */
+function showActiveTab(){const e=document.querySelector('#eps [aria-current=page]'),bar=document.getElementById('eps');if(!e)return;
+  const l=e.offsetLeft-bar.offsetLeft,r=l+e.offsetWidth;if(l<bar.scrollLeft||r>bar.scrollLeft+bar.clientWidth)bar.scrollTo({left:l-16,behavior:'smooth'})}
 function go(k,anim){
   svg.classList.remove('idle');
   if(busy||!B[k])return;cur=k;
-  if(location.hash!=='#'+k)history.replaceState(null,'','#'+k);
+  if(location.hash!=='#'+k)history.pushState(null,'','#'+k);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const p=POS.find(q=>q.k===k),dot=document.getElementById('pkt');
-  if(!anim||reduce||!dot||!dot.animate){render();if(anim)document.querySelector('.tabbar').scrollIntoView();return}
+  if(!anim||reduce||!dot||!dot.animate){render();if(anim)toContent(false);return}
   busy=true;dot.style.opacity=1;
   const a=dot.animate([{transform:`translate(${p.x-C.x}px,${p.y-C.y}px)`},{transform:'translate(0,0)'},{transform:`translate(${p.x-C.x}px,${p.y-C.y}px)`}],{duration:900,easing:'ease-in-out'});
   setTimeout(render,450);
-  a.onfinish=()=>{dot.style.opacity=0;busy=false;document.querySelector('.tabbar').scrollIntoView({behavior:'smooth'})};
+  a.onfinish=()=>{dot.style.opacity=0;busy=false;toContent(true)};
 }
+/* Consola: interpreta "GET /api/x", "curl -X POST https://.../api/x" o solo "/api/x". */
+const EXTRA={};   // rutas especiales (easter eggs), se rellenan más abajo
+function routeOf(path){
+  const p=path.replace(/^https?:\/\/[^/]+/i,'').replace(/[?#].*$/,'').replace(/\/+$/,'').toLowerCase()||'/';
+  for(const k of ORDER){const pa=['/api'+B[k].p,'/api'+EN_PATH[k],B[k].p,EN_PATH[k]];if(pa.includes(p))return {k,p}}
+  if(EXTRA[p])return {x:EXTRA[p],p};return {p};
+}
+function parseCmd(raw){
+  const tk=raw.trim().split(/\s+/).filter(Boolean);let m=null,path=null,curl=false,data=false;
+  for(let i=0;i<tk.length;i++){const t=tk[i];
+    if(i===0&&/^curl$/i.test(t)){curl=true;continue}
+    if(/^(-X|--request)$/.test(t)){m=(tk[++i]||'').toUpperCase();continue}
+    if(/^(-d|--data|--data-raw|-F)$/.test(t)){data=true;i++;continue}
+    if(/^-/.test(t))continue;
+    if(/^(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)$/i.test(t)&&!m){m=t.toUpperCase();continue}
+    if(!path)path=t.replace(/^['"]|['"]$/g,'');
+  }
+  return {m:m||(curl&&data?'POST':'GET'),path};
+}
+function renderError(status,error,method,path,message,allow){
+  const req=document.getElementById('req');req.classList.add('err');
+  req.innerHTML=`<span>${esc(method)} ${esc(path)}</span><span class="ok">${status} ${error}</span>${allow?`<span class="ms">Allow: ${allow}</span>`:''}`;
+  const o={timestamp:new Date().toISOString(),status,error,message,path};
+  const body=document.getElementById('body');body.innerHTML=`<pre class="json" tabindex="0"><code>${hlJson(o)}</code></pre>`;
+  document.getElementById('live').textContent=`${status} ${error}: ${message}`;
+  document.getElementById('pager').innerHTML='';
+}
+function runCmd(raw){
+  if(!raw.trim())return;
+  track('console: '+raw.trim().slice(0,60),'console',true);
+  const {m,path}=parseCmd(raw);
+  if(!path)return renderError(400,'Bad Request',m,'?',u('missingPath'));
+  const r=routeOf(path);
+  if(r.x)return r.x.fn(m,r.p);
+  if(!r.k)return renderError(404,'Not Found',m,r.p,lang==='es'?`No hay ninguna sección en ${r.p}. Prueba GET /api/proyectos o pulsa ↓ para ver todas las rutas.`:`There is no section at ${r.p}. Try GET /api/projects or press ↓ to see every route.`);
+  if(m!==B[r.k].m)return renderError(405,'Method Not Allowed',m,r.p,lang==='es'?`Esta ruta solo acepta ${B[r.k].m}.`:`This route only accepts ${B[r.k].m}.`,B[r.k].m);
+  go(r.k,false);
+}
+function renderCustom(method,path,status,bodyHtml,extra){
+  const req=document.getElementById('req');req.classList.remove('err');
+  req.innerHTML=`<span>${esc(method)} ${esc(path)}</span><span class="ok">${status}</span>${extra?`<span class="ms">${extra}</span>`:''}`;
+  document.getElementById('body').innerHTML=bodyHtml;document.getElementById('pager').innerHTML='';
+  document.getElementById('live').textContent=`${method} ${path}: ${status}`;
+}
+const onlyGet=(fn)=>(m,p)=>m==='GET'?fn(m,p):renderError(405,'Method Not Allowed',m,p,u('onlyGet'),'GET');
+/* Rutas especiales: guiños para quien conoce Spring Boot */
+EXTRA['/actuator/health']={list:'GET',fn:onlyGet((m,p)=>renderCustom(m,p,'200 OK',`<pre class="json" tabindex="0"><code>${hlJson({status:'UP',components:{
+  availability:{status:'UP',details:{openToWork:true,startDate:u('immediate'),modes:['remote','on-site (Granada)']}},
+  coffee:{status:'UP',details:{level:'87%'}},
+  english:{status:'UP',details:{level:'C1'}},
+  learning:{status:'UP',details:{current:u('learning')}}}})}</code></pre>`))};
+EXTRA['/api/cv']={list:'GET',fn:onlyGet((m,p)=>{const f=LINKS.cv[lang];
+  renderCustom(m,p,'200 OK',`<pre class="json" tabindex="0"><code>${hlJson({file:f,contentType:'application/pdf',message:u('downloadStarted')})}</code></pre><p><a class="btn solid" href="${f}" download>${u('downloadCvPdf')}</a></p>`,'Content-Disposition: attachment');
+  const a=document.createElement('a');a.href=f;a.download='';document.body.appendChild(a);a.click();a.remove()})};
+function apiDocs(){return {openapi:'3.0.3',info:{title:u('apiTitle'),version:'2026.12',description:u('apiDesc'),contact:{email:'rejoncoder@gmail.com'}},
+  paths:Object.fromEntries(ORDER.map(k=>['/api'+(lang==='es'?B[k].p:EN_PATH[k]),{[B[k].m.toLowerCase()]:{summary:S[lang].ports[k],responses:{[B[k].m==='POST'?'201':'200']:{description:'OK'}}}}]).concat([['/api/cv',{get:{summary:'CV (PDF)',responses:{200:{description:'application/pdf'}}}}],['/actuator/health',{get:{summary:'Health',responses:{200:{description:'UP'}}}}]]))}}
+EXTRA['/v3/api-docs']={fn:onlyGet((m,p)=>renderCustom(m,p,'200 OK',`<pre class="json" tabindex="0"><code>${hlJson(apiDocs())}</code></pre>`))};
+EXTRA['/swagger-ui']={list:'GET',fn:onlyGet((m,p)=>{const d=apiDocs();
+  renderCustom(m,p,'200 OK',`<h2>${d.info.title}</h2><p class="lead">${d.info.description} <code class="v">OAS ${d.openapi}</code></p><div class="ops">${Object.entries(d.paths).map(([pa,o])=>{const [mm,op]=Object.entries(o)[0];return `<button type="button" class="op" data-cmd="${mm.toUpperCase()} ${pa}"><b class="m-${mm}">${mm.toUpperCase()}</b><code>${pa}</code><span>${op.summary}</span></button>`}).join('')}</div><p class="chint">${u('swaggerHint')}</p>`);
+  document.querySelectorAll('#body .op').forEach(b=>b.addEventListener('click',()=>{document.getElementById('cmd').value=b.dataset.cmd;runCmd(b.dataset.cmd)}))})};
+EXTRA['/swagger-ui.html']=EXTRA['/swagger-ui/index.html']={fn:(m,p)=>EXTRA['/swagger-ui'].fn(m,p)};
+/* Formulario de contacto (POST /api/contacto): los mensajes llegan al correo a través de Formspree.
+   Si se vacía CONTACT_ENDPOINT, el formulario abre el cliente de correo con el mensaje ya escrito. */
+const CONTACT_ENDPOINT="https://formspree.io/f/xjyrkvqq";
+function contactForm(){const t=lang==='es';return `<form class="cform" id="cform" novalidate>
+  <label>${t?'Nombre':'Name'}<input name="name" autocomplete="name" required maxlength="100"></label>
+  <label>Email<input name="email" type="email" autocomplete="email" required maxlength="150"></label>
+  <label class="full">${t?'Mensaje':'Message'}<textarea name="message" required maxlength="3000" placeholder="${t?'Cuéntame sobre el puesto o el equipo…':'Tell me about the role or the team…'}"></textarea></label>
+  <label class="hp" aria-hidden="true">No rellenar<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+  <div class="full row"><button class="btn solid" type="submit"><code>POST</code>&nbsp;${t?'Enviar mensaje':'Send message'}</button><span class="chint" style="flex-basis:auto">${CONTACT_ENDPOINT?(t?'El mensaje me llega directamente al correo.':'Your message goes straight to my inbox.'):(t?'Se abrirá tu correo con el mensaje ya escrito.':'Your email app will open with the message ready.')}</span></div>
+  <div class="full" id="cres" aria-live="polite"></div></form>`}
+function bindContact(){
+  const f=document.getElementById('cform');if(!f)return;const t=lang==='es';
+  const out=(status,o)=>{document.getElementById('cres').innerHTML=`<pre class="json" tabindex="0"><code>${hlJson(o)}</code></pre>`;
+    const ok=document.querySelector('#req .ok');if(ok){ok.textContent=status;document.getElementById('req').classList.toggle('err',/^[45]/.test(status))}};
+  f.addEventListener('submit',async e=>{e.preventDefault();
+    const d=Object.fromEntries(new FormData(f));if(d._gotcha)return;
+    const errors=[];
+    if(!d.name.trim())errors.push({field:'name',message:t?'no debe estar vacío':'must not be blank'});
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))errors.push({field:'email',message:t?'debe ser una dirección de correo válida':'must be a well-formed email address'});
+    if(d.message.trim().length<10)errors.push({field:'message',message:t?'debe tener al menos 10 caracteres':'size must be at least 10'});
+    f.querySelectorAll('input,textarea').forEach(i=>i.setAttribute('aria-invalid',errors.some(x=>x.field===i.name)));
+    if(errors.length){out('400 Bad Request',{status:400,error:'Bad Request',errors});f.querySelector('[aria-invalid=true]').focus();return}
+    if(!CONTACT_ENDPOINT){
+      location.href=`mailto:rejoncoder@gmail.com?subject=${encodeURIComponent((t?'Contacto desde el portfolio · ':'Portfolio contact · ')+d.name)}&body=${encodeURIComponent(d.message+'\n\n— '+d.name+' <'+d.email+'>')}`;
+      out('202 Accepted',{status:202,message:t?'He abierto tu cliente de correo con el mensaje. Solo falta pulsar Enviar.':'Your email app is open with the message. Just hit Send.'});return}
+    try{const r=await fetch(CONTACT_ENDPOINT,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({name:d.name,email:d.email,message:d.message,_subject:'Portfolio · '+d.name,_language:lang})});
+      if(!r.ok)throw new Error(r.status);
+      out('201 Created',{status:201,message:t?'¡Mensaje recibido! Te respondo pronto.':'Message received! I\'ll get back to you soon.',createdAt:new Date().toISOString()});f.reset();
+    }catch(err){out('502 Bad Gateway',{status:502,error:'Bad Gateway',message:t?'No se pudo enviar. Escríbeme a rejoncoder@gmail.com.':'Could not send. Email me at rejoncoder@gmail.com.'})}
+  });
+}
+function drawConsole(){
+  const t=lang==='es';
+  document.getElementById('t-cmdl').textContent=t?'Escribe una petición':'Type a request';
+  document.getElementById('t-send').textContent=t?'Enviar':'Send';
+  document.getElementById('t-chint').innerHTML=t?'Escribe una petición como en una terminal. Prueba también con <code>curl</code> o con una ruta que no exista. Hay alguna ruta escondida que quizá conozcas de Spring Boot.':'Type a request like in a terminal. Try <code>curl</code> too, or a route that doesn\'t exist. A few hidden routes might ring a Spring Boot bell.';
+  document.getElementById('cmd').placeholder=t?'GET /api/proyectos':'GET /api/projects';
+  const rs=ORDER.map(k=>`${B[k].m} /api${t?B[k].p:EN_PATH[k]}`).concat(Object.keys(EXTRA).filter(p=>EXTRA[p].list).map(p=>`${EXTRA[p].list} ${p}`));
+  document.getElementById('routes').innerHTML=rs.map(r=>`<option value="${r}"></option>`).join('');
+}
+document.getElementById('console').addEventListener('submit',e=>{e.preventDefault();runCmd(document.getElementById('cmd').value)});
 function setLang(l){
   lang=l;try{localStorage.setItem('gr-lang',l)}catch(e){}
   document.documentElement.lang=l;
   const t=S[l];
-  for(const id of ['h1','role','p2','loc'])document.getElementById('t-'+id).textContent=t[id];
+  for(const id of ['h1','role','focus','p2','loc','avail','mail','cta'])document.getElementById('t-'+id).textContent=t[id];
   document.getElementById('t-p1').innerHTML=t.p1;
+  document.getElementById('t-mail').href='mailto:rejoncoder@gmail.com?subject='+encodeURIComponent(t.subj);
   document.getElementById('t-en').textContent=l==='es'?'Inglés C1':'English C1';
   document.getElementById('t-hint').innerHTML=t.hint;
   document.getElementById('l-es').setAttribute('aria-pressed',l==='es');
   document.getElementById('l-en').setAttribute('aria-pressed',l==='en');
-  drawLinks();drawSvg();drawEps();render();
+  document.getElementById('t-skip').textContent=l==='es'?'Saltar al contenido':'Skip to content';
+  document.getElementById('nav-secs').setAttribute('aria-label',l==='es'?'Secciones':'Sections');
+  document.querySelector('.lang').setAttribute('aria-label',l==='es'?'Idioma':'Language');
+  drawLinks();drawSvg();drawEps();drawConsole();drawTheme();render();
 }
+function drawTheme(){const light=document.documentElement.dataset.theme==='light';
+  document.getElementById('b-theme').setAttribute('aria-pressed',light);
+  document.getElementById('theme-ico').textContent=light?'☾':'☀';
+  document.getElementById('theme-lbl').textContent=u('lightTheme');
+  document.getElementById('b-theme').title=lang==='es'?(light?'Cambiar a tema oscuro':'Cambiar a tema claro'):(light?'Switch to dark theme':'Switch to light theme');
+  document.querySelector('meta[name=theme-color]').content=light?'#ffffff':'#0b0c0d'}
+document.getElementById('b-theme').addEventListener('click',()=>{const r=document.documentElement;
+  if(r.dataset.theme==='light')delete r.dataset.theme;else r.dataset.theme='light';
+  try{localStorage.setItem('gr-theme',r.dataset.theme||'dark')}catch(e){}drawTheme()});
+/* Al imprimir se incluyen todas las secciones, no solo la abierta. */
+addEventListener('beforeprint',()=>{const el=document.getElementById('print-all');
+  el.innerHTML=ORDER.map(k=>`<section>${B[k][lang]()}</section>`).join('');
+  el.querySelectorAll('.flow,#cform,.links,.more').forEach(e=>e.remove())});
+addEventListener('afterprint',()=>{document.getElementById('print-all').innerHTML=''});
+/* Analítica sin cookies con GoatCounter (gratis para uso personal, no necesita banner de cookies).
+   Panel: https://guillermorejon.goatcounter.com. Si se vacía GOATCOUNTER_CODE no se carga nada; en local nunca se carga. Cuenta visitas, secciones vistas (como /api/...), descargas del CV y rutas de la consola. */
+const GOATCOUNTER_CODE="guillermorejon";
+function track(path,title,event){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path,title,event:!!event})}catch(e){}}
+if(GOATCOUNTER_CODE&&!/^(localhost|127\.|file)/.test(location.hostname||'file')){
+  const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter=`https://${GOATCOUNTER_CODE}.goatcounter.com/count`;document.head.appendChild(g)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href$=".pdf"]');if(a)track('cv-download-'+lang,'CV '+lang,true)});
 document.getElementById('l-es').addEventListener('click',()=>setLang('es'));
 document.getElementById('l-en').addEventListener('click',()=>setLang('en'));
-const fromHash=()=>{const h=location.hash.slice(1);if(B[h]&&h!==cur){cur=h;render()}};
-addEventListener('hashchange',fromHash);
+const fromHash=()=>{const h=location.hash.slice(1)||ORDER[0];if(B[h]&&h!==cur){cur=h;render()}};
+addEventListener('hashchange',fromHash);addEventListener('popstate',fromHash);
 const h0=location.hash.slice(1);if(B[h0])cur=h0;
 setLang(lang);
 }
@@ -362,7 +703,7 @@ const cv=document.getElementById('bg'),ctx=cv.getContext('2d'),hero=document.que
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let W=0,H=0,dpr=1,V=[],E=[],P=[],cells=[],F=[],mouse={x:-999,y:-999},run=true,col={};
 const R=30;
-function colors(){const dark=true;
+function colors(){const dark=document.documentElement.dataset.theme!=='light';
   col=dark?{line:'rgba(184,245,208,.13)',hi:'rgba(184,245,208,.55)',req:'#3ddc84',res:'#b8f5d0',fill:'184,245,208'}:{line:'rgba(11,12,13,.12)',hi:'rgba(11,12,13,.5)',req:'#17a35a',res:'#0b0c0d',fill:'23,163,90'}}
 function build(){
   const r=hero.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,2);
