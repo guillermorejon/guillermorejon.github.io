@@ -19,9 +19,12 @@ Ya no falta ninguno. Archivos que puedes sustituir si quieres:
 |---|---|---|
 | `PROJECT_LINKS` | Demo desplegada de GESCOM (los repos de CiviDesk y GESCOM ya están enlazados) | No se muestran los botones "Ver código" / "Ver demo" |
 | `QUOTES` | Recomendaciones reales (tutor de prácticas, compañeros) | No se muestra el bloque "Lo que dicen de mí" |
-| `CONTACT_ENDPOINT` | URL de un formulario de Formspree (`https://formspree.io/f/xxxx`) | El formulario abre el correo con el mensaje ya escrito |
-| `GOATCOUNTER_CODE` | Tu código de GoatCounter (`https://<código>.goatcounter.com`) | No hay analítica |
 | `LINKS.updated` + pie | Fecha de la última actualización del contenido | Muestra "diciembre de 2026" |
 | Cifras de CiviDesk | Métricas reales de impacto (usuarios, cobertura, rendimiento) | Se muestran las cifras actuales |
 
 Después de cambiar textos de las secciones, ejecuta `npm run prerender` (ver README principal).
+
+## Ya configurado
+
+- Formulario de contacto: Formspree (`CONTACT_ENDPOINT`). Los mensajes llegan a rejoncoder@gmail.com.
+- Analítica: GoatCounter (`GOATCOUNTER_CODE`), panel en https://guillermorejon.goatcounter.com.

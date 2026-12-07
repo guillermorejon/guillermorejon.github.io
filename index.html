@@ -683,9 +683,8 @@ addEventListener('beforeprint',()=>{const el=document.getElementById('print-all'
   el.querySelectorAll('.flow,#cform,.links,.more').forEach(e=>e.remove())});
 addEventListener('afterprint',()=>{document.getElementById('print-all').innerHTML=''});
 /* Analítica sin cookies con GoatCounter (gratis para uso personal, no necesita banner de cookies).
-   TODO: crea una cuenta en https://www.goatcounter.com, elige un código (p. ej. "guillermorejon") y ponlo aquí.
-   Mientras esté vacío no se carga nada. Cuenta visitas, secciones vistas (como /api/...), descargas del CV y rutas de la consola. */
-const GOATCOUNTER_CODE="";
+   Panel: https://guillermorejon.goatcounter.com. Si se vacía GOATCOUNTER_CODE no se carga nada; en local nunca se carga. Cuenta visitas, secciones vistas (como /api/...), descargas del CV y rutas de la consola. */
+const GOATCOUNTER_CODE="guillermorejon";
 function track(path,title,event){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path,title,event:!!event})}catch(e){}}
 if(GOATCOUNTER_CODE&&!/^(localhost|127\.|file)/.test(location.hostname||'file')){
   const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter=`https://${GOATCOUNTER_CODE}.goatcounter.com/count`;document.head.appendChild(g)}
